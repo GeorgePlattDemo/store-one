@@ -1,0 +1,20 @@
+{
+  "node": "STORE-1",
+  "edition": "S1-20261221-A",
+  "scenarioOnly": true,
+  "currency": "USD",
+  "city": "Greensboro NC",
+  "clock": "2026-12-21T10:00:00-05:00",
+  "countsExpire": "2026-12-21T17:00:00-05:00",
+  "hours": "Mon–Fri 08:00–17:00 ET, scenario only",
+  "loadedHourlyCents": {
+    "counter": 2800,
+    "shop": 3000
+  },
+  "includedTransportCutsPerItem": 2,
+  "extraTransportCutCents": 50,
+  "roughVarianceInches": 0.25,
+  "shopHourlyCents": 8500,
+  "minimumShopMinutes": 30,
+  "roundShopMinutes": 1
+}

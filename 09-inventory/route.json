@@ -1,0 +1,10 @@
+{
+ "scenario": "Illustrative inbound project share and dedicated collection. No identified lot.",
+ "source": "EPA 2025 GHG Emission Factors Hub Table 8, CO2 only. Shared modes per short ton-mile, dedicated modes per vehicle-mile.",
+ "kgCO2": {"sharedTruck":0.186,"rail":0.021,"water":0.077,"car":0.297,"lightTruck":0.394,"dedicatedHeavyTruck":1.298},
+ "legs": [
+  {"leg":"Forest to mill","mode":"sharedTruck","miles":null,"lb":null},
+  {"leg":"Mill to yard","mode":"sharedTruck","miles":200,"lb":100},
+  {"leg":"Home to yard and back","mode":"lightTruck","miles":12}
+ ]
+}

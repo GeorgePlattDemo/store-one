@@ -1,0 +1,68 @@
+sku,description,purchase_size,unit,USD_cents,source,on_hand,reserved,unavailable,incoming,lot_origin,worksheet
+SPF-2X4-8,SPF untreated,nominal 2x4 in x 8 ft,piece,430,M,12,0,0,0,unknown,02
+SPF-2X4-10,SPF untreated,nominal 2x4 in x 10 ft,piece,538,M,12,0,0,0,unknown,02
+SPF-2X4-12,SPF untreated,nominal 2x4 in x 12 ft,piece,645,M,6,0,0,0,unknown,02
+SPF-2X4-16,SPF untreated,nominal 2x4 in x 16 ft,piece,860,M,6,0,0,0,unknown,02
+SPF-2X6-8,SPF untreated,nominal 2x6 in x 8 ft,piece,645,M,12,0,0,0,unknown,02
+SPF-2X6-10,SPF untreated,nominal 2x6 in x 10 ft,piece,806,M,12,0,0,0,unknown,02
+SPF-2X6-12,SPF untreated,nominal 2x6 in x 12 ft,piece,968,M,6,0,0,0,unknown,02
+SPF-2X6-16,SPF untreated,nominal 2x6 in x 16 ft,piece,1290,M,6,0,0,0,unknown,02
+SYP-2X4-8,Southern yellow pine #1 S4S,nominal 2x4 in x 8 ft,piece,480,M,12,0,0,0,unknown,02
+SYP-2X4-10,Southern yellow pine #1 S4S,nominal 2x4 in x 10 ft,piece,600,M,12,0,0,0,unknown,02
+SYP-2X4-12,Southern yellow pine #1 S4S,nominal 2x4 in x 12 ft,piece,720,M,6,0,0,0,unknown,02
+SYP-2X4-16,Southern yellow pine #1 S4S,nominal 2x4 in x 16 ft,piece,960,M,6,0,0,0,unknown,02
+SYP-2X6-8,Southern yellow pine #1 S4S,nominal 2x6 in x 8 ft,piece,720,M,12,0,0,0,unknown,02
+SYP-2X6-10,Southern yellow pine #1 S4S,nominal 2x6 in x 10 ft,piece,900,M,12,0,0,0,unknown,02
+SYP-2X6-12,Southern yellow pine #1 S4S,nominal 2x6 in x 12 ft,piece,1080,M,6,0,0,0,unknown,02
+SYP-2X6-16,Southern yellow pine #1 S4S,nominal 2x6 in x 16 ft,piece,1440,M,6,0,0,0,unknown,02
+SYP-2X8-8,Southern yellow pine #1 S4S,nominal 2x8 in x 8 ft,piece,960,M,12,0,0,0,unknown,02
+SYP-2X8-10,Southern yellow pine #1 S4S,nominal 2x8 in x 10 ft,piece,1200,M,12,0,0,0,unknown,02
+SYP-2X8-12,Southern yellow pine #1 S4S,nominal 2x8 in x 12 ft,piece,1440,M,6,0,0,0,unknown,02
+SYP-2X8-16,Southern yellow pine #1 S4S,nominal 2x8 in x 16 ft,piece,1920,M,6,0,0,0,unknown,02
+SYP-2X10-8,Southern yellow pine #1 S4S,nominal 2x10 in x 8 ft,piece,1200,M,12,0,0,0,unknown,02
+SYP-2X10-10,Southern yellow pine #1 S4S,nominal 2x10 in x 10 ft,piece,1500,M,12,0,0,0,unknown,02
+SYP-2X10-12,Southern yellow pine #1 S4S,nominal 2x10 in x 12 ft,piece,1800,M,6,0,0,0,unknown,02
+SYP-2X10-16,Southern yellow pine #1 S4S,nominal 2x10 in x 16 ft,piece,2400,M,6,0,0,0,unknown,02
+SYP-2X12-8,Southern yellow pine #1 S4S,nominal 2x12 in x 8 ft,piece,1440,M,12,0,0,0,unknown,02
+SYP-2X12-10,Southern yellow pine #1 S4S,nominal 2x12 in x 10 ft,piece,1800,M,12,0,0,0,unknown,02
+SYP-2X12-12,Southern yellow pine #1 S4S,nominal 2x12 in x 12 ft,piece,2160,M,6,0,0,0,unknown,02
+SYP-2X12-16,Southern yellow pine #1 S4S,nominal 2x12 in x 16 ft,piece,2880,M,6,0,0,0,unknown,02
+PT-2X4-8,Treated pine - use category pending,nominal 2x4 in x 8 ft,piece,640,M,12,0,0,0,unknown,05
+PT-2X4-12,Treated pine - use category pending,nominal 2x4 in x 12 ft,piece,960,M,6,0,0,0,unknown,05
+PT-2X4-16,Treated pine - use category pending,nominal 2x4 in x 16 ft,piece,1280,M,6,0,0,0,unknown,05
+PT-2X6-8,Treated pine - use category pending,nominal 2x6 in x 8 ft,piece,960,M,12,0,0,0,unknown,05
+PT-2X6-12,Treated pine - use category pending,nominal 2x6 in x 12 ft,piece,1440,M,6,0,0,0,unknown,05
+PT-2X6-16,Treated pine - use category pending,nominal 2x6 in x 16 ft,piece,1920,M,6,0,0,0,unknown,05
+PT-2X8-8,Treated pine - use category pending,nominal 2x8 in x 8 ft,piece,1280,M,12,0,0,0,unknown,05
+PT-2X8-12,Treated pine - use category pending,nominal 2x8 in x 12 ft,piece,1920,M,6,0,0,0,unknown,05
+PT-2X8-16,Treated pine - use category pending,nominal 2x8 in x 16 ft,piece,2560,M,6,0,0,0,unknown,05
+POP-44,Yellow-poplar,4/4 random widths and lengths,BF,325,H,24,0,0,0,unknown,03
+RO-44,Red oak,4/4 random widths and lengths,BF,395,H,24,0,0,0,unknown,03
+WO-44,White oak,4/4 random widths and lengths,BF,795,H,24,0,0,0,unknown,03
+ASH-44,Ash,4/4 random widths and lengths,BF,595,H,24,0,0,0,unknown,03
+CH-44,Cherry,4/4 random widths and lengths,BF,525,H,24,0,0,0,unknown,03
+HM-44,Hard maple,4/4 random widths and lengths,BF,545,H,24,0,0,0,unknown,03
+SM-44,Soft maple,4/4 random widths and lengths,BF,545,H,24,0,0,0,unknown,03
+WAL-44,Walnut,4/4 random widths and lengths,BF,1045,H,24,0,0,0,unknown,03
+CYP-44,Cypress,4/4 random widths and lengths,BF,675,H,24,0,0,0,unknown,03
+ARC-44,Aromatic red cedar,4/4 random widths and lengths,BF,425,H,24,0,0,0,unknown,03
+WP-44,White pine knotty,4/4 random widths and lengths,BF,255,H,24,0,0,0,unknown,03
+BASS-44,Basswood,4/4 random widths and lengths,BF,375,H,24,0,0,0,unknown,03
+HIC-44,Hickory,4/4 random widths and lengths,BF,475,H,24,0,0,0,unknown,03
+BIR-44,Birch,4/4 random widths and lengths,BF,495,H,24,0,0,0,unknown,03
+DOMB-PLY34,Domestic birch veneer core,nominal 3/4 in x 48 x 96 in,sheet,11900,P,2,0,0,0,unknown,04
+ASH-PLY34,Ash veneer core,nominal 3/4 in x 48 x 96 in,sheet,15900,P,2,0,0,0,unknown,04
+CH-PLY34,Cherry veneer core,nominal 3/4 in x 48 x 96 in,sheet,18900,P,2,0,0,0,unknown,04
+HIC-PLY34,Hickory veneer core,nominal 3/4 in x 48 x 96 in,sheet,14900,P,2,0,0,0,unknown,04
+MAP-PLY34,Maple C2 white veneer core,nominal 3/4 in x 48 x 96 in,sheet,9900,P,2,0,0,0,unknown,04
+MAP2-PLY34,Maple prefinished both sides,nominal 3/4 in x 48 x 96 in,sheet,12400,P,2,0,0,0,unknown,04
+MDF-PLY34,MDF,nominal 3/4 in x 48 x 96 in,sheet,6400,P,2,0,0,0,unknown,04
+OSB,OSB,7/16 x 48 x 96 in,sheet,1700,M,10,0,0,0,unknown,04
+BASE,Primed base,3-1/4 in x 8 ft,piece,950,M,10,0,0,0,unknown,06
+ROUND,Quarter round,3/4 in x 8 ft,piece,525,M,10,0,0,0,unknown,06
+EDGE,Birch veneer band,3/4 in,linear ft,35,M,10,0,0,0,unknown,06
+PIN,Shelf pins,5 mm pack of 12,pack,299,M,10,0,0,0,unknown,06
+GLUE,Interior wood glue,8 fl oz,bottle,395,M,10,0,0,0,unknown,06
+PAD,Abrasive,120 grit,sheet,65,M,10,0,0,0,unknown,06
+WRAP,Protective film,18 in x 1000 ft,roll,1595,M,10,0,0,0,unknown,06
+TAG,Paper tag,one,piece,5,M,10,0,0,0,unknown,06

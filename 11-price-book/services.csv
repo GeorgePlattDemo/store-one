@@ -1,0 +1,63 @@
+id,screen,status,unit,cents,minimum_cents,setup_seconds,seconds_per_unit,treatment,limit
+A01,A,simulated,order,0,0,0,60,included,counter collection during declared hours
+A02,A,benchmark,slot,0,0,0,60,included,N9 eligibility and approval pending
+A03,A,benchmark,package_day,100,0,0,40,separate,N9 eligibility and approval pending
+A04,A,benchmark,wrap_package,500,0,0,360,separate,N9 eligibility and approval pending
+A05,A,benchmark,bundle,100,0,0,80,separate,N9 eligibility and approval pending
+A06,R,benchmark,curb_trip,2500,0,0,1200,separate,N9 eligibility and approval pending
+A07,R,benchmark,visit,3500,0,0,1200,separate,N9 eligibility and approval pending
+A08,R,benchmark,load,0,0,0,180,included,N9 eligibility and approval pending
+A09,R,benchmark,container,500,0,0,180,separate,N9 eligibility and approval pending
+A10,R,benchmark,crate,1500,0,0,1200,separate,N9 eligibility and approval pending
+A11,A,benchmark,window,500,0,0,120,separate,N9 eligibility and approval pending
+B01,D,simulated,end,75,300,120,20,separate,120 grit cut ends only with definition review
+B02,D,benchmark,sqft,25,0,0,16,separate,N9 eligibility and approval pending
+B03,D,benchmark,sqft_pass,45,0,0,24,separate,N9 eligibility and approval pending
+B04,D,benchmark,linear_ft,20,0,0,10,separate,N9 eligibility and approval pending
+B05,D,benchmark,minute,75,0,0,60,separate,N9 eligibility and approval pending
+B06,D,benchmark,mark,50,0,0,30,separate,N9 eligibility and approval pending
+B07,D,benchmark,sqft_cycle,50,0,0,30,separate,N9 eligibility and approval pending
+B08,A,simulated,part,0,0,0,10,included,dust removal only
+C01,D,benchmark,tab,35,0,0,20,separate,N9 eligibility and approval pending
+C02,D,benchmark,panel,200,0,0,120,separate,N9 eligibility and approval pending
+C03,D,benchmark,linear_ft,65,0,0,36,separate,N9 eligibility and approval pending
+C04,D,benchmark,minute,75,0,0,60,separate,N9 eligibility and approval pending
+C05,R,benchmark,retained_piece,0,0,0,25,included,N9 eligibility and approval pending
+C06,R,benchmark,batch,0,0,0,45,included,N9 eligibility and approval pending
+C07,D,benchmark,linear_ft_coat,25,0,0,12,separate,N9 eligibility and approval pending
+D01,D,benchmark,hole,50,0,0,20,separate,N9 eligibility and approval pending
+D02,D,benchmark,opening,25,0,0,12,separate,N9 eligibility and approval pending
+D03,D,benchmark,seat,50,0,0,20,separate,N9 eligibility and approval pending
+D04,D,benchmark,installation,100,0,0,45,separate,N9 eligibility and approval pending
+D05,A,benchmark,kit,100,0,0,60,separate,N9 eligibility and approval pending
+D06,D,benchmark,item,100,0,0,60,separate,N9 eligibility and approval pending
+D07,R,benchmark,pair,100,0,0,60,separate,N9 eligibility and approval pending
+E01,R,simulated,tag,25,0,0,12,separate,paper tag only with seller review
+E02,R,benchmark,mark,0,0,0,8,included,N9 eligibility and approval pending
+E03,R,benchmark,part,25,0,0,15,separate,N9 eligibility and approval pending
+E04,A,benchmark,piece,25,0,0,12,separate,N9 eligibility and approval pending
+E05,A,benchmark,bag,50,0,0,25,separate,N9 eligibility and approval pending
+E06,A,benchmark,group,100,0,0,45,separate,N9 eligibility and approval pending
+E07,A,simulated,cut_list_copy,50,0,0,20,separate,exact cut list only
+E08,A,benchmark,code_label,35,0,0,15,separate,N9 eligibility and approval pending
+F01,D,benchmark,sqft_coat,65,0,0,36,separate,N9 eligibility and approval pending
+F02,D,benchmark,end,35,0,0,18,separate,N9 eligibility and approval pending
+F03,D,benchmark,end,50,0,0,25,separate,N9 eligibility and approval pending
+F04,D,benchmark,sqft_coat,50,0,0,30,separate,N9 eligibility and approval pending
+F05,A,benchmark,sheet,50,0,0,18,separate,N9 eligibility and approval pending
+F06,A,benchmark,package_day,100,0,0,45,separate,N9 eligibility and approval pending
+F07,R,benchmark,package,150,0,0,90,separate,N9 eligibility and approval pending
+G01,R,benchmark,dimension,50,0,0,30,separate,N9 eligibility and approval pending
+G02,R,benchmark,assembly,150,0,0,80,separate,N9 eligibility and approval pending
+G03,R,benchmark,reading,100,0,0,45,separate,N9 eligibility and approval pending
+G04,D,benchmark,board,100,0,0,55,separate,N9 eligibility and approval pending
+G05,R,benchmark,view,100,0,0,50,separate,N9 eligibility and approval pending
+G06,R,benchmark,report,300,0,0,180,separate,N9 eligibility and approval pending
+H01,R,benchmark,minute,75,0,0,60,separate,N9 eligibility and approval pending
+H02,D,benchmark,joint,200,0,0,120,separate,N9 eligibility and approval pending
+H03,R,benchmark,pair,50,0,0,20,separate,N9 eligibility and approval pending
+H04,D,benchmark,jig,,0,0,,unpriced,N9 eligibility and approval pending
+I01,R,benchmark,credit,,0,0,,unpriced,N9 eligibility and approval pending
+I02,A,benchmark,package,0,0,0,30,included,N9 eligibility and approval pending
+I03,R,benchmark,document,0,0,0,45,included,N9 eligibility and approval pending
+I04,A,benchmark,export,0,0,0,15,included,N9 eligibility and approval pending

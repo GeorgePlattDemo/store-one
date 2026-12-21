@@ -1,0 +1,157 @@
+{
+  "note": "Synthetic service-only review. Two SPF braces 16 in, parallel 30 degree miters and one centered spot each. No System manifest or actual approval.",
+  "request": {
+    "definition": "brace16-study-r1",
+    "scope": "scope-1",
+    "lines": [
+      {
+        "id": "B01",
+        "quantity": 4,
+        "unit": "end",
+        "targets": [
+          "left.a",
+          "left.b",
+          "right.a",
+          "right.b"
+        ],
+        "grit": 120,
+        "fit": "preserve dimensions, no rounding",
+        "need": "REQUIRED"
+      },
+      {
+        "id": "E01",
+        "quantity": 2,
+        "unit": "tag",
+        "method": "paper",
+        "targets": [
+          "left",
+          "right"
+        ],
+        "text": "part ID",
+        "placement": "loose removable tie, one per part",
+        "need": "REQUIRED"
+      },
+      {
+        "id": "E07",
+        "quantity": 1,
+        "unit": "cut_list_copy",
+        "document": "brace16-list-r1",
+        "paper": "letter",
+        "need": "REQUIRED"
+      },
+      {
+        "id": "A01",
+        "quantity": 1,
+        "unit": "order",
+        "recipient": "demo buyer",
+        "earliest": "2026-12-21T15:00:00-05:00",
+        "location": "STORE-1 counter",
+        "need": "REQUIRED"
+      },
+      {
+        "id": "B08",
+        "quantity": 2,
+        "unit": "part",
+        "targets": [
+          "left",
+          "right"
+        ],
+        "clean": "dry wood dust vacuum only",
+        "packing": "unwrapped",
+        "need": "REQUIRED"
+      }
+    ]
+  },
+  "publication": {
+    "definition": "brace16-study-r1",
+    "scope": "scope-1",
+    "edition": "S1-20261221-A",
+    "node": "STORE-1",
+    "until": "2026-12-21T17:00:00-05:00",
+    "disabled": [],
+    "review": {
+      "B01": {
+        "request": {
+          "id": "B01",
+          "quantity": 4,
+          "unit": "end",
+          "targets": [
+            "left.a",
+            "left.b",
+            "right.a",
+            "right.b"
+          ],
+          "grit": 120,
+          "fit": "preserve dimensions, no rounding",
+          "need": "REQUIRED"
+        },
+        "capacity": 4,
+        "billable": 4,
+        "gate": "definition checked"
+      },
+      "E01": {
+        "request": {
+          "id": "E01",
+          "quantity": 2,
+          "unit": "tag",
+          "method": "paper",
+          "targets": [
+            "left",
+            "right"
+          ],
+          "text": "part ID",
+          "placement": "loose removable tie, one per part",
+          "need": "REQUIRED"
+        },
+        "capacity": 2,
+        "billable": 2,
+        "gate": "seller checked"
+      },
+      "E07": {
+        "request": {
+          "id": "E07",
+          "quantity": 1,
+          "unit": "cut_list_copy",
+          "document": "brace16-list-r1",
+          "paper": "letter",
+          "need": "REQUIRED"
+        },
+        "capacity": 2,
+        "billable": 1,
+        "gate": "conditions checked"
+      },
+      "A01": {
+        "request": {
+          "id": "A01",
+          "quantity": 1,
+          "unit": "order",
+          "recipient": "demo buyer",
+          "earliest": "2026-12-21T15:00:00-05:00",
+          "location": "STORE-1 counter",
+          "need": "REQUIRED"
+        },
+        "capacity": 1,
+        "billable": 1,
+        "gate": "conditions checked"
+      },
+      "B08": {
+        "request": {
+          "id": "B08",
+          "quantity": 2,
+          "unit": "part",
+          "targets": [
+            "left",
+            "right"
+          ],
+          "clean": "dry wood dust vacuum only",
+          "packing": "unwrapped",
+          "need": "REQUIRED"
+        },
+        "capacity": 2,
+        "billable": 2,
+        "gate": "conditions checked"
+      }
+    },
+    "from": "2026-12-21T08:00:00-05:00"
+  }
+}
