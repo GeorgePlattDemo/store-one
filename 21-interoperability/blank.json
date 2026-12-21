@@ -1,0 +1,11 @@
+{
+  "location":"TRAINING-B",
+  "name":"Second location • Empty rack",
+  "stock":"empty",
+  "origin":"Isolation exercise",
+  "laborMinutes":60,
+  "deliveryCents":0,
+  "courierEnabled":false,
+  "minutesValid":10,
+  "inventoryHours":24
+}

@@ -1,0 +1,11 @@
+{
+  "location":"STORE-1",
+  "name":"Greensboro • Yard 01",
+  "stock":"section09",
+  "origin":"Simulated Greensboro branch",
+  "laborMinutes":180,
+  "deliveryCents":1250,
+  "courierEnabled":true,
+  "minutesValid":15,
+  "inventoryHours":24
+}

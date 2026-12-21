@@ -4,7 +4,7 @@ What can this yard supply, what will it cost, and what work will the customer st
 
 Store 1 is the first yard we intend to take through the entire process. A yard owner should be able to connect existing business software or bring a stock list, identify the work the yard offers, set limits and charges, and preview exactly what a customer will see. A customer should be able to change one requirement and see the consequences while the wood is still on the rack.
 
-This repository starts with the specifications. No Store 1 software, live business connection, customer order or machine operation is demonstrated here yet.
+[Run Yard Operations locally](21-interoperability/README.md) with Node.js 24 and Python 3.10+ using `node 36-api/server.mjs`. Open the private manager link printed in your terminal. The local study connects inventory, manufacturing estimates, selected services and simulated fulfillment. No live order, payment, external provider or machine is authorized.
 
 ## Follow one job
 

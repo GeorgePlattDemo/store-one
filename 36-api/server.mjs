@@ -1,0 +1,79 @@
+import {createServer} from 'node:http';
+import {readFileSync,mkdirSync} from 'node:fs';
+import {homedir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {protocol,configuration,check,scenarios,read} from '../22-data-model/domain.mjs';
+import {database} from '../23-persistence/db.mjs';
+import {sessions} from '../24-permissions/access.mjs';
+import {initial} from '../26-inventory/stock.mjs';
+import {snapshot,execute} from './workflow.mjs';
+import {createHash} from 'node:crypto';
+import {readdirSync} from 'node:fs';
+const root=new URL('../',import.meta.url);
+const hash=createHash('sha256');
+for(const dir of readdirSync(root).filter(d=>/^(0[89]|[1-3][0-9])-/.test(d)).sort()){
+  for(const name of readdirSync(new URL(dir+'/',root)).sort().filter(n=>/\.(json|csv|mjs|js|py|css|html)$/.test(n))){
+    hash.update(dir+'/'+name+'\0').update(readFileSync(new URL(dir+'/'+name,root)));
+  }
+}
+export const release='local-'+hash.digest('hex').slice(0,24);
+const connections=read("../21-interoperability/connectors.json");
+const files=new Map([['/',['index.html','text/html']],['/app.js',['app.js','application/javascript']],['/app.css',['app.css','text/css']]]);
+const routes=new Map([
+  ['/v1/requests',['quote']],['/v1/machine-evidence',['evidence']],
+  ['/v1/commercial-events',['accept','cancel','start','finish','inspect','reject','handoff','deliver','refer','reply','order','receipt']],
+  ['/v1/publication',['publish']]
+]);
+export async function launch(config,path,port=0){
+  const c=configuration(config);
+  const db=database(path,c,initial(c,Date.now())), auth=sessions();
+  const identity={node:c.location,release,protocol};
+  let base;
+  const server=createServer(async(req,res)=>{
+    const send=(status,data,type='application/json')=>{
+      res.writeHead(status,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store',
+        'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',
+        'Content-Security-Policy':"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"});
+      res.end(type==='application/json'?JSON.stringify(data):data);
+    };
+    try{
+      check('http://'+req.headers.host===base&&(!req.headers.origin||req.headers.origin===base),'LOCAL_ONLY',403);
+      const route=req.url;
+      if(req.method==='GET'&&files.has(route)){
+        const [file,type]=files.get(route);
+        return send(200,readFileSync(new URL('../37-yard/'+file,import.meta.url)),type);
+      }
+      if(req.method==='GET'&&route==='/health')return send(200,{...identity,data:{simulation:true,physicalAuthority:false,publication:db.settings().version,paths:[...routes.keys()]}});
+      const role=auth.identify(req.headers.authorization);
+      if(req.method==='GET'&&route==='/v1/yard')return send(200,{...identity,data:{...snapshot(db,c,role),inventoryHours:c.inventoryHours,connections,scenarios}});
+      check(req.method==='POST'&&routes.has(route),'NO_ROUTE',404);
+      check(req.headers['content-type']?.split(';')[0]==='application/json','JSON_REQUIRED',415);
+      let chunks=[],size=0;
+      for await(const chunk of req){size+=chunk.length;check(size<=65536,'REQUEST_TOO_LARGE',413);chunks.push(chunk)}
+      let b;
+      try{b=JSON.parse(Buffer.concat(chunks))}catch{check(false,'INVALID_JSON',400)}
+      check(b?.node===identity.node&&b.protocol===protocol&&b.release===release,'WRONG_SUPPLIER_OR_RELEASE',409);
+      check(routes.get(route).includes(b.action),'WRONG_PATH',400);
+      const data=execute(db,c,role,b);
+      send(200,{...identity,key:b.key,data});
+    }catch(e){send(e.status??500,{error:e.status?e.message:'LOCAL_EVALUATION_FAILED'})}
+  });
+  await new Promise((ok,fail)=>server.once('error',fail).listen(port,'127.0.0.1',ok));
+  base='http://127.0.0.1:'+server.address().port;
+  return {base,keys:auth.keys,close:()=>new Promise(ok=>server.close(()=>{db.db.close();ok()}))};
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+  process.umask(0o077);
+  const cfg=configuration(process.argv[2]?JSON.parse(readFileSync(process.argv[2])):read('../21-interoperability/store.json'));
+  const folder=process.env.YARD_HOME||join(homedir(),'.stb-yard-local');
+  mkdirSync(folder,{recursive:true,mode:0o700});
+  const app=await launch(cfg,join(folder,cfg.location+'.sqlite'),Number(process.env.PORT??0));
+  console.log('Local simulation only. Private session links expire at shutdown. Do not share the manager link.');
+  for(const [role,key] of Object.entries(app.keys)){
+    if(role==='manager'||process.env.SHOW_ROLES==='yes')
+      console.log(role,role==='system'?key:app.base+'/#'+key);
+  }
+  console.log('Location',cfg.location,'release',release);
+  for(const signal of ['SIGINT','SIGTERM'])process.once(signal,async()=>{await app.close();process.exit(0)});
+}
