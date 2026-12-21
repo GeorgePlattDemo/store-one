@@ -1,0 +1,944 @@
+[
+  {
+    "requestType": "USER_DEFINED_BOARD_V1",
+    "requestId": "MASTER-SYO-16",
+    "demand": {
+      "title": "Start your own",
+      "configurationId": "SYO-USER1-XBRACE",
+      "configurationVersion": "0.1",
+      "classId": "user_defined_board",
+      "materialDemand": {
+        "species": "spf",
+        "form": "board",
+        "nominalT": 2,
+        "nominalW": 4
+      },
+      "definedWorkpieceLengthIn": 60,
+      "requiredOps": [
+        "MITER_LIMITED",
+        "SPOT_ON_LOCATION"
+      ],
+      "sawAngleDeg": 30,
+      "cutPlane": "miter-face",
+      "datumCMethod": "REFERENCE_CUT",
+      "endRelation": "parallel",
+      "lengthDatum": "long-long-outer-edge",
+      "declaredSawCuts": 3,
+      "declaredSpotCount": 2,
+      "unresolvedConditions": [],
+      "parts": [
+        {
+          "partId": "PART-1",
+          "lengthIn": 16,
+          "features": [
+            {
+              "featureId": "SPOT-1",
+              "kind": "SPOT_ON_LOCATION",
+              "xIn": 8,
+              "locationRule": "CENTERED_ON_PART",
+              "acrossWidthRule": "CENTERED_ON_WIDE_FACE"
+            }
+          ]
+        },
+        {
+          "partId": "PART-2",
+          "lengthIn": 16,
+          "features": [
+            {
+              "featureId": "SPOT-2",
+              "kind": "SPOT_ON_LOCATION",
+              "xIn": 8,
+              "locationRule": "CENTERED_ON_PART",
+              "acrossWidthRule": "CENTERED_ON_WIDE_FACE"
+            }
+          ]
+        }
+      ]
+    },
+    "manifest": {
+      "jobId": "SYO-USER1-XBRACE",
+      "revision": "0.1",
+      "boardPartIds": [
+        "PART-1",
+        "PART-2"
+      ],
+      "sheetPackageIds": [],
+      "featureIds": [
+        "SPOT-1",
+        "SPOT-2"
+      ],
+      "items": [],
+      "unresolvedRequirements": []
+    }
+  },
+  {
+    "requestType": "USER_DEFINED_BOARD_V1",
+    "requestId": "MASTER-SYO-18",
+    "demand": {
+      "title": "Start Your Own — User 1 X brace",
+      "configurationId": "SYO-USER1-XBRACE",
+      "configurationVersion": "0.2",
+      "classId": "app.user-defined-board.v1",
+      "materialDemand": {
+        "species": "spf",
+        "form": "board",
+        "nominalT": 2,
+        "nominalW": 4
+      },
+      "definedWorkpieceLengthIn": 60,
+      "requiredOps": [
+        "MITER_LIMITED",
+        "SPOT_ON_LOCATION"
+      ],
+      "sawAngleDeg": 26.387799961243,
+      "cutPlane": "miter-face",
+      "datumCMethod": "REFERENCE_CUT",
+      "endRelation": "parallel",
+      "lengthDatum": "long-long-outer-edge",
+      "declaredSawCuts": 3,
+      "declaredSpotCount": 2,
+      "unresolvedConditions": [],
+      "parts": [
+        {
+          "partId": "PART-1",
+          "lengthIn": 18,
+          "features": [
+            {
+              "featureId": "SPOT-1",
+              "kind": "SPOT_ON_LOCATION",
+              "xIn": 9,
+              "locationRule": "CENTERED_ON_PART",
+              "acrossWidthRule": "CENTERED_ON_WIDE_FACE"
+            }
+          ]
+        },
+        {
+          "partId": "PART-2",
+          "lengthIn": 18,
+          "features": [
+            {
+              "featureId": "SPOT-2",
+              "kind": "SPOT_ON_LOCATION",
+              "xIn": 9,
+              "locationRule": "CENTERED_ON_PART",
+              "acrossWidthRule": "CENTERED_ON_WIDE_FACE"
+            }
+          ]
+        }
+      ]
+    },
+    "manifest": {
+      "jobId": "SYO-USER1-XBRACE",
+      "revision": "0.2",
+      "boardPartIds": [
+        "PART-1",
+        "PART-2"
+      ],
+      "sheetPackageIds": [],
+      "featureIds": [
+        "SPOT-1",
+        "SPOT-2"
+      ],
+      "items": [],
+      "unresolvedRequirements": []
+    }
+  },
+  {
+    "requestType": "CUT_PACKAGE_V1",
+    "requestId": "MASTER-ALCOVE-ECONOMY",
+    "demand": {
+      "configurationId": "ALCOVE-USER1",
+      "configurationVersion": "MASTER-PUBLIC-ECONOMY-1",
+      "cutPackages": [
+        {
+          "packageId": "ALCOVE-UPRIGHT-PARENTS-8-TO-7.25",
+          "material": {
+            "species": "pine",
+            "form": "board",
+            "nominalT": 1,
+            "grade": "select",
+            "nominalW": 8
+          },
+          "endCut": {
+            "angleDeg": 0
+          },
+          "finishedWidthIn": 7.25,
+          "parts": [
+            {
+              "partId": "ALCOVE-UPRIGHT-01",
+              "lengthIn": 72
+            },
+            {
+              "partId": "ALCOVE-UPRIGHT-02",
+              "lengthIn": 72
+            },
+            {
+              "partId": "ALCOVE-UPRIGHT-03",
+              "lengthIn": 72
+            },
+            {
+              "partId": "ALCOVE-UPRIGHT-04",
+              "lengthIn": 72
+            }
+          ]
+        },
+        {
+          "packageId": "ALCOVE-SHELF-PARENTS-8-TO-7.25",
+          "material": {
+            "species": "pine",
+            "form": "board",
+            "nominalT": 1,
+            "grade": "select",
+            "nominalW": 8
+          },
+          "endCut": {
+            "angleDeg": 0
+          },
+          "finishedWidthIn": 7.25,
+          "parts": [
+            {
+              "partId": "ALCOVE-SHELF-01-STRIP-01",
+              "lengthIn": 44
+            },
+            {
+              "partId": "ALCOVE-SHELF-02-STRIP-01",
+              "lengthIn": 44
+            },
+            {
+              "partId": "ALCOVE-SHELF-03-STRIP-01",
+              "lengthIn": 44
+            },
+            {
+              "partId": "ALCOVE-SHELF-04-STRIP-01",
+              "lengthIn": 44
+            },
+            {
+              "partId": "ALCOVE-SHELF-05-STRIP-01",
+              "lengthIn": 44
+            }
+          ]
+        },
+        {
+          "packageId": "ALCOVE-SHELF-PARENTS-8-TO-6.75",
+          "material": {
+            "species": "pine",
+            "form": "board",
+            "nominalT": 1,
+            "grade": "select",
+            "nominalW": 8
+          },
+          "endCut": {
+            "angleDeg": 0
+          },
+          "finishedWidthIn": 6.75,
+          "parts": [
+            {
+              "partId": "ALCOVE-SHELF-01-STRIP-02",
+              "lengthIn": 44,
+              "edgeProfiles": [
+                {
+                  "featureId": "ALCOVE-SHELF-01-STRIP-02-EDGE",
+                  "kind": "MILL_LONGITUDINAL_PROFILE",
+                  "pathLengthIn": 44,
+                  "yIn": 6.75,
+                  "totalDepthIn": 0.75
+                }
+              ]
+            },
+            {
+              "partId": "ALCOVE-SHELF-02-STRIP-02",
+              "lengthIn": 44,
+              "edgeProfiles": [
+                {
+                  "featureId": "ALCOVE-SHELF-02-STRIP-02-EDGE",
+                  "kind": "MILL_LONGITUDINAL_PROFILE",
+                  "pathLengthIn": 44,
+                  "yIn": 6.75,
+                  "totalDepthIn": 0.75
+                }
+              ]
+            },
+            {
+              "partId": "ALCOVE-SHELF-03-STRIP-02",
+              "lengthIn": 44,
+              "edgeProfiles": [
+                {
+                  "featureId": "ALCOVE-SHELF-03-STRIP-02-EDGE",
+                  "kind": "MILL_LONGITUDINAL_PROFILE",
+                  "pathLengthIn": 44,
+                  "yIn": 6.75,
+                  "totalDepthIn": 0.75
+                }
+              ]
+            },
+            {
+              "partId": "ALCOVE-SHELF-04-STRIP-02",
+              "lengthIn": 44,
+              "edgeProfiles": [
+                {
+                  "featureId": "ALCOVE-SHELF-04-STRIP-02-EDGE",
+                  "kind": "MILL_LONGITUDINAL_PROFILE",
+                  "pathLengthIn": 44,
+                  "yIn": 6.75,
+                  "totalDepthIn": 0.75
+                }
+              ]
+            },
+            {
+              "partId": "ALCOVE-SHELF-05-STRIP-02",
+              "lengthIn": 44,
+              "edgeProfiles": [
+                {
+                  "featureId": "ALCOVE-SHELF-05-STRIP-02-EDGE",
+                  "kind": "MILL_LONGITUDINAL_PROFILE",
+                  "pathLengthIn": 44,
+                  "yIn": 6.75,
+                  "totalDepthIn": 0.75
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "itemLines": [
+        {
+          "lineId": "ALCOVE-PINS-AND-SCREWS",
+          "qty": 1,
+          "requirementId": "ALCOVE-PINS-AND-SCREWS"
+        }
+      ]
+    },
+    "manifest": {
+      "jobId": "ALCOVE-USER1",
+      "revision": "MASTER-PUBLIC-ECONOMY-1",
+      "boardPartIds": [
+        "ALCOVE-UPRIGHT-01",
+        "ALCOVE-UPRIGHT-02",
+        "ALCOVE-UPRIGHT-03",
+        "ALCOVE-UPRIGHT-04",
+        "ALCOVE-SHELF-01-STRIP-01",
+        "ALCOVE-SHELF-01-STRIP-02",
+        "ALCOVE-SHELF-02-STRIP-01",
+        "ALCOVE-SHELF-02-STRIP-02",
+        "ALCOVE-SHELF-03-STRIP-01",
+        "ALCOVE-SHELF-03-STRIP-02",
+        "ALCOVE-SHELF-04-STRIP-01",
+        "ALCOVE-SHELF-04-STRIP-02",
+        "ALCOVE-SHELF-05-STRIP-01",
+        "ALCOVE-SHELF-05-STRIP-02"
+      ],
+      "sheetPackageIds": [],
+      "featureIds": [
+        "ALCOVE-SHELF-01-STRIP-02-EDGE",
+        "ALCOVE-SHELF-02-STRIP-02-EDGE",
+        "ALCOVE-SHELF-03-STRIP-02-EDGE",
+        "ALCOVE-SHELF-04-STRIP-02-EDGE",
+        "ALCOVE-SHELF-05-STRIP-02-EDGE"
+      ],
+      "items": [
+        {
+          "lineId": "ALCOVE-PINS-AND-SCREWS",
+          "qty": 1
+        }
+      ],
+      "unresolvedRequirements": []
+    }
+  },
+  {
+    "requestType": "CUT_PACKAGE_V1",
+    "requestId": "MASTER-WINDOW-SEAT",
+    "demand": {
+      "configurationId": "WINDOW-SEAT",
+      "configurationVersion": "MASTER-PUBLIC-DEFAULT-1",
+      "cutPackages": [
+        {
+          "packageId": "SIDES-1X8-TO-7",
+          "material": {
+            "species": "pine",
+            "form": "board",
+            "nominalT": 1,
+            "nominalW": 8,
+            "grade": "select"
+          },
+          "endCut": {
+            "angleDeg": 0
+          },
+          "parts": [
+            {
+              "partId": "L-UPRIGHT-01-R1",
+              "lengthIn": 94
+            },
+            {
+              "partId": "L-UPRIGHT-01-R2",
+              "lengthIn": 94
+            },
+            {
+              "partId": "L-UPRIGHT-02-R1",
+              "lengthIn": 94
+            },
+            {
+              "partId": "L-UPRIGHT-02-R2",
+              "lengthIn": 94
+            },
+            {
+              "partId": "C-UPRIGHT-01-R1",
+              "lengthIn": 94
+            },
+            {
+              "partId": "C-UPRIGHT-01-R2",
+              "lengthIn": 94
+            },
+            {
+              "partId": "C-UPRIGHT-02-R1",
+              "lengthIn": 94
+            },
+            {
+              "partId": "C-UPRIGHT-02-R2",
+              "lengthIn": 94
+            },
+            {
+              "partId": "R-UPRIGHT-01-R1",
+              "lengthIn": 94
+            },
+            {
+              "partId": "R-UPRIGHT-01-R2",
+              "lengthIn": 94
+            },
+            {
+              "partId": "R-UPRIGHT-02-R1",
+              "lengthIn": 94
+            },
+            {
+              "partId": "R-UPRIGHT-02-R2",
+              "lengthIn": 94
+            }
+          ],
+          "finishedWidthIn": 7
+        },
+        {
+          "packageId": "SHELVES-1X8-TO-7",
+          "material": {
+            "species": "pine",
+            "form": "board",
+            "nominalT": 1,
+            "nominalW": 8,
+            "grade": "select"
+          },
+          "endCut": {
+            "angleDeg": 0
+          },
+          "parts": [
+            {
+              "partId": "L-TOP-01-R1",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "L-TOP-01-R2",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "L-BOTTOM-01-R1",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "L-BOTTOM-01-R2",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "L-SHELF-01-R1",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "L-SHELF-01-R2",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "L-SHELF-02-R1",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "L-SHELF-02-R2",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "L-SHELF-03-R1",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "L-SHELF-03-R2",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "L-SHELF-04-R1",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "L-SHELF-04-R2",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "C-TOP-01-R1",
+              "lengthIn": 53.5
+            },
+            {
+              "partId": "C-TOP-01-R2",
+              "lengthIn": 53.5
+            },
+            {
+              "partId": "C-BOTTOM-01-R1",
+              "lengthIn": 53.5
+            },
+            {
+              "partId": "C-BOTTOM-01-R2",
+              "lengthIn": 53.5
+            },
+            {
+              "partId": "C-UPPER-SHELF-01-R1",
+              "lengthIn": 53.5
+            },
+            {
+              "partId": "C-UPPER-SHELF-01-R2",
+              "lengthIn": 53.5
+            },
+            {
+              "partId": "C-UPPER-DIVIDER-01-R1",
+              "lengthIn": 14
+            },
+            {
+              "partId": "C-UPPER-DIVIDER-01-R2",
+              "lengthIn": 14
+            },
+            {
+              "partId": "C-SEAT-01-R1",
+              "lengthIn": 53.5
+            },
+            {
+              "partId": "C-SEAT-01-R2",
+              "lengthIn": 53.5
+            },
+            {
+              "partId": "C-LOWER-DIVIDER-01-R1",
+              "lengthIn": 20.5
+            },
+            {
+              "partId": "C-LOWER-DIVIDER-01-R2",
+              "lengthIn": 20.5
+            },
+            {
+              "partId": "R-TOP-01-R1",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "R-TOP-01-R2",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "R-BOTTOM-01-R1",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "R-BOTTOM-01-R2",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "R-SHELF-01-R1",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "R-SHELF-01-R2",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "R-SHELF-02-R1",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "R-SHELF-02-R2",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "R-SHELF-03-R1",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "R-SHELF-03-R2",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "R-SHELF-04-R1",
+              "lengthIn": 22.5
+            },
+            {
+              "partId": "R-SHELF-04-R2",
+              "lengthIn": 22.5
+            }
+          ],
+          "finishedWidthIn": 7
+        }
+      ]
+    },
+    "manifest": {
+      "jobId": "WINDOW-SEAT",
+      "revision": "MASTER-PUBLIC-DEFAULT-1",
+      "boardPartIds": [
+        "L-UPRIGHT-01-R1",
+        "L-UPRIGHT-01-R2",
+        "L-UPRIGHT-02-R1",
+        "L-UPRIGHT-02-R2",
+        "C-UPRIGHT-01-R1",
+        "C-UPRIGHT-01-R2",
+        "C-UPRIGHT-02-R1",
+        "C-UPRIGHT-02-R2",
+        "R-UPRIGHT-01-R1",
+        "R-UPRIGHT-01-R2",
+        "R-UPRIGHT-02-R1",
+        "R-UPRIGHT-02-R2",
+        "L-TOP-01-R1",
+        "L-TOP-01-R2",
+        "L-BOTTOM-01-R1",
+        "L-BOTTOM-01-R2",
+        "L-SHELF-01-R1",
+        "L-SHELF-01-R2",
+        "L-SHELF-02-R1",
+        "L-SHELF-02-R2",
+        "L-SHELF-03-R1",
+        "L-SHELF-03-R2",
+        "L-SHELF-04-R1",
+        "L-SHELF-04-R2",
+        "C-TOP-01-R1",
+        "C-TOP-01-R2",
+        "C-BOTTOM-01-R1",
+        "C-BOTTOM-01-R2",
+        "C-UPPER-SHELF-01-R1",
+        "C-UPPER-SHELF-01-R2",
+        "C-UPPER-DIVIDER-01-R1",
+        "C-UPPER-DIVIDER-01-R2",
+        "C-SEAT-01-R1",
+        "C-SEAT-01-R2",
+        "C-LOWER-DIVIDER-01-R1",
+        "C-LOWER-DIVIDER-01-R2",
+        "R-TOP-01-R1",
+        "R-TOP-01-R2",
+        "R-BOTTOM-01-R1",
+        "R-BOTTOM-01-R2",
+        "R-SHELF-01-R1",
+        "R-SHELF-01-R2",
+        "R-SHELF-02-R1",
+        "R-SHELF-02-R2",
+        "R-SHELF-03-R1",
+        "R-SHELF-03-R2",
+        "R-SHELF-04-R1",
+        "R-SHELF-04-R2"
+      ],
+      "sheetPackageIds": [],
+      "featureIds": [],
+      "items": [],
+      "unresolvedRequirements": []
+    }
+  },
+  {
+    "requestType": "CUT_PACKAGE_V1",
+    "requestId": "MASTER-OUTDOOR",
+    "demand": {
+      "configurationId": "OUTDOOR-PICNIC-A-FRAME",
+      "configurationVersion": "MASTER-PUBLIC-GEOMETRY-2",
+      "cutPackages": [
+        {
+          "packageId": "treated|SLATS",
+          "material": {
+            "species": "syp-treated",
+            "form": "board",
+            "nominalT": 2,
+            "nominalW": 6,
+            "grade": "above-ground"
+          },
+          "endCut": {
+            "angleDeg": 0,
+            "endRelation": "parallel",
+            "lengthDatum": "long-long-outer-edge",
+            "plane": "miter-face"
+          },
+          "parts": [
+            {
+              "partId": "TOP-01",
+              "lengthIn": 72
+            },
+            {
+              "partId": "TOP-02",
+              "lengthIn": 72
+            },
+            {
+              "partId": "TOP-03",
+              "lengthIn": 72
+            },
+            {
+              "partId": "TOP-04",
+              "lengthIn": 72
+            },
+            {
+              "partId": "TOP-05",
+              "lengthIn": 72
+            },
+            {
+              "partId": "TOP-06",
+              "lengthIn": 72
+            },
+            {
+              "partId": "SEAT-01",
+              "lengthIn": 72
+            },
+            {
+              "partId": "SEAT-02",
+              "lengthIn": 72
+            },
+            {
+              "partId": "SEAT-03",
+              "lengthIn": 72
+            },
+            {
+              "partId": "SEAT-04",
+              "lengthIn": 72
+            },
+            {
+              "partId": "SEAT-05",
+              "lengthIn": 72
+            },
+            {
+              "partId": "SEAT-06",
+              "lengthIn": 72
+            }
+          ]
+        },
+        {
+          "packageId": "treated|LEGS",
+          "material": {
+            "species": "syp-treated",
+            "form": "board",
+            "nominalT": 2,
+            "nominalW": 6,
+            "grade": "above-ground"
+          },
+          "endCut": {
+            "angleDeg": 25,
+            "endRelation": "parallel",
+            "lengthDatum": "long-point-to-short-point",
+            "endPointOrientation": "long-to-short",
+            "plane": "miter-face"
+          },
+          "parts": [
+            {
+              "partId": "LEG-01",
+              "lengthIn": 31.375
+            },
+            {
+              "partId": "LEG-02",
+              "lengthIn": 31.375
+            },
+            {
+              "partId": "LEG-03",
+              "lengthIn": 31.375
+            },
+            {
+              "partId": "LEG-04",
+              "lengthIn": 31.375
+            }
+          ]
+        },
+        {
+          "packageId": "treated|BRACES",
+          "material": {
+            "species": "syp-treated",
+            "form": "board",
+            "nominalT": 2,
+            "nominalW": 4,
+            "grade": "above-ground"
+          },
+          "endCut": {
+            "angleDeg": 25,
+            "endRelation": "parallel",
+            "lengthDatum": "long-point-to-short-point",
+            "endPointOrientation": "long-to-short",
+            "plane": "miter-face"
+          },
+          "parts": [
+            {
+              "partId": "BRACE-01",
+              "lengthIn": 32.875
+            },
+            {
+              "partId": "BRACE-02",
+              "lengthIn": 32.875
+            }
+          ]
+        },
+        {
+          "packageId": "treated|SUPPORTS",
+          "material": {
+            "species": "syp-treated",
+            "form": "board",
+            "nominalT": 2,
+            "nominalW": 4,
+            "grade": "above-ground"
+          },
+          "endCut": {
+            "angleDeg": 0,
+            "endRelation": "parallel",
+            "lengthDatum": "long-long-outer-edge",
+            "plane": "miter-face"
+          },
+          "parts": [
+            {
+              "partId": "SUPPORT-01",
+              "lengthIn": 61
+            },
+            {
+              "partId": "SUPPORT-02",
+              "lengthIn": 61
+            }
+          ]
+        },
+        {
+          "packageId": "treated|CLEATS",
+          "material": {
+            "species": "syp-treated",
+            "form": "board",
+            "nominalT": 2,
+            "nominalW": 2,
+            "grade": "above-ground"
+          },
+          "endCut": {
+            "angleDeg": 0,
+            "endRelation": "parallel",
+            "lengthDatum": "long-long-outer-edge",
+            "plane": "miter-face"
+          },
+          "parts": [
+            {
+              "partId": "CLEAT-END-01",
+              "lengthIn": 34.25
+            },
+            {
+              "partId": "CLEAT-END-02",
+              "lengthIn": 34.25
+            },
+            {
+              "partId": "CLEAT-MID-01",
+              "lengthIn": 29.25
+            }
+          ]
+        }
+      ],
+      "itemLines": [
+        {
+          "lineId": "COATED|S25",
+          "qty": 100,
+          "requirement": {
+            "kind": "wood-screw",
+            "gauge": "#10",
+            "lengthIn": 2.5,
+            "finish": "coated",
+            "unit": "piece"
+          }
+        }
+      ]
+    },
+    "manifest": {
+      "jobId": "OUTDOOR-PICNIC-A-FRAME",
+      "revision": "MASTER-PUBLIC-GEOMETRY-2",
+      "boardPartIds": [
+        "TOP-01",
+        "TOP-02",
+        "TOP-03",
+        "TOP-04",
+        "TOP-05",
+        "TOP-06",
+        "SEAT-01",
+        "SEAT-02",
+        "SEAT-03",
+        "SEAT-04",
+        "SEAT-05",
+        "SEAT-06",
+        "LEG-01",
+        "LEG-02",
+        "LEG-03",
+        "LEG-04",
+        "BRACE-01",
+        "BRACE-02",
+        "SUPPORT-01",
+        "SUPPORT-02",
+        "CLEAT-END-01",
+        "CLEAT-END-02",
+        "CLEAT-MID-01"
+      ],
+      "sheetPackageIds": [],
+      "featureIds": [],
+      "items": [
+        {
+          "lineId": "COATED|S25",
+          "qty": 100
+        }
+      ],
+      "unresolvedRequirements": []
+    }
+  },
+  {
+    "requestType": "SHEET_PACKAGE_V1",
+    "requestId": "MASTER-PLAYHOUSE",
+    "demand": {
+      "configurationId": "PLAYHOUSE-ARCHED-WINDOW",
+      "configurationVersion": "w36-h24-r12-c18/18",
+      "sheet": {
+        "thicknessIn": 0.5,
+        "lengthIn": 96,
+        "widthIn": 48
+      },
+      "features": [
+        {
+          "featureId": "OPENING",
+          "kind": "ARCHED_APERTURE",
+          "placement": "CENTERED",
+          "widthIn": 36,
+          "straightHeightIn": 24,
+          "riseIn": 12,
+          "retain": "TABS",
+          "requestedTabCount": 4
+        },
+        {
+          "featureId": "CENTER-SPLIT",
+          "kind": "STRAIGHT_SPLIT",
+          "within": "OPENING",
+          "line": "VERTICAL_CENTERLINE"
+        },
+        {
+          "featureId": "CUT-LEFT",
+          "kind": "CROSSCUT",
+          "fromEnd": "LEFT",
+          "distanceIn": 18
+        },
+        {
+          "featureId": "CUT-RIGHT",
+          "kind": "CROSSCUT",
+          "fromEnd": "RIGHT",
+          "distanceIn": 18
+        }
+      ],
+      "returnAllPieces": true
+    },
+    "manifest": {
+      "jobId": "PLAYHOUSE-ARCHED-WINDOW",
+      "revision": "w36-h24-r12-c18/18",
+      "boardPartIds": [],
+      "sheetPackageIds": [
+        "PLAYHOUSE-ARCHED-WINDOW"
+      ],
+      "featureIds": [
+        "OPENING",
+        "CENTER-SPLIT",
+        "CUT-LEFT",
+        "CUT-RIGHT"
+      ],
+      "items": [],
+      "unresolvedRequirements": []
+    }
+  }
+]

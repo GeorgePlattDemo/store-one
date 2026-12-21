@@ -1,0 +1,47 @@
+{
+  "requestType": "SHEET_PACKAGE_V1",
+  "requestId": "S1-GRID",
+  "demand": {
+    "configurationId": "GRID",
+    "configurationVersion": "grid-r1",
+    "sheet": {
+      "thicknessIn": 0.5,
+      "lengthIn": 96,
+      "widthIn": 48,
+      "panelSequence": "CROSSCUT_FIRST"
+    },
+    "features": [
+      {
+        "featureId": "X24",
+        "kind": "CROSSCUT",
+        "fromEnd": "LEFT",
+        "distanceIn": 24,
+        "distanceBasis": "FINISHED_EDGE",
+        "toleranceIn": 0.0625
+      },
+      {
+        "featureId": "Y12",
+        "kind": "RIP",
+        "fromEdge": "BOTTOM",
+        "distanceIn": 12,
+        "distanceBasis": "FINISHED_EDGE",
+        "toleranceIn": 0.03125
+      }
+    ],
+    "returnAllPieces": true
+  },
+  "manifest": {
+    "jobId": "GRID",
+    "revision": "grid-r1",
+    "boardPartIds": [],
+    "sheetPackageIds": [
+      "GRID"
+    ],
+    "featureIds": [
+      "X24",
+      "Y12"
+    ],
+    "items": [],
+    "unresolvedRequirements": []
+  }
+}

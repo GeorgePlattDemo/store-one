@@ -1,0 +1,64 @@
+{
+  "requestType": "SHEET_PACKAGE_V1",
+  "requestId": "S1-ARCH-01",
+  "demand": {
+    "configurationId": "PLAYHOUSE-ARCHED-WINDOW",
+    "configurationVersion": "S1-finished-18-r1",
+    "sheet": {
+      "thicknessIn": 0.5,
+      "lengthIn": 96,
+      "widthIn": 48
+    },
+    "features": [
+      {
+        "featureId": "OPENING",
+        "kind": "ARCHED_APERTURE",
+        "placement": "CENTERED",
+        "widthIn": 36,
+        "straightHeightIn": 24,
+        "riseIn": 12,
+        "retain": "TABS",
+        "requestedTabCount": 4
+      },
+      {
+        "featureId": "CENTER-SPLIT",
+        "kind": "STRAIGHT_SPLIT",
+        "within": "OPENING",
+        "line": "VERTICAL_CENTERLINE"
+      },
+      {
+        "featureId": "CUT-LEFT",
+        "kind": "CROSSCUT",
+        "fromEnd": "LEFT",
+        "distanceIn": 18,
+        "toleranceIn": 0.0625,
+        "distanceBasis": "FINISHED_EDGE"
+      },
+      {
+        "featureId": "CUT-RIGHT",
+        "kind": "CROSSCUT",
+        "fromEnd": "RIGHT",
+        "distanceIn": 18,
+        "toleranceIn": 0.0625,
+        "distanceBasis": "FINISHED_EDGE"
+      }
+    ],
+    "returnAllPieces": true
+  },
+  "manifest": {
+    "jobId": "PLAYHOUSE-ARCHED-WINDOW",
+    "revision": "S1-finished-18-r1",
+    "boardPartIds": [],
+    "sheetPackageIds": [
+      "PLAYHOUSE-ARCHED-WINDOW"
+    ],
+    "featureIds": [
+      "OPENING",
+      "CENTER-SPLIT",
+      "CUT-LEFT",
+      "CUT-RIGHT"
+    ],
+    "items": [],
+    "unresolvedRequirements": []
+  }
+}
