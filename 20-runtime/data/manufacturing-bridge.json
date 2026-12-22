@@ -1,0 +1,81 @@
+{
+  "contractVersion": "manufacturing-bridge-v1",
+  "note": "Maps manufacturing demo SKUs (09/14) to runtime identity fields where conceptual overlap exists. Not a live join. MODELED.",
+  "manufacturingSource": "09-inventory/stock.csv via 14-manufacturing-core/catalog.mjs",
+  "storeAnswerSource": "20-runtime/data/catalog.json + stock.json",
+  "entries": [
+    {
+      "manufacturingSku": "SPF-2X4-8",
+      "runtimeMatch": {
+        "materialFamily": "spf",
+        "grade": "construction",
+        "nominal": "2x4",
+        "lengthIn": 96
+      },
+      "relation": "conceptual-overlap",
+      "note": "Same nominal class; different SKU identity and price basis. Not interchangeable in code."
+    },
+    {
+      "manufacturingSku": "SPF-2X4-10",
+      "runtimeMatch": {
+        "materialFamily": "spf",
+        "grade": "construction",
+        "nominal": "2x4",
+        "lengthIn": 120
+      },
+      "relation": "conceptual-overlap"
+    },
+    {
+      "manufacturingSku": "SPF-2X4-12",
+      "runtimeMatch": {
+        "materialFamily": "spf",
+        "grade": "construction",
+        "nominal": "2x4",
+        "lengthIn": 144
+      },
+      "relation": "conceptual-overlap"
+    },
+    {
+      "manufacturingSku": "SPF-2X4-16",
+      "runtimeMatch": {
+        "materialFamily": "spf",
+        "grade": "construction",
+        "nominal": "2x4",
+        "lengthIn": 192
+      },
+      "relation": "conceptual-overlap"
+    },
+    {
+      "manufacturingSku": "SPF-2X6-8",
+      "runtimeMatch": {
+        "materialFamily": "spf",
+        "grade": "construction",
+        "nominal": "2x6",
+        "lengthIn": 96
+      },
+      "relation": "conceptual-overlap"
+    },
+    {
+      "manufacturingSku": "DOMB-PLY34",
+      "runtimeMatch": null,
+      "relation": "manufacturing-only",
+      "note": "Sheet offering in manufacturing subset; not required in StorePort pine board demos."
+    },
+    {
+      "manufacturingSku": "MAP-PLY34",
+      "runtimeMatch": null,
+      "relation": "manufacturing-only"
+    },
+    {
+      "manufacturingSku": "S1-PINE-048096-050",
+      "runtimeMatch": null,
+      "relation": "manufacturing-only",
+      "note": "Local playhouse scenario sheet; not in runtime generator."
+    }
+  ],
+  "rules": [
+    "StorePort must never invent a manufacturing storeSku.",
+    "Manufacturing catalog must never read 20-runtime/data as its stock file in this increment.",
+    "A runtime SUPPORTABLE answer does not imply manufacturing catalog eligibility for the same line."
+  ]
+}
