@@ -8,6 +8,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { StorePort } from './store-port.mjs';
 import { normalizeQty, stockCoversLength } from '../lib/job-guards.mjs';
+import { evaluateServices } from '../lib/service-disposition.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -35,9 +36,11 @@ export class StoreOneAdapter extends StorePort {
     this.catalog = JSON.parse(readFileSync(join(this.dataDir, 'catalog.json'), 'utf8'));
     this.stockDoc = JSON.parse(readFileSync(join(this.dataDir, 'stock.json'), 'utf8'));
     this.envelope = loadJson('contracts/envelope-v1.json');
+    this.serviceRegistry = loadJson('contracts/service-registry-v1.json');
     this.catalogHash = sha256(this.catalog);
     this.stockHash = sha256(this.stockDoc);
     this.envelopeHash = sha256(this.envelope);
+    this.serviceRegistryHash = sha256(this.serviceRegistry);
     this.refuse = loadRefuseCodes();
   }
 
@@ -46,6 +49,7 @@ export class StoreOneAdapter extends StorePort {
       catalogHash: this.catalogHash,
       stockHash: this.stockHash,
       envelopeHash: this.envelopeHash,
+      serviceRegistryHash: this.serviceRegistryHash,
       itemCount: this.catalog.itemCount,
       catalogClock: this.stockDoc.catalogClock,
     };
@@ -164,21 +168,39 @@ export class StoreOneAdapter extends StorePort {
       };
     }
 
-    const lineTotal = Math.round(item.unitPriceUsd * qty * 100) / 100;
+    const svc = evaluateServices(job.services, this.serviceRegistry, this.refuse);
+    if (!svc.ok) {
+      return {
+        ...base,
+        status: svc.status,
+        refuseCode: svc.refuseCode,
+        refuseMessage: svc.refuseMessage,
+        notes: svc.notes || [],
+      };
+    }
+
+    const materialLine = {
+      kind: 'material',
+      sku: item.sku,
+      qty,
+      unitPriceUsd: item.unitPriceUsd,
+      lineTotalUsd: Math.round(item.unitPriceUsd * qty * 100) / 100,
+      modeledWorkMinutes: 0,
+    };
+    const lines = [materialLine, ...svc.lines];
+    const totalUsd =
+      Math.round((materialLine.lineTotalUsd + svc.serviceTotalUsd) * 100) / 100;
+
     return {
       ...base,
       status: 'SUPPORTABLE',
-      lines: [
-        {
-          sku: item.sku,
-          qty,
-          unitPriceUsd: item.unitPriceUsd,
-          lineTotalUsd: lineTotal,
-          modeledWorkMinutes: 0,
-        },
+      lines,
+      totalUsd,
+      modeledWorkMinutes: svc.serviceMinutes,
+      notes: [
+        'Modeled price. Reference Store One. No production authority.',
+        ...svc.notes,
       ],
-      totalUsd: lineTotal,
-      notes: ['Modeled price. Reference Store One. No production authority.'],
     };
   }
 }

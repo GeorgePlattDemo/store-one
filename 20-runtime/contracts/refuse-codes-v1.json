@@ -12,6 +12,9 @@
     "ENVELOPE_VERSION_MISMATCH": "Caller envelope pin does not match Store envelope.",
     "ADMIN_HOLD": "Steward placed an administrative hold on this class of work.",
     "INVALID_QUANTITY": "Quantity must be a positive finite number.",
-    "STOCK_LENGTH_INSUFFICIENT": "Pinned or selected stock length cannot satisfy the required length."
+    "STOCK_LENGTH_INSUFFICIENT": "Pinned or selected stock length cannot satisfy the required length.",
+    "SERVICE_UNKNOWN": "Requested service is not in the Store service registry.",
+    "SERVICE_UNSUPPORTED": "Store does not offer this service on the declared path.",
+    "SERVICE_REQUIRES_REVIEW": "Service requires individual review; not auto-answered on this path."
   }
 }

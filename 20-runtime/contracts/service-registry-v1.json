@@ -1,0 +1,80 @@
+{
+  "contractVersion": "service-registry-v1",
+  "scope": "demo-path",
+  "note": "Small fixed registry for StorePort demo jobs. Not a full yard service menu. MODELED pricing and capacity only.",
+  "dispositions": [
+    "included_with_purchase",
+    "available_extra_charge",
+    "available_staff",
+    "available_machine",
+    "requires_review",
+    "unsupported"
+  ],
+  "services": {
+    "COURTESY_ROUGH_CUT": {
+      "label": "Courtesy rough cut",
+      "disposition": "included_with_purchase",
+      "unitPriceUsd": 0,
+      "modeledWorkMinutes": 3,
+      "capacity": "staff",
+      "note": "Included with board purchase; still consumes staff time."
+    },
+    "ACCURATE_CROSSCUT": {
+      "label": "Accurate crosscut (±1/16 in)",
+      "disposition": "available_extra_charge",
+      "unitPriceUsd": 10,
+      "modeledWorkMinutes": 8,
+      "capacity": "machine_and_operator",
+      "note": "MODELED charge per cut."
+    },
+    "ACCURATE_PANEL_CUT_FINE": {
+      "label": "Accurate panel cut (±1/32 in)",
+      "disposition": "available_extra_charge",
+      "unitPriceUsd": 20,
+      "modeledWorkMinutes": 15,
+      "capacity": "machine_operator_inspection",
+      "note": "MODELED charge per cut."
+    },
+    "EDGE_SANDING": {
+      "label": "Edge sanding",
+      "disposition": "available_staff",
+      "unitPriceUsd": 0.5,
+      "modeledWorkMinutes": 4,
+      "capacity": "staff",
+      "priceUnit": "per_linear_foot_modeled",
+      "note": "MODELED; unitPriceUsd applied per requested unit qty on the service line."
+    },
+    "PICKUP": {
+      "label": "Customer pickup",
+      "disposition": "included_with_purchase",
+      "unitPriceUsd": 0,
+      "modeledWorkMinutes": 2,
+      "capacity": "staff",
+      "note": "Staging for pickup only."
+    },
+    "DELIVERY": {
+      "label": "Delivery",
+      "disposition": "requires_review",
+      "unitPriceUsd": null,
+      "modeledWorkMinutes": null,
+      "capacity": "driver_and_vehicle",
+      "note": "Not auto-priced on demo path; requires human review."
+    },
+    "ASSEMBLY": {
+      "label": "Assembly",
+      "disposition": "unsupported",
+      "unitPriceUsd": null,
+      "modeledWorkMinutes": null,
+      "capacity": null,
+      "note": "Not offered by reference Store One demo path."
+    },
+    "HARDWARE_INSTALL": {
+      "label": "Hardware installation",
+      "disposition": "unsupported",
+      "unitPriceUsd": null,
+      "modeledWorkMinutes": null,
+      "capacity": null,
+      "note": "Not offered by reference Store One demo path."
+    }
+  }
+}
