@@ -92,3 +92,20 @@ test('HTTP scope, one visit, changed prices, explicit reprice and service withdr
   assert.equal(held.status, 'UNRESOLVED');
   assert.equal(held.totalUsd, undefined);
 });
+
+test('private service requires credentials and rejects direct browser requests', async t => {
+  const key = 'b'.repeat(64);
+  const server = windowServer(undefined, key).listen(0, '127.0.0.1');
+  t.after(() => server.close());
+  await once(server, 'listening');
+  const base = 'http://127.0.0.1:' + server.address().port;
+  assert.equal((await fetch(base + '/healthz')).status, 200);
+  const job = read(join(root, 'examples/window-pilot.json')).scenarios[0].job;
+  const post = headers => fetch(base + '/v1/home-1/window-budget', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(job),
+  });
+  const authorization = 'Bearer ' + key;
+  assert.equal((await post({})).status, 403);
+  assert.equal((await post({ authorization, origin: 'http://127.0.0.1:8091' })).status, 403);
+  assert.equal((await (await post({ authorization })).json()).answer.totalUsd, 2310);
+});

@@ -37,19 +37,25 @@ function valid(job) {
   });
 }
 
-export function windowServer(createAdapter = () => new Adapter()) {
+export function windowServer(createAdapter = () => new Adapter(), token = null) {
+  if (token !== null && !/^[a-f0-9]{64}$/.test(token)) throw Error('Invalid service credential');
   return createServer(async (req, res) => {
     const send = (status, body) => {
       res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
       res.end(JSON.stringify(body));
     };
+    if (req.url === '/healthz' && req.method === 'GET') return send(200, { service: 'store-one' });
     if (req.url !== '/v1/home-1/window-budget') return send(404);
-    if (req.headers.host !== '127.0.0.1:' + req.socket.localPort ||
-        req.headers.origin !== origin) return send(403);
-    res.setHeader('Access-Control-Allow-Origin', origin);
-    res.setHeader('Access-Control-Allow-Methods', 'POST');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-    if (req.method === 'OPTIONS') return send(204);
+    if (token !== null) {
+      if (req.headers.authorization !== 'Bearer ' + token || req.headers.origin) return send(403);
+    } else {
+      if (req.headers.host !== '127.0.0.1:' + req.socket.localPort ||
+          req.headers.origin !== origin) return send(403);
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Access-Control-Allow-Methods', 'POST');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      if (req.method === 'OPTIONS') return send(204);
+    }
     if (req.method !== 'POST') return send(405);
     if (req.headers['content-type'] !== 'application/json') return send(415);
     let job;
@@ -77,5 +83,11 @@ export function windowServer(createAdapter = () => new Adapter()) {
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  windowServer().listen(8092, '127.0.0.1', () => console.log('Home-1 budgets on 127.0.0.1:8092'));
+  if (process.env.PORT) {
+    if (!process.env.WINDOW_TOKEN) throw Error('Missing service credential');
+    new Adapter(); // Fail startup if the catalog or registry cannot load.
+    windowServer(undefined, process.env.WINDOW_TOKEN).listen(Number(process.env.PORT), '::');
+  } else {
+    windowServer().listen(8092, '127.0.0.1');
+  }
 }
