@@ -1,0 +1,6 @@
+sku,materialFamily,grade,nominal,lengthIn,unitPriceUsd,offered,description
+P-PINE-1X6-96,pine,select,1x6,96,14.50,true,Partner pine 1x6 x 8ft
+P-PINE-1X6-120,pine,select,1x6,120,18.20,true,Partner pine 1x6 x 10ft
+P-POPLAR-1X4-96,poplar,clear,1x4,96,20.00,true,Partner poplar 1x4 x 8ft
+P-CHERRY-1X8-96,cherry,select,1x8,96,55.00,true,Partner cherry 1x8 x 8ft zero stock
+P-OAK-1X6-96,oak-red,select,1x6,96,42.00,false,Partner oak listed but not offered
