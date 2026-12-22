@@ -24,7 +24,7 @@ GitHub Actions workflow `store-one-runtime` on `main`:
 
 1. Generate modeled catalog from `data/price-seeds.json`
 2. Pad extended SKUs
-3. Run `node --test tests/store-port.contract.test.mjs`
+3. Run all `tests/*.test.mjs` (port paths + two-yards independence)
 4. Record adapter pins as a CI artifact
 
 A green run means the port and refuse paths still hold after catalog regeneration. It does not mean a yard is live.
@@ -41,3 +41,19 @@ Both share `StorePort` and the same envelope limits.
 ## Pricing label
 
 All unit prices in generated data are **MODELED** (documented public midpoint + 10%). See `docs/PRICING-METHOD.md`.
+
+## Two yards, one job
+
+A defining Store behavior is independent evaluation of the **same** job against **different** declared catalogs and stock.
+
+| Demonstration | Location |
+|---|---|
+| Partner A vs Partner B fixtures | `fixtures/partner-csv/`, `fixtures/partner-csv-b/` |
+| Executable example | `npm run example:two-yards` |
+| Contract tests | `tests/two-yards.contract.test.mjs` |
+
+Answers may differ in price, availability, and content hashes. System must not merge or average those answers; it presents them as attributed Store responses.
+
+## Answer shape enforcement
+
+`lib/assert-answer.mjs` checks `store-answer-v1` required fields, hash format, and status-specific requirements without a schema dependency. Contract tests call it on every evaluation path.
