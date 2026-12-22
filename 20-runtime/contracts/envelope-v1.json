@@ -1,0 +1,30 @@
+{
+  "contractVersion": "envelope-v1",
+  "cellId": "D-001",
+  "name": "Store One dimensional reference cell",
+  "status": "DECLARED_REFERENCE",
+  "limits": {
+    "maxStockLengthIn": 192,
+    "maxFinishedLengthIn": 144,
+    "minFinishedLengthIn": 6,
+    "maxWidthIn": 11.25,
+    "maxThicknessIn": 3.5,
+    "supportedSpecies": ["pine", "poplar", "oak-red", "cherry", "spf", "syp"],
+    "unsupportedSpecies": ["walnut", "maple", "white-oak", "cedar", "ipe"]
+  },
+  "operations": {
+    "CROSSCUT": { "registered": true },
+    "RIP": { "registered": true },
+    "MITER_LIMITED": { "registered": true, "maxAngleDeg": 45 },
+    "DRILL": { "registered": true },
+    "SPOT_ON_LOCATION": { "registered": true },
+    "MILL_LONGITUDINAL_PROFILE": { "registered": false },
+    "MILL_END_PROFILE": { "registered": false },
+    "CNC_POCKET": { "registered": false }
+  },
+  "notes": [
+    "Reference envelope for demonstration and contract testing.",
+    "Lengths above maxFinishedLengthIn must REFUSE with LENGTH_EXCEEDS_ENVELOPE.",
+    "Unsupported species must REFUSE with SPECIES_NOT_OFFERED."
+  ]
+}

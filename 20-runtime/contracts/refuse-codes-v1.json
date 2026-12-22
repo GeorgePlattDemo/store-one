@@ -1,0 +1,15 @@
+{
+  "contractVersion": "refuse-codes-v1",
+  "codes": {
+    "MATERIAL_NOT_IN_CATALOG": "No catalog SKU matches the required material identity.",
+    "STOCK_UNAVAILABLE": "Matching SKU exists but declared on-hand is insufficient.",
+    "LENGTH_EXCEEDS_ENVELOPE": "Required finished or stock length exceeds registered cell limit.",
+    "WIDTH_EXCEEDS_ENVELOPE": "Required width exceeds registered cell limit.",
+    "OPERATION_NOT_REGISTERED": "Required operation is not in the declared envelope.",
+    "SPECIES_NOT_OFFERED": "Species is not offered by this Store declaration.",
+    "GRADE_NOT_OFFERED": "Grade is not offered for this species in catalog.",
+    "MISSING_REQUIRED_FACT": "Job is missing a fact required for evaluation.",
+    "ENVELOPE_VERSION_MISMATCH": "Caller envelope pin does not match Store envelope.",
+    "ADMIN_HOLD": "Steward placed an administrative hold on this class of work."
+  }
+}
