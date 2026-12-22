@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scan-to-Build — One transaction · Store answers</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --card: #fff;
+      --ink: #1a1a1a;
+      --muted: #5c5c5c;
+      --line: #d9d4cb;
+      --accent: #2c5f4a;
+      --warn: #8a5a00;
+      --bad: #8b2e2e;
+      --ok: #1f6b3a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    header {
+      background: var(--ink);
+      color: #f5f5f5;
+      padding: 1.25rem 1.5rem;
+    }
+    header h1 { margin: 0 0 0.35rem; font-size: 1.25rem; font-weight: 600; }
+    header p { margin: 0; color: #c8c8c8; font-size: 0.9rem; }
+    .banner {
+      background: #fff3cd;
+      color: #5c4a00;
+      border-bottom: 1px solid #e6d89a;
+      padding: 0.65rem 1.5rem;
+      font-size: 0.85rem;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+    .tabs {
+      display: flex;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .tabs button {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font: inherit;
+    }
+    .tabs button[aria-selected="true"] {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.85rem;
+    }
+    .card h2 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+    .card h3 { margin: 0.75rem 0 0.35rem; font-size: 0.95rem; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .status {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .status.SUPPORTABLE { background: #e6f4ea; color: var(--ok); }
+    .status.REFUSED { background: #fce8e8; color: var(--bad); }
+    .status.UNAVAILABLE { background: #fce8e8; color: var(--bad); }
+    .status.UNRESOLVED { background: #fff4e0; color: var(--warn); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.4rem 0.35rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+    code, .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.8rem; word-break: break-all; }
+    .job-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .job-grid span { color: var(--muted); display: block; font-size: 0.75rem; }
+    footer {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .err { background: #fce8e8; padding: 1rem; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Scan-to-Build · One transaction</h1>
+    <p>Same customer definition. Independent Store answers. System does not merge prices.</p>
+  </header>
+  <div class="banner" id="authority-banner">
+    Loading transaction…
+  </div>
+  <main>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-customer" aria-selected="true" data-panel="customer">Customer</button>
+      <button type="button" role="tab" id="tab-store" aria-selected="false" data-panel="store">Store</button>
+      <button type="button" role="tab" id="tab-research" aria-selected="false" data-panel="research">Research</button>
+    </div>
+
+    <section id="panel-customer" class="panel active" role="tabpanel">
+      <div class="card" id="customer-job"></div>
+      <div class="card">
+        <h2>Yard answers</h2>
+        <p class="muted">Each Store answers under its own catalog and stock. Prices are not averaged.</p>
+        <div id="customer-yards"></div>
+      </div>
+      <div class="card">
+        <h2>What remains yours</h2>
+        <ul class="muted">
+          <li>Confirm measurements before any commitment.</li>
+          <li>Inspect material and parts; fit, finish, and assemble as required.</li>
+          <li>This demonstration cannot authorize production or payment.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="panel-store" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>Store view</h2>
+        <p class="muted">Inventory and service lines, capacity minutes, refuse codes, content hashes.</p>
+        <div id="store-detail"></div>
+      </div>
+    </section>
+
+    <section id="panel-research" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>Research / inspection</h2>
+        <p class="muted">Policy and full attributed payload for one transaction.</p>
+        <div id="research-detail"></div>
+      </div>
+    </section>
+
+    <footer>
+      Store One runtime · Increment 44 · <span class="mono">NO_MERGE_NO_AVERAGE</span>
+    </footer>
+  </main>
+  <script>
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function money(n) {
+      if (n == null || typeof n !== 'number') return '—';
+      return '$' + n.toFixed(2);
+    }
+
+    async function loadPayload() {
+      for (const path of ['transaction.json', 'demo-transaction.json']) {
+        try {
+          const res = await fetch(path, { cache: 'no-store' });
+          if (res.ok) return { path, data: await res.json() };
+        } catch (_) {}
+      }
+      throw new Error('Could not load transaction.json or demo-transaction.json');
+    }
+
+    function renderCustomer(data) {
+      const j = data.job;
+      document.getElementById('customer-job').innerHTML =
+        '<h2>Your definition</h2>' +
+        '<div class="job-grid">' +
+        '<div><span>Job</span>' + esc(j.jobId) + '</div>' +
+        '<div><span>Revision</span>' + esc(j.revisionId) + '</div>' +
+        '<div><span>Material</span>' + esc(j.materialFamily) + ' · ' + esc(j.grade) + '</div>' +
+        '<div><span>Size</span>' + esc(j.nominal) + ' · ' + esc(j.lengthIn) + ' in</div>' +
+        '<div><span>Qty</span>' + esc(j.qty) + '</div>' +
+        '<div><span>Services</span>' + esc((j.services || []).join(', ') || 'none') + '</div>' +
+        '</div>';
+
+      const rows = (data.presentation?.byStore || []).map(function (s) {
+        const price =
+          s.status === 'SUPPORTABLE'
+            ? '<strong>' + money(s.totalUsd) + '</strong> <span class="muted">MODELED</span>'
+            : '<span class="muted">' + esc(s.refuseCode || s.status) + '</span>';
+        return (
+          '<tr>' +
+          '<td class="mono">' + esc(s.storeId) + '</td>' +
+          '<td><span class="status ' + esc(s.status) + '">' + esc(s.status) + '</span></td>' +
+          '<td>' + price + '</td>' +
+          '</tr>'
+        );
+      }).join('');
+
+      document.getElementById('customer-yards').innerHTML =
+        '<table><thead><tr><th>Store</th><th>Status</th><th>Answer</th></tr></thead><tbody>' +
+        rows +
+        '</tbody></table>';
+    }
+
+    function renderStore(data) {
+      const blocks = (data.results || []).map(function (r) {
+        const a = r.answer;
+        const lines = (a.lines || [])
+          .map(function (l) {
+            const label = l.kind === 'service' ? (l.label || l.serviceId) : (l.sku || 'material');
+            return (
+              '<tr>' +
+              '<td>' + esc(l.kind || 'line') + '</td>' +
+              '<td class="mono">' + esc(label) + '</td>' +
+              '<td>' + esc(l.qty) + '</td>' +
+              '<td>' + money(l.unitPriceUsd) + '</td>' +
+              '<td>' + money(l.lineTotalUsd) + '</td>' +
+              '<td>' + esc(l.modeledWorkMinutes ?? '—') + '</td>' +
+              '</tr>'
+            );
+          })
+          .join('');
+
+        return (
+          '<div class="card" style="margin-top:0.75rem">' +
+          '<h3 class="mono">' + esc(r.storeId) + ' · <span class="status ' + esc(a.status) + '">' + esc(a.status) + '</span></h3>' +
+          (a.refuseCode
+            ? '<p class="muted">' + esc(a.refuseCode) + ': ' + esc(a.refuseMessage || '') + '</p>'
+            : '') +
+          '<p>Total: <strong>' +
+          (a.status === 'SUPPORTABLE' ? money(a.totalUsd) : '—') +
+          '</strong>' +
+          (a.modeledWorkMinutes != null ? ' · Capacity minutes (modeled): ' + esc(a.modeledWorkMinutes) : '') +
+          '</p>' +
+          '<table><thead><tr><th>Kind</th><th>Item</th><th>Qty</th><th>Unit</th><th>Line</th><th>Min</th></tr></thead><tbody>' +
+          (lines || '<tr><td colspan="6" class="muted">No lines</td></tr>') +
+          '</tbody></table>' +
+          '<p class="muted mono" style="margin-top:0.5rem">catalog ' +
+          esc((a.catalogHash || '').slice(0, 18)) +
+          '… · stock ' +
+          esc((a.stockHash || '').slice(0, 18)) +
+          '…</p>' +
+          '</div>'
+        );
+      }).join('');
+
+      document.getElementById('store-detail').innerHTML = blocks || '<p class="muted">No results</p>';
+    }
+
+    function renderResearch(data) {
+      const p = data.presentation || {};
+      document.getElementById('research-detail').innerHTML =
+        '<p><strong>Policy:</strong> <span class="mono">' +
+        esc(p.policy || 'NO_MERGE_NO_AVERAGE') +
+        '</span></p>' +
+        '<p><strong>Stores asked:</strong> ' +
+        esc(p.count) +
+        '</p>' +
+        '<p class="muted">combinedTotalUsd and averageTotalUsd are intentionally absent.</p>' +
+        '<h3>Job JSON</h3>' +
+        '<pre class="mono" style="white-space:pre-wrap;background:#f0eee8;padding:0.75rem;border-radius:6px;font-size:0.75rem">' +
+        esc(JSON.stringify(data.job, null, 2)) +
+        '</pre>' +
+        '<h3>Presentation byStore</h3>' +
+        '<pre class="mono" style="white-space:pre-wrap;background:#f0eee8;padding:0.75rem;border-radius:6px;font-size:0.75rem">' +
+        esc(JSON.stringify(p.byStore, null, 2)) +
+        '</pre>';
+    }
+
+    function wireTabs() {
+      document.querySelectorAll('.tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tabs button').forEach(function (b) {
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+          });
+          document.querySelectorAll('.panel').forEach(function (p) {
+            p.classList.toggle('active', p.id === 'panel-' + btn.dataset.panel);
+          });
+        });
+      });
+    }
+
+    (async function () {
+      wireTabs();
+      try {
+        const { path, data } = await loadPayload();
+        const a = data.authority || {};
+        document.getElementById('authority-banner').textContent =
+          (a.note || 'Demonstration only.') +
+          ' · Live AI ' +
+          (a.liveAi ? 'enabled' : 'disabled') +
+          ' · Production authority: ' +
+          (a.productionAuthority ? 'yes' : 'no') +
+          ' · Source: ' +
+          path;
+        renderCustomer(data);
+        renderStore(data);
+        renderResearch(data);
+      } catch (e) {
+        document.getElementById('authority-banner').textContent = 'Error loading transaction';
+        document.querySelector('main').insertAdjacentHTML(
+          'afterbegin',
+          '<div class="err">' + esc(e.message) + '</div>'
+        );
+      }
+    })();
+  </script>
+</body>
+</html>
