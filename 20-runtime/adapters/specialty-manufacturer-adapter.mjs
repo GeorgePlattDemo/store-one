@@ -176,7 +176,8 @@ export class SpecialtyManufacturerAdapter extends StorePort {
           refuseMessage: this.refuse.SERVICE_UNKNOWN,
         };
       }
-      if (svc.disposition === 'requires_review') {
+      if (!['extra_charge', 'waived', 'included'].includes(svc.disposition) ||
+          svc.offered === false || svc.available === false) {
         return {
           ok: false,
           status: 'UNRESOLVED',

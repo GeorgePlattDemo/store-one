@@ -77,3 +77,28 @@ The prior $75 visit remains a separate line on the earlier budget. If charged on
 Quantities count whole product units. A quantity-only request assumes one opening per unit and all options apply to all units. When units are supplied, each needs a distinct unitId and one openingId. Each option needs a nonempty optionUnits allocation with unique known unit IDs. All requested installation services cover all distinct openings in that request. Split different installation methods into separately scoped inquiries. FIELD_MEASURE and FIELD_MEASURE_PER_OPENING are alternative bases. DELIVERY covers one delivery per request. The service registry controls pricing and work minutes, including any zero-price waiver. Billing rules and services are included in the envelope pin. Compatibility is limited to explicitly modeled SKUs and makes no claim about manufacturer availability.
 
 Compare the fixture byte-for-byte with User-1's 04-home/window-pilot.json when both revisions are checked out. A changed answer requires a reviewed fixture refresh and updated digest in User-1. The snapshot cannot authorize a purchase.
+
+## Local Home-1 budget contract
+
+From 20-runtime run `node system/window-http.mjs` with Node 24. The browser exercise at
+`http://127.0.0.1:8091` can POST JSON to `http://127.0.0.1:8092/v1/home-1/window-budget`.
+This is a loopback-only test boundary. Origin checking is not authentication. Never expose this server to a network.
+
+Use the first job from `examples/window-pilot.json` as the request. Send a new numbered revision
+for each request, with one unit per fictional opening W-001 through W-014. Triple-pane allocations
+may cover any subset. Omit the option by sending an empty option list and empty allocation object.
+Request standard installation with or without one measurement visit. Omitting a visit proves
+nothing about payment, professional verification or approval. Only the fictional budget fields
+are accepted. The response is SystemStoreConsumer's attributed Store answer, read from current
+sandbox data on every request. A successful HTTP exchange can still carry a refusal or hold.
+
+Carry catalogHash, stockHash and envelopeHash together from the previous answer on revisions.
+Changed facts require explicit review and a new unpinned budget request. Never reuse the earlier
+amount after a hold, transport error or stale revision. Run `node --test tests/window-http.test.mjs`
+to exercise price changes and withdrawn installation against temporary Store data.
+
+For the separate reference lumber catalog, generated manifests now include catalogHash, the
+adapter's commercial fingerprint. Only the top-level generatedAt is excluded. The existing
+files map still hashes each complete serialized object including timestamps. Regenerate the
+manifest with the normal catalog build to see the new field. Older full-object hashes are
+not interchangeable with the commercial fingerprint. Specialty catalog pins are unchanged.
