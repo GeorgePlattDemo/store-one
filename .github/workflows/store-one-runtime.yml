@@ -46,22 +46,7 @@ jobs:
         run: node --test tests/store-port.contract.test.mjs
 
       - name: Record pins (teaching evidence)
-        run: |
-          node -e "
-          import { writeFileSync } from 'node:fs';
-          import { StoreOneAdapter } from './adapters/store-one-adapter.mjs';
-          import { PartnerCsvAdapter } from './adapters/partner-csv-adapter.mjs';
-          const json = new StoreOneAdapter();
-          const csv = new PartnerCsvAdapter();
-          const out = {
-            recordedAt: new Date().toISOString(),
-            note: 'CI pins only. MODELED. No live yard.',
-            jsonAdapter: await json.getPins(),
-            partnerCsv: await csv.getPins(),
-          };
-          writeFileSync('data/CI-PINS.json', JSON.stringify(out, null, 2) + '\\n');
-          console.log(JSON.stringify(out, null, 2));
-          "
+        run: node scripts/record-pins.mjs
 
       - name: Upload pins artifact
         uses: actions/upload-artifact@v4

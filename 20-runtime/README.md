@@ -2,19 +2,20 @@
 
 Executable StorePort, modeled catalog pins, partner CSV intake, and an admin CLI that changes price and stock **without editing application code**.
 
+Governing note: [docs/RUNTIME-CONTRACT.md](docs/RUNTIME-CONTRACT.md) (what is guaranteed vs not).
+
 ## Relationship to existing folders
 
 - Does **not** replace `09-inventory` worksheets or `14-manufacturing-core`.
 - Does **not** change Store Zero.
-- Catalog and stock under `20-runtime/data/` are **MODELED** (public midpoint + 10%). Method: `docs/PRICING-METHOD.md`.
+- Catalog and stock under `data/` are **MODELED** (public midpoint + 10%). Method: `docs/PRICING-METHOD.md`.
 - Answers always carry `catalogHash`, `stockHash`, and `envelopeHash`.
 
 ## Generate modeled catalog
 
 ```bash
 cd 20-runtime
-node scripts/generate-catalog.mjs
-node scripts/pad-catalog.mjs
+npm run generate
 node admin/admin-cli.mjs pins
 ```
 
@@ -35,14 +36,13 @@ node admin/admin-cli.mjs set-price <SKU> <usd>
 node admin/admin-cli.mjs set-stock <SKU> <onHand>
 ```
 
-## Tests
+## Tests and CI
 
 ```bash
-cd 20-runtime
-node scripts/generate-catalog.mjs && node scripts/pad-catalog.mjs   # once, for JSON adapter data
-npm test
-# or: node --test tests/store-port.contract.test.mjs
+npm run ci    # generate + contract tests
 ```
+
+GitHub Actions workflow **store-one-runtime** on `main` regenerates the catalog, runs the same tests, and uploads pin hashes as an artifact for teaching evidence.
 
 Covers SUPPORTABLE, REFUSED (species / length / not offered), UNAVAILABLE (zero stock), UNRESOLVED (missing facts), for both adapters.
 
