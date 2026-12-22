@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { StorePort } from './store-port.mjs';
+import { normalizeQty, stockCoversLength } from '../lib/job-guards.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -50,10 +51,6 @@ export class StoreOneAdapter extends StorePort {
     };
   }
 
-  /**
-   * Minimal deterministic evaluator for teaching + contract tests.
-   * Full manufacturing engine remains in Store Zero; this proves the port.
-   */
   async evaluate(job) {
     const evaluatedAt = new Date().toISOString();
     const base = {
@@ -135,8 +132,28 @@ export class StoreOneAdapter extends StorePort {
       };
     }
 
+    const qtyNorm = normalizeQty(job.qty);
+    if (!qtyNorm.ok) {
+      return {
+        ...base,
+        status: 'REFUSED',
+        refuseCode: 'INVALID_QUANTITY',
+        refuseMessage: this.refuse.INVALID_QUANTITY,
+      };
+    }
+    const qty = qtyNorm.qty;
+
+    if (!stockCoversLength(item, job)) {
+      return {
+        ...base,
+        status: 'REFUSED',
+        refuseCode: 'STOCK_LENGTH_INSUFFICIENT',
+        refuseMessage: this.refuse.STOCK_LENGTH_INSUFFICIENT,
+        notes: [`sku=${item.sku}`, `stockLengthIn=${item.lengthIn}`, `requiredLengthIn=${job.lengthIn}`],
+      };
+    }
+
     const st = this.stockDoc.stock[item.sku];
-    const qty = job.qty || 1;
     if (!st || st.onHand < qty) {
       return {
         ...base,
