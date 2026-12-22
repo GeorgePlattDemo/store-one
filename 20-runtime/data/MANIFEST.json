@@ -1,9 +1,10 @@
 {
-  "generatedAt": "2026-12-21T23:38:15.201Z",
+  "generatedAt": "2026-12-22T01:26:34.410Z",
   "files": {
-    "catalog.json": "sha256:ed3ff75d8537996d731add27851b220cf9450ae5d5c93b641c1cc39f2d70355c",
-    "stock.json": "sha256:06f24c93c532680d99f1b7600993b71a893b4d298e7cfb060a7af219acb4e524"
+    "catalog.json": "sha256:b1f49f4acbb5aa66e82bb4727045aa7607c2e3cc9b3ec89d99aba08c86e18b0f",
+    "stock.json": "sha256:b0c7532f01535119af60cdde1ee1b815c93908f2bcb2c5347b93625f9606d11d"
   },
-  "itemCount": 419,
-  "pricing": "MODELED public midpoint + 10%"
+  "itemCount": 258,
+  "pricing": "MODELED public midpoint + 10%",
+  "note": "Run node scripts/generate-catalog.mjs && node scripts/pad-catalog.mjs to materialize catalog.json and stock.json locally"
 }
