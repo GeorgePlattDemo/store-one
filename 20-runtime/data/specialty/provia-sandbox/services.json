@@ -6,6 +6,7 @@
   "services": [
     {
       "id": "FIELD_MEASURE",
+      "billingUnit": "visit",
       "label": "Field measurement",
       "disposition": "extra_charge",
       "capacity": "staff",
@@ -15,6 +16,7 @@
     },
     {
       "id": "DELIVERY",
+      "billingUnit": "delivery",
       "label": "Delivery to site",
       "disposition": "extra_charge",
       "capacity": "staff",
@@ -24,6 +26,7 @@
     },
     {
       "id": "REMOVE_DISPOSE_DOOR",
+      "billingUnit": "opening",
       "label": "Existing door removal and disposal",
       "disposition": "extra_charge",
       "capacity": "staff",
@@ -33,6 +36,7 @@
     },
     {
       "id": "STANDARD_INSTALL_DOOR",
+      "billingUnit": "opening",
       "label": "Standard entry door installation",
       "disposition": "extra_charge",
       "capacity": "staff",
@@ -42,6 +46,7 @@
     },
     {
       "id": "TRIM_PACKAGE",
+      "billingUnit": "opening",
       "label": "Interior and exterior trim package",
       "disposition": "extra_charge",
       "capacity": "staff",
@@ -51,6 +56,7 @@
     },
     {
       "id": "STANDARD_INSTALL_WINDOW",
+      "billingUnit": "opening",
       "label": "Standard window replacement installation",
       "disposition": "extra_charge",
       "capacity": "staff",
@@ -60,6 +66,7 @@
     },
     {
       "id": "FULL_FRAME_INSTALL_WINDOW",
+      "billingUnit": "opening",
       "label": "Full-frame window installation",
       "disposition": "extra_charge",
       "capacity": "staff",
@@ -69,6 +76,7 @@
     },
     {
       "id": "WINDOW_DISPOSAL",
+      "billingUnit": "opening",
       "label": "Existing window disposal",
       "disposition": "extra_charge",
       "capacity": "staff",
@@ -78,6 +86,7 @@
     },
     {
       "id": "FIELD_MEASURE_PER_OPENING",
+      "billingUnit": "opening",
       "label": "Field measurement per opening",
       "disposition": "extra_charge",
       "capacity": "staff",
@@ -87,6 +96,7 @@
     },
     {
       "id": "OEM_CONFIG_REVIEW",
+      "billingUnit": "request",
       "label": "Manufacturer configuration review (sandbox)",
       "disposition": "requires_review",
       "capacity": "staff",

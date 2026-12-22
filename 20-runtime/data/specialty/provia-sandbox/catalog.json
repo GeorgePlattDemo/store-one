@@ -100,6 +100,8 @@
     },
     {
       "sku": "PV-SB-OPT-GLASS-DEC",
+      "billingUnit": "unit",
+      "appliesToSkus": ["PV-SB-ENTRY-FIBER-3680"],
       "productFamily": "option",
       "description": "Decorative glass upgrade (MODELED add-on)",
       "unitPriceUsd": 325,
@@ -107,6 +109,8 @@
     },
     {
       "sku": "PV-SB-OPT-FINISH-FACTORY",
+      "billingUnit": "unit",
+      "appliesToSkus": ["PV-SB-ENTRY-FIBER-3680"],
       "productFamily": "option",
       "description": "Factory finish (MODELED add-on)",
       "unitPriceUsd": 225,
@@ -114,6 +118,8 @@
     },
     {
       "sku": "PV-SB-OPT-HARDWARE-UP",
+      "billingUnit": "unit",
+      "appliesToSkus": ["PV-SB-ENTRY-FIBER-3680"],
       "productFamily": "option",
       "description": "Hardware package upgrade (MODELED add-on)",
       "unitPriceUsd": 145,
@@ -121,6 +127,8 @@
     },
     {
       "sku": "PV-SB-OPT-TRIPLE",
+      "billingUnit": "unit",
+      "appliesToSkus": ["PV-SB-WIN-DH-ENDURE"],
       "productFamily": "option",
       "description": "Triple-pane glass upgrade (MODELED add-on)",
       "unitPriceUsd": 95,
@@ -128,6 +136,8 @@
     },
     {
       "sku": "PV-SB-OPT-GRIDS",
+      "billingUnit": "unit",
+      "appliesToSkus": ["PV-SB-WIN-DH-ENDURE"],
       "productFamily": "option",
       "description": "Decorative grids (MODELED add-on)",
       "unitPriceUsd": 45,

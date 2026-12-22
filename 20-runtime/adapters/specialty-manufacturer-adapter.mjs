@@ -24,6 +24,40 @@ function sha256Obj(obj) {
   return 'sha256:' + createHash('sha256').update(JSON.stringify(obj)).digest('hex');
 }
 
+// Legacy quantity-only budgets assume one opening per unit. Explicit allocations
+// are required for assemblies or for options that cover only some units.
+function billingScope(job, primary, qty) {
+  const unique = ids => Array.isArray(ids) && ids.every(id =>
+    typeof id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(id)) && new Set(ids).size === ids.length;
+  const { services = [], optionSkus = [], units, optionUnits } = job;
+  if (!unique(services) || !unique(optionSkus)) return null;
+  for (const field of ['series', 'style', 'productFamily']) {
+    if (job[field] !== undefined && job[field] !== primary[field]) return null;
+  }
+  if (services.includes('FIELD_MEASURE') && services.includes('FIELD_MEASURE_PER_OPENING')) return null;
+  const standard = services.includes('STANDARD_INSTALL_WINDOW');
+  const full = services.includes('FULL_FRAME_INSTALL_WINDOW');
+  if (standard && full) return null;
+  if (job.method !== undefined && (primary.productFamily !== 'window' ||
+      !['insert', 'full-frame'].includes(job.method) ||
+      (standard && job.method !== 'insert') || (full && job.method !== 'full-frame'))) return null;
+  if (units === undefined) return optionUnits === undefined ? { openingCount: qty } : null;
+  if (!Array.isArray(units) || units.length !== qty ||
+      !unique(units.map(u => u?.unitId)) || !units.every(u => unique([u.openingId]))) return null;
+  const ids = new Set(units.map(u => u.unitId));
+  if (optionSkus.length && optionUnits === undefined) return null;
+  if (optionUnits !== undefined) {
+    if (!optionUnits || typeof optionUnits !== 'object' || Array.isArray(optionUnits) ||
+        Object.keys(optionUnits).length !== optionSkus.length) return null;
+    for (const sku of optionSkus) {
+      const targets = optionUnits[sku];
+      if (!Object.hasOwn(optionUnits, sku) || !unique(targets) || !targets.length ||
+          !targets.every(id => ids.has(id))) return null;
+    }
+  }
+  return { openingCount: new Set(units.map(u => u.openingId)).size };
+}
+
 export class SpecialtyManufacturerAdapter extends StorePort {
   /**
    * @param {{ connectionId?: string, dataDir?: string }} [options]
@@ -49,6 +83,8 @@ export class SpecialtyManufacturerAdapter extends StorePort {
     this.refuse = loadJson(join(root, 'contracts', 'refuse-codes-v1.json')).codes;
     this.envelope = {
       kind: 'specialty-manufacturer-sandbox',
+      billingVersion: 'specialty-billing-v1',
+      serviceHash: sha256Obj(this.servicesDoc),
       connectionId: this.connectionId,
       liveApi: false,
       productionAuthority: false,
@@ -92,30 +128,38 @@ export class SpecialtyManufacturerAdapter extends StorePort {
     );
   }
 
-  resolveOptions(job) {
+  resolveOptions(job, primary, qty) {
     const lines = [];
     let total = 0;
     const optionSkus = job.optionSkus || [];
     for (const sku of optionSkus) {
       const opt = this.catalog.items.find((i) => i.sku === sku && i.productFamily === 'option');
-      if (!opt) {
+      if (!opt?.offered) {
         return { ok: false, code: 'SPECIALTY_SKU_NOT_FOUND', sku };
       }
+      if (opt.billingUnit !== 'unit' || !opt.appliesToSkus?.includes(primary.sku)) {
+        return { ok: false, code: 'SPECIALTY_OPTION_NOT_APPLICABLE' };
+      }
+      const targets = job.optionUnits?.[sku] ?? job.units?.map(u => u.unitId);
+      const count = targets?.length ?? qty;
+      const amount = Math.round(opt.unitPriceUsd * 100) * count / 100;
       lines.push({
         kind: 'option',
+        billingUnit: opt.billingUnit,
+        ...(targets && { unitIds: [...targets] }),
         sku: opt.sku,
         description: opt.description,
-        qty: 1,
+        qty: count,
         unitPriceUsd: opt.unitPriceUsd,
-        lineTotalUsd: opt.unitPriceUsd,
+        lineTotalUsd: amount,
         modeledWorkMinutes: 0,
       });
-      total += opt.unitPriceUsd;
+      total += amount;
     }
     return { ok: true, lines, total };
   }
 
-  resolveServices(job, productFamily) {
+  resolveServices(job, productFamily, openingCount) {
     const requested = job.services || [];
     const lines = [];
     let total = 0;
@@ -150,19 +194,27 @@ export class SpecialtyManufacturerAdapter extends StorePort {
           notes: [`service=${id}`, `productFamily=${productFamily}`],
         };
       }
+      if (!['opening', 'visit', 'delivery'].includes(svc.billingUnit)) {
+        return { ok: false, status: 'UNRESOLVED', refuseCode: 'SERVICE_REQUIRES_REVIEW',
+          refuseMessage: this.refuse.SERVICE_REQUIRES_REVIEW };
+      }
+      const count = svc.billingUnit === 'opening' ? openingCount : 1;
+      const amount = Math.round(svc.unitPriceUsd * 100) * count / 100;
+      const work = (svc.modeledWorkMinutes || 0) * count;
       lines.push({
         kind: 'service',
+        billingUnit: svc.billingUnit,
         serviceId: svc.id,
         label: svc.label,
         disposition: svc.disposition,
         capacity: svc.capacity,
-        qty: 1,
+        qty: count,
         unitPriceUsd: svc.unitPriceUsd,
-        lineTotalUsd: svc.unitPriceUsd,
-        modeledWorkMinutes: svc.modeledWorkMinutes || 0,
+        lineTotalUsd: amount,
+        modeledWorkMinutes: work,
       });
-      total += svc.unitPriceUsd;
-      minutes += svc.modeledWorkMinutes || 0;
+      total += amount;
+      minutes += work;
       notes.push(`service=${id};disposition=${svc.disposition}`);
     }
     return { ok: true, lines, total, minutes, notes };
@@ -185,8 +237,23 @@ export class SpecialtyManufacturerAdapter extends StorePort {
       ],
     };
 
-    if (job.dealerAccessCode) {
-      base.notes.push(`ownerDealerAccessCodeRef=${String(job.dealerAccessCode)}`);
+    const stop = (refuseCode, status = 'UNRESOLVED') => ({
+      ...base, status, refuseCode, refuseMessage: this.refuse[refuseCode],
+    });
+    // A budget cannot prove that a field inspection passed or authorize an order.
+    if ((job.purpose !== undefined && job.purpose !== 'budget') ||
+        job.verification !== undefined || job.openingIds !== undefined) {
+      return stop('SERVICE_REQUIRES_REVIEW');
+    }
+    if (job.envelopeHash !== undefined && job.envelopeHash !== this.envelopeHash) {
+      return stop('ENVELOPE_VERSION_MISMATCH');
+    }
+    if ((job.catalogHash !== undefined && job.catalogHash !== this.catalogHash) ||
+        (job.stockHash !== undefined && job.stockHash !== this.stockHash)) {
+      return stop('SPECIALTY_BASIS_CHANGED');
+    }
+    if (!job.sku && job.productFamily === 'window' && (!job.series || !job.style)) {
+      return stop('MISSING_REQUIRED_FACT');
     }
 
     if (!job.sku && !job.productFamily) {
@@ -221,7 +288,7 @@ export class SpecialtyManufacturerAdapter extends StorePort {
     }
 
     const qtyNorm = normalizeQty(job.qty ?? 1);
-    if (!qtyNorm.ok) {
+    if (job.qty === null || !qtyNorm.ok || !Number.isSafeInteger(qtyNorm.qty)) {
       return {
         ...base,
         status: 'REFUSED',
@@ -231,7 +298,10 @@ export class SpecialtyManufacturerAdapter extends StorePort {
     }
     const qty = qtyNorm.qty;
 
+    const scope = billingScope(job, primary, qty);
+    if (!scope) return stop('SPECIALTY_SCOPE_INVALID', 'REFUSED');
     const materialLine = {
+      billingUnit: 'unit',
       kind: 'specialty',
       sku: primary.sku,
       productFamily: primary.productFamily,
@@ -244,18 +314,17 @@ export class SpecialtyManufacturerAdapter extends StorePort {
       modeledWorkMinutes: 0,
     };
 
-    const opts = this.resolveOptions(job);
+    const opts = this.resolveOptions(job, primary, qty);
     if (!opts.ok) {
       return {
         ...base,
         status: 'REFUSED',
         refuseCode: opts.code,
         refuseMessage: this.refuse[opts.code],
-        notes: [...base.notes, `optionSku=${opts.sku}`],
       };
     }
 
-    const svc = this.resolveServices(job, primary.productFamily);
+    const svc = this.resolveServices(job, primary.productFamily, scope.openingCount);
     if (!svc.ok) {
       return {
         ...base,
@@ -270,9 +339,13 @@ export class SpecialtyManufacturerAdapter extends StorePort {
     const totalUsd =
       Math.round((materialLine.lineTotalUsd + opts.total + svc.total) * 100) / 100;
 
+    if (!Number.isSafeInteger(Math.round(totalUsd * 100)) ||
+        !Number.isSafeInteger(svc.minutes)) return stop('INVALID_QUANTITY', 'REFUSED');
     return {
       ...base,
       status: 'SUPPORTABLE',
+      purpose: 'budget',
+      ...(job.units && { units: job.units.map(({ unitId, openingId }) => ({ unitId, openingId })) }),
       lines,
       totalUsd,
       modeledWorkMinutes: svc.minutes,
