@@ -1,0 +1,12 @@
+{
+  "name": "store-one-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Store One runtime: modeled catalog, hashed contracts, StorePort adapter, admin without code changes",
+  "scripts": {
+    "generate": "node scripts/generate-catalog.mjs && node scripts/pad-catalog.mjs",
+    "pins": "node admin/admin-cli.mjs pins",
+    "list": "node admin/admin-cli.mjs list"
+  }
+}
