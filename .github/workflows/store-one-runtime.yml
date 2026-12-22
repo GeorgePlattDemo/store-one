@@ -1,0 +1,71 @@
+# Store One runtime — contract gate
+# Generates modeled catalog, runs StorePort tests. No live yard. No production authority.
+name: store-one-runtime
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '20-runtime/**'
+      - '.github/workflows/store-one-runtime.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '20-runtime/**'
+      - '.github/workflows/store-one-runtime.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    name: StorePort contract
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 20-runtime
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          check-latest: false
+
+      - name: Generate modeled catalog and stock
+        run: |
+          node scripts/generate-catalog.mjs
+          node scripts/pad-catalog.mjs
+          node admin/admin-cli.mjs pins
+
+      - name: Contract tests
+        run: node --test tests/store-port.contract.test.mjs
+
+      - name: Record pins (teaching evidence)
+        run: |
+          node -e "
+          import { writeFileSync } from 'node:fs';
+          import { StoreOneAdapter } from './adapters/store-one-adapter.mjs';
+          import { PartnerCsvAdapter } from './adapters/partner-csv-adapter.mjs';
+          const json = new StoreOneAdapter();
+          const csv = new PartnerCsvAdapter();
+          const out = {
+            recordedAt: new Date().toISOString(),
+            note: 'CI pins only. MODELED. No live yard.',
+            jsonAdapter: await json.getPins(),
+            partnerCsv: await csv.getPins(),
+          };
+          writeFileSync('data/CI-PINS.json', JSON.stringify(out, null, 2) + '\\n');
+          console.log(JSON.stringify(out, null, 2));
+          "
+
+      - name: Upload pins artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: store-one-ci-pins
+          path: 20-runtime/data/CI-PINS.json
+          retention-days: 30
