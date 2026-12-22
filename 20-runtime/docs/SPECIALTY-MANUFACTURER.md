@@ -102,3 +102,11 @@ adapter's commercial fingerprint. Only the top-level generatedAt is excluded. Th
 files map still hashes each complete serialized object including timestamps. Regenerate the
 manifest with the normal catalog build to see the new field. Older full-object hashes are
 not interchangeable with the commercial fingerprint. Specialty catalog pins are unchanged.
+
+## Project One private deployment
+
+Run the same entry point from 20-runtime with PORT and a private WINDOW_TOKEN
+(32 random bytes in lowercase hex) shared only with the User-1 server. Keep Store One
+on private networking with no public domain. GET /healthz reports service readiness.
+In this mode the budget endpoint requires bearer authentication and rejects browser
+origins. Local development without PORT retains the loopback exercise.
