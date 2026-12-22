@@ -1,0 +1,10 @@
+{
+  "storeId": "store-one-reference",
+  "label": "Store One reference yard (modeled)",
+  "generatedAt": "2026-12-21T23:38:14.389Z",
+  "priceBasis": "MODELED",
+  "priceNote": "Public retail midpoint + 10%. Not a live quote. No named dealer.",
+  "itemCount": 419,
+  "parts": 3,
+  "assemble": "node scripts/assemble-catalog.mjs"
+}
