@@ -1,12 +1,12 @@
 {
   "name": "store-one-runtime",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=20"
   },
-  "description": "Store One runtime: modeled catalog, hashed contracts, StorePort adapters, admin without code changes",
+  "description": "Store One runtime: modeled catalog, specialty manufacturer sandbox, StorePort adapters",
   "scripts": {
     "generate": "node scripts/generate-catalog.mjs && node scripts/pad-catalog.mjs",
     "pins": "node admin/admin-cli.mjs pins",
@@ -14,6 +14,7 @@
     "test": "node --test tests/*.test.mjs",
     "example:two-yards": "node examples/two-yards.mjs",
     "example:system-ask-stores": "node examples/system-ask-stores.mjs",
+    "example:specialty-package": "node examples/specialty-and-wood-package.mjs",
     "build:views": "node scripts/build-transaction-views.mjs",
     "ci": "npm run generate && npm test"
   }
