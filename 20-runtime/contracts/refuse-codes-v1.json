@@ -17,6 +17,9 @@
     "SERVICE_UNSUPPORTED": "Store does not offer this service on the declared path.",
     "SERVICE_REQUIRES_REVIEW": "Service requires individual review; not auto-answered on this path.",
     "PRODUCT_FAMILY_UNKNOWN": "Specialty product family is not offered on this manufacturer connection.",
+    "SPECIALTY_BASIS_CHANGED": "Current specialty catalog or availability differs from the requested basis.",
+    "SPECIALTY_SCOPE_INVALID": "Check unit assignments, opening coverage, method and duplicated services.",
+    "SPECIALTY_OPTION_NOT_APPLICABLE": "This option is not registered for the selected product.",
     "SPECIALTY_SKU_NOT_FOUND": "No specialty catalog SKU matches the requested product or options.",
     "SPECIALTY_SERVICE_NOT_APPLICABLE": "Requested specialty service does not apply to this product family."
   }

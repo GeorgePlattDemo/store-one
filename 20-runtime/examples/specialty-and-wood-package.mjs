@@ -34,7 +34,6 @@ const doorJob = {
   series: 'legacy',
   style: '6-panel',
   qty: 1,
-  dealerAccessCode: 'DEMO-DAC-0000',
   optionSkus: ['PV-SB-OPT-FINISH-FACTORY', 'PV-SB-OPT-HARDWARE-UP'],
   services: ['FIELD_MEASURE', 'DELIVERY', 'REMOVE_DISPOSE_DOOR', 'STANDARD_INSTALL_DOOR', 'TRIM_PACKAGE'],
 };

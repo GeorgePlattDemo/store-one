@@ -27,7 +27,7 @@ describe('SpecialtyManufacturerAdapter (ProVia-language sandbox)', () => {
     assertStoreAnswer(answer, { expectStatus: 'SUPPORTABLE' });
     assert.equal(answer.priceBasis, 'MODELED');
     assert.ok(answer.totalUsd > 1000);
-    assert.ok(answer.notes.some((n) => n.includes('DEMO-1')));
+    assert.doesNotMatch(JSON.stringify(answer), /DEMO-1|dealerAccessCode/i);
   });
 
   it('answers windows by series and style', async () => {

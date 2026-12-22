@@ -44,7 +44,6 @@ const answer = await specialty.evaluate({
   revisionId: 'r1',
   productFamily: 'entry_door',
   style: '6-panel',
-  dealerAccessCode: 'owner-supplied-code',
   optionSkus: ['PV-SB-OPT-FINISH-FACTORY'],
   services: ['FIELD_MEASURE', 'DELIVERY', 'STANDARD_INSTALL_DOOR'],
 });
@@ -55,3 +54,26 @@ Package demo (wood + door + windows):
 ```bash
 npm run example:specialty-package
 ```
+
+## Window pilot • budget only
+
+Run from 20-runtime with Node 20 or later.
+
+```sh
+node --test tests/specialty-manufacturer.contract.test.mjs tests/window-pilot.test.mjs
+node examples/window-pilot.mjs | diff -u examples/window-pilot.json -
+```
+
+The fixture contains exact requests and attributed modeled answers from the read-only consumer. The generator omits the two clocks for repeatability. No account, home export, dealer code or network is needed. Legacy dealerAccessCode input is ignored. Keep actual credentials outside the sandbox.
+
+| Revision | Requested work | Modeled budget |
+|---|---|---:|
+| r1 | W-003, W-007 and W-014 with triple glass, three insert installations, one visit | $2,310 |
+| mixed | Same three with the upgrade on W-003 and W-007 only | $2,215 |
+| r2 | W-003 and W-007 only, both upgraded. No second visit | $1,490 |
+
+The prior $75 visit remains a separate line on the earlier budget. If charged once, the combined expense with r2 would be $1,565. No payment, credit, field verification or acceptance is implied. The r2 request excludes W-014 after the fictional flashing finding. The owner keeps the outstanding scope. Each Store call is stateless, so a future scheduler must prevent repeat dispatch and duplicate billing.
+
+Quantities count whole product units. A quantity-only request assumes one opening per unit and all options apply to all units. When units are supplied, each needs a distinct unitId and one openingId. Each option needs a nonempty optionUnits allocation with unique known unit IDs. All requested installation services cover all distinct openings in that request. Split different installation methods into separately scoped inquiries. FIELD_MEASURE and FIELD_MEASURE_PER_OPENING are alternative bases. DELIVERY covers one delivery per request. The service registry controls pricing and work minutes, including any zero-price waiver. Billing rules and services are included in the envelope pin. Compatibility is limited to explicitly modeled SKUs and makes no claim about manufacturer availability.
+
+Compare the fixture byte-for-byte with User-1's 04-home/window-pilot.json when both revisions are checked out. A changed answer requires a reviewed fixture refresh and updated digest in User-1. The snapshot cannot authorize a purchase.

@@ -1,0 +1,360 @@
+{
+  "schema": "home-1-window-pilot-v1",
+  "scenarios": [
+    {
+      "job": {
+        "jobId": "home-1-windows",
+        "revisionId": "r1",
+        "purpose": "budget",
+        "sku": "PV-SB-WIN-DH-ENDURE",
+        "method": "insert",
+        "qty": 3,
+        "units": [
+          {
+            "unitId": "U-003",
+            "openingId": "W-003"
+          },
+          {
+            "unitId": "U-007",
+            "openingId": "W-007"
+          },
+          {
+            "unitId": "U-014",
+            "openingId": "W-014"
+          }
+        ],
+        "optionSkus": [
+          "PV-SB-OPT-TRIPLE"
+        ],
+        "optionUnits": {
+          "PV-SB-OPT-TRIPLE": [
+            "U-003",
+            "U-007",
+            "U-014"
+          ]
+        },
+        "services": [
+          "STANDARD_INSTALL_WINDOW",
+          "FIELD_MEASURE"
+        ]
+      },
+      "storeId": "store-one-specialty-provia-sandbox",
+      "answer": {
+        "contractVersion": "store-answer-v1",
+        "jobId": "home-1-windows",
+        "revisionId": "r1",
+        "catalogHash": "sha256:f53d397f4a9ba3d87042f59dbb8b5f274288d9fd023bc3a002b43ec1d94b316a",
+        "stockHash": "sha256:b3f96fbe21b95382eca02bac794d8bf60719869fb8d2d14fa5ecab3da411b509",
+        "envelopeHash": "sha256:035bd458bba9c4d45f5187a3ec09f7b0419419028e60995aec0932fc32ade524",
+        "priceBasis": "MODELED",
+        "notes": [
+          "Specialty manufacturer sandbox (provia-sandbox).",
+          "MODELED prices only. No live OEM API. No production authority.",
+          "service=STANDARD_INSTALL_WINDOW;disposition=extra_charge",
+          "service=FIELD_MEASURE;disposition=extra_charge",
+          "publicDesignTool=https://www.provia.com/design-center/envision/"
+        ],
+        "status": "SUPPORTABLE",
+        "purpose": "budget",
+        "units": [
+          {
+            "unitId": "U-003",
+            "openingId": "W-003"
+          },
+          {
+            "unitId": "U-007",
+            "openingId": "W-007"
+          },
+          {
+            "unitId": "U-014",
+            "openingId": "W-014"
+          }
+        ],
+        "lines": [
+          {
+            "billingUnit": "unit",
+            "kind": "specialty",
+            "sku": "PV-SB-WIN-DH-ENDURE",
+            "productFamily": "window",
+            "series": "endure",
+            "style": "double-hung",
+            "description": "Endure double-hung replacement window (sandbox sample)",
+            "qty": 3,
+            "unitPriceUsd": 425,
+            "lineTotalUsd": 1275,
+            "modeledWorkMinutes": 0
+          },
+          {
+            "kind": "option",
+            "billingUnit": "unit",
+            "unitIds": [
+              "U-003",
+              "U-007",
+              "U-014"
+            ],
+            "sku": "PV-SB-OPT-TRIPLE",
+            "description": "Triple-pane glass upgrade (MODELED add-on)",
+            "qty": 3,
+            "unitPriceUsd": 95,
+            "lineTotalUsd": 285,
+            "modeledWorkMinutes": 0
+          },
+          {
+            "kind": "service",
+            "billingUnit": "opening",
+            "serviceId": "STANDARD_INSTALL_WINDOW",
+            "label": "Standard window replacement installation",
+            "disposition": "extra_charge",
+            "capacity": "staff",
+            "qty": 3,
+            "unitPriceUsd": 225,
+            "lineTotalUsd": 675,
+            "modeledWorkMinutes": 360
+          },
+          {
+            "kind": "service",
+            "billingUnit": "visit",
+            "serviceId": "FIELD_MEASURE",
+            "label": "Field measurement",
+            "disposition": "extra_charge",
+            "capacity": "staff",
+            "qty": 1,
+            "unitPriceUsd": 75,
+            "lineTotalUsd": 75,
+            "modeledWorkMinutes": 45
+          }
+        ],
+        "totalUsd": 2310,
+        "modeledWorkMinutes": 405
+      }
+    },
+    {
+      "job": {
+        "jobId": "home-1-windows",
+        "revisionId": "mixed",
+        "purpose": "budget",
+        "sku": "PV-SB-WIN-DH-ENDURE",
+        "method": "insert",
+        "qty": 3,
+        "units": [
+          {
+            "unitId": "U-003",
+            "openingId": "W-003"
+          },
+          {
+            "unitId": "U-007",
+            "openingId": "W-007"
+          },
+          {
+            "unitId": "U-014",
+            "openingId": "W-014"
+          }
+        ],
+        "optionSkus": [
+          "PV-SB-OPT-TRIPLE"
+        ],
+        "optionUnits": {
+          "PV-SB-OPT-TRIPLE": [
+            "U-003",
+            "U-007"
+          ]
+        },
+        "services": [
+          "STANDARD_INSTALL_WINDOW",
+          "FIELD_MEASURE"
+        ]
+      },
+      "storeId": "store-one-specialty-provia-sandbox",
+      "answer": {
+        "contractVersion": "store-answer-v1",
+        "jobId": "home-1-windows",
+        "revisionId": "mixed",
+        "catalogHash": "sha256:f53d397f4a9ba3d87042f59dbb8b5f274288d9fd023bc3a002b43ec1d94b316a",
+        "stockHash": "sha256:b3f96fbe21b95382eca02bac794d8bf60719869fb8d2d14fa5ecab3da411b509",
+        "envelopeHash": "sha256:035bd458bba9c4d45f5187a3ec09f7b0419419028e60995aec0932fc32ade524",
+        "priceBasis": "MODELED",
+        "notes": [
+          "Specialty manufacturer sandbox (provia-sandbox).",
+          "MODELED prices only. No live OEM API. No production authority.",
+          "service=STANDARD_INSTALL_WINDOW;disposition=extra_charge",
+          "service=FIELD_MEASURE;disposition=extra_charge",
+          "publicDesignTool=https://www.provia.com/design-center/envision/"
+        ],
+        "status": "SUPPORTABLE",
+        "purpose": "budget",
+        "units": [
+          {
+            "unitId": "U-003",
+            "openingId": "W-003"
+          },
+          {
+            "unitId": "U-007",
+            "openingId": "W-007"
+          },
+          {
+            "unitId": "U-014",
+            "openingId": "W-014"
+          }
+        ],
+        "lines": [
+          {
+            "billingUnit": "unit",
+            "kind": "specialty",
+            "sku": "PV-SB-WIN-DH-ENDURE",
+            "productFamily": "window",
+            "series": "endure",
+            "style": "double-hung",
+            "description": "Endure double-hung replacement window (sandbox sample)",
+            "qty": 3,
+            "unitPriceUsd": 425,
+            "lineTotalUsd": 1275,
+            "modeledWorkMinutes": 0
+          },
+          {
+            "kind": "option",
+            "billingUnit": "unit",
+            "unitIds": [
+              "U-003",
+              "U-007"
+            ],
+            "sku": "PV-SB-OPT-TRIPLE",
+            "description": "Triple-pane glass upgrade (MODELED add-on)",
+            "qty": 2,
+            "unitPriceUsd": 95,
+            "lineTotalUsd": 190,
+            "modeledWorkMinutes": 0
+          },
+          {
+            "kind": "service",
+            "billingUnit": "opening",
+            "serviceId": "STANDARD_INSTALL_WINDOW",
+            "label": "Standard window replacement installation",
+            "disposition": "extra_charge",
+            "capacity": "staff",
+            "qty": 3,
+            "unitPriceUsd": 225,
+            "lineTotalUsd": 675,
+            "modeledWorkMinutes": 360
+          },
+          {
+            "kind": "service",
+            "billingUnit": "visit",
+            "serviceId": "FIELD_MEASURE",
+            "label": "Field measurement",
+            "disposition": "extra_charge",
+            "capacity": "staff",
+            "qty": 1,
+            "unitPriceUsd": 75,
+            "lineTotalUsd": 75,
+            "modeledWorkMinutes": 45
+          }
+        ],
+        "totalUsd": 2215,
+        "modeledWorkMinutes": 405
+      }
+    },
+    {
+      "job": {
+        "jobId": "home-1-windows",
+        "revisionId": "r2",
+        "purpose": "budget",
+        "sku": "PV-SB-WIN-DH-ENDURE",
+        "method": "insert",
+        "qty": 2,
+        "units": [
+          {
+            "unitId": "U-003",
+            "openingId": "W-003"
+          },
+          {
+            "unitId": "U-007",
+            "openingId": "W-007"
+          }
+        ],
+        "optionSkus": [
+          "PV-SB-OPT-TRIPLE"
+        ],
+        "optionUnits": {
+          "PV-SB-OPT-TRIPLE": [
+            "U-003",
+            "U-007"
+          ]
+        },
+        "services": [
+          "STANDARD_INSTALL_WINDOW"
+        ]
+      },
+      "storeId": "store-one-specialty-provia-sandbox",
+      "answer": {
+        "contractVersion": "store-answer-v1",
+        "jobId": "home-1-windows",
+        "revisionId": "r2",
+        "catalogHash": "sha256:f53d397f4a9ba3d87042f59dbb8b5f274288d9fd023bc3a002b43ec1d94b316a",
+        "stockHash": "sha256:b3f96fbe21b95382eca02bac794d8bf60719869fb8d2d14fa5ecab3da411b509",
+        "envelopeHash": "sha256:035bd458bba9c4d45f5187a3ec09f7b0419419028e60995aec0932fc32ade524",
+        "priceBasis": "MODELED",
+        "notes": [
+          "Specialty manufacturer sandbox (provia-sandbox).",
+          "MODELED prices only. No live OEM API. No production authority.",
+          "service=STANDARD_INSTALL_WINDOW;disposition=extra_charge",
+          "publicDesignTool=https://www.provia.com/design-center/envision/"
+        ],
+        "status": "SUPPORTABLE",
+        "purpose": "budget",
+        "units": [
+          {
+            "unitId": "U-003",
+            "openingId": "W-003"
+          },
+          {
+            "unitId": "U-007",
+            "openingId": "W-007"
+          }
+        ],
+        "lines": [
+          {
+            "billingUnit": "unit",
+            "kind": "specialty",
+            "sku": "PV-SB-WIN-DH-ENDURE",
+            "productFamily": "window",
+            "series": "endure",
+            "style": "double-hung",
+            "description": "Endure double-hung replacement window (sandbox sample)",
+            "qty": 2,
+            "unitPriceUsd": 425,
+            "lineTotalUsd": 850,
+            "modeledWorkMinutes": 0
+          },
+          {
+            "kind": "option",
+            "billingUnit": "unit",
+            "unitIds": [
+              "U-003",
+              "U-007"
+            ],
+            "sku": "PV-SB-OPT-TRIPLE",
+            "description": "Triple-pane glass upgrade (MODELED add-on)",
+            "qty": 2,
+            "unitPriceUsd": 95,
+            "lineTotalUsd": 190,
+            "modeledWorkMinutes": 0
+          },
+          {
+            "kind": "service",
+            "billingUnit": "opening",
+            "serviceId": "STANDARD_INSTALL_WINDOW",
+            "label": "Standard window replacement installation",
+            "disposition": "extra_charge",
+            "capacity": "staff",
+            "qty": 2,
+            "unitPriceUsd": 225,
+            "lineTotalUsd": 450,
+            "modeledWorkMinutes": 240
+          }
+        ],
+        "totalUsd": 1490,
+        "modeledWorkMinutes": 240
+      }
+    }
+  ]
+}
