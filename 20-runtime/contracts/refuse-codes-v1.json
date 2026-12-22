@@ -10,6 +10,8 @@
     "GRADE_NOT_OFFERED": "Grade is not offered for this species in catalog.",
     "MISSING_REQUIRED_FACT": "Job is missing a fact required for evaluation.",
     "ENVELOPE_VERSION_MISMATCH": "Caller envelope pin does not match Store envelope.",
-    "ADMIN_HOLD": "Steward placed an administrative hold on this class of work."
+    "ADMIN_HOLD": "Steward placed an administrative hold on this class of work.",
+    "INVALID_QUANTITY": "Quantity must be a positive finite number.",
+    "STOCK_LENGTH_INSUFFICIENT": "Pinned or selected stock length cannot satisfy the required length."
   }
 }

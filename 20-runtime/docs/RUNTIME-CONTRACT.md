@@ -3,6 +3,8 @@
 **Status:** Synthetic reference infrastructure for teaching, research, and partner integration trials.  
 **Authority:** No live yard, payment, or production authority. Store Zero remains the manufacturing-cycle specimen until a deliberate merge.
 
+Inventory authority: [INVENTORY-AUTHORITY.md](INVENTORY-AUTHORITY.md) (Increment 39).
+
 ## What is guaranteed
 
 1. **StorePort** — every adapter implements `evaluate(job)` and `getPins()`.
@@ -17,6 +19,7 @@
 - Dealer list prices
 - Machine registration or cut authority
 - Integration with System main (explicit future step)
+- Identity between section 09 manufacturing SKUs and runtime StorePort SKUs without the bridge
 
 ## Continuous verification
 
@@ -24,19 +27,19 @@ GitHub Actions workflow `store-one-runtime` on `main`:
 
 1. Generate modeled catalog from `data/price-seeds.json`
 2. Pad extended SKUs
-3. Run all `tests/*.test.mjs` (port paths + two-yards independence)
+3. Run all `tests/*.test.mjs` (port paths, two-yards, refusal expansion, authority)
 4. Record adapter pins as a CI artifact
 
-A green run means the port and refuse paths still hold after catalog regeneration. It does not mean a yard is live.
+Deferred (non-gating): section 09–19 manufacturing suites, 24-permissions, 34-commercial — until a later inventory merge. See INVENTORY-AUTHORITY.md.
+
+A green run means the StorePort claims still hold after catalog regeneration. It does not mean a yard is live.
 
 ### Branch protection (`main`)
 
 Repository ruleset **main-store-one-runtime-gate** (active):
 
-- Target: `refs/heads/main`
-- Required status check: **StorePort contract** (strict — branch must be up to date)
-- Pull request required for changes; force-push (non-fast-forward) blocked
-- No bypass actors configured
+- Required status check: **StorePort contract**
+- Pull request required; force-push blocked; no bypass actors
 
 Ruleset: https://github.com/GeorgePlattDemo/store-one/rules/30181142
 
@@ -55,16 +58,17 @@ All unit prices in generated data are **MODELED** (documented public midpoint + 
 
 ## Two yards, one job
 
-A defining Store behavior is independent evaluation of the **same** job against **different** declared catalogs and stock.
+Independent evaluation of the same job against different catalogs and stock. System must not merge those answers.
 
-| Demonstration | Location |
-|---|---|
-| Partner A vs Partner B fixtures | `fixtures/partner-csv/`, `fixtures/partner-csv-b/` |
-| Executable example | `npm run example:two-yards` |
-| Contract tests | `tests/two-yards.contract.test.mjs` |
+## Refusal expansion (Increment 40)
 
-Answers may differ in price, availability, and content hashes. System must not merge or average those answers; it presents them as attributed Store responses.
+In addition to species, envelope, and stock-unavailable paths, StorePort adapters must:
+
+- **REFUSE** `qty <= 0` or non-finite quantity (`INVALID_QUANTITY`)
+- **REFUSE** a selected or pinned SKU whose `lengthIn` cannot satisfy the job `lengthIn` (`STOCK_LENGTH_INSUFFICIENT`)
+
+Contract tests under `tests/refusal-expansion.contract.test.mjs` are designed to fail if those answers become incorrect again.
 
 ## Answer shape enforcement
 
-`lib/assert-answer.mjs` checks `store-answer-v1` required fields, hash format, and status-specific requirements without a schema dependency. Contract tests call it on every evaluation path.
+`lib/assert-answer.mjs` checks `store-answer-v1` required fields, hash format, and status-specific requirements without a schema dependency.

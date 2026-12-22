@@ -2,13 +2,13 @@
 /**
  * Partner CSV Store adapter — same StorePort as StoreOneAdapter.
  * Reads catalog.csv + stock.csv declared by a yard (or synthetic partner fixture).
- * Does not invent prices or stock; missing rows refuse or go unavailable.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { StorePort } from './store-port.mjs';
+import { normalizeQty, stockCoversLength } from '../lib/job-guards.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -25,7 +25,6 @@ function sha256Obj(obj) {
   return 'sha256:' + createHash('sha256').update(JSON.stringify(obj)).digest('hex');
 }
 
-/** Minimal CSV parser: header row, comma-separated, no embedded commas in fields. */
 export function parseCsv(text) {
   const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim().length);
   if (lines.length < 1) return { headers: [], rows: [] };
@@ -49,9 +48,6 @@ function num(v) {
 }
 
 export class PartnerCsvAdapter extends StorePort {
-  /**
-   * @param {{ catalogCsvPath?: string, stockCsvPath?: string, envelopePath?: string }} options
-   */
   constructor(options = {}) {
     super();
     this.catalogCsvPath =
@@ -191,8 +187,33 @@ export class PartnerCsvAdapter extends StorePort {
       };
     }
 
+    const qtyNorm = normalizeQty(job.qty);
+    if (!qtyNorm.ok) {
+      return {
+        ...base,
+        status: 'REFUSED',
+        refuseCode: 'INVALID_QUANTITY',
+        refuseMessage: this.refuse.INVALID_QUANTITY,
+      };
+    }
+    const qty = qtyNorm.qty;
+
+    if (!stockCoversLength(item, job)) {
+      return {
+        ...base,
+        status: 'REFUSED',
+        refuseCode: 'STOCK_LENGTH_INSUFFICIENT',
+        refuseMessage: this.refuse.STOCK_LENGTH_INSUFFICIENT,
+        notes: [
+          ...base.notes,
+          `sku=${item.sku}`,
+          `stockLengthIn=${item.lengthIn}`,
+          `requiredLengthIn=${job.lengthIn}`,
+        ],
+      };
+    }
+
     const st = this.stock[item.sku];
-    const qty = job.qty || 1;
     if (!st || st.onHand < qty) {
       return {
         ...base,
