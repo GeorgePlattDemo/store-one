@@ -1,6 +1,6 @@
-# 20 · Runtime contracts, adapter, and admin
+# 20 · Runtime contracts, adapters, and admin
 
-Executable StorePort, modeled catalog pins, and an admin CLI that changes price and stock **without editing application code**.
+Executable StorePort, modeled catalog pins, partner CSV intake, and an admin CLI that changes price and stock **without editing application code**.
 
 ## Relationship to existing folders
 
@@ -9,16 +9,23 @@ Executable StorePort, modeled catalog pins, and an admin CLI that changes price 
 - Catalog and stock under `20-runtime/data/` are **MODELED** (public midpoint + 10%). Method: `docs/PRICING-METHOD.md`.
 - Answers always carry `catalogHash`, `stockHash`, and `envelopeHash`.
 
-## Generate full modeled catalog (~419 SKUs)
+## Generate modeled catalog
 
 ```bash
 cd 20-runtime
-node scripts/generate-catalog.mjs   # after this file is on main
+node scripts/generate-catalog.mjs
 node scripts/pad-catalog.mjs
 node admin/admin-cli.mjs pins
 ```
 
-`data/price-seeds.json` holds the midpoint inputs. No dealer names in catalog JSON.
+## Adapters (same StorePort)
+
+| Adapter | Source |
+|---|---|
+| `StoreOneAdapter` | `data/catalog.json` + `stock.json` |
+| `PartnerCsvAdapter` | `fixtures/partner-csv/catalog.csv` + `stock.csv` (replaceable) |
+
+A yard can drop new CSVs without changing application code. Column names are the v1 contract.
 
 ## Admin
 
@@ -26,22 +33,18 @@ node admin/admin-cli.mjs pins
 node admin/admin-cli.mjs list --family pine
 node admin/admin-cli.mjs set-price <SKU> <usd>
 node admin/admin-cli.mjs set-stock <SKU> <onHand>
-node admin/admin-cli.mjs add --family pine --grade select --nominal 1x6 --lengthFt 10 --price 25.50 --onHand 12
 ```
 
-## Evaluate
+## Tests
 
 ```bash
-node -e "
-import { StoreOneAdapter } from './adapters/store-one-adapter.mjs';
-const s = new StoreOneAdapter();
-console.log(await s.getPins());
-console.log(await s.evaluate({
-  jobId: 'j1', revisionId: 'r1',
-  materialFamily: 'pine', grade: 'select', nominal: '1x6', lengthIn: 72, qty: 1
-}));
-"
+cd 20-runtime
+node scripts/generate-catalog.mjs && node scripts/pad-catalog.mjs   # once, for JSON adapter data
+npm test
+# or: node --test tests/store-port.contract.test.mjs
 ```
+
+Covers SUPPORTABLE, REFUSED (species / length / not offered), UNAVAILABLE (zero stock), UNRESOLVED (missing facts), for both adapters.
 
 ## Integrity
 
