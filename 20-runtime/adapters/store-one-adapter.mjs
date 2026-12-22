@@ -1,0 +1,169 @@
+/**
+ * Store One adapter — evaluates jobs against data/catalog.json + stock.json + envelope.
+ * Executable reference implementation. No live dealer integration.
+ */
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { StorePort } from './store-port.mjs';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const root = join(__dirname, '..');
+
+function loadJson(rel) {
+  return JSON.parse(readFileSync(join(root, rel), 'utf8'));
+}
+
+function sha256(obj) {
+  return 'sha256:' + createHash('sha256').update(JSON.stringify(obj)).digest('hex');
+}
+
+function loadRefuseCodes() {
+  return loadJson('contracts/refuse-codes-v1.json').codes;
+}
+
+export class StoreOneAdapter extends StorePort {
+  constructor(options = {}) {
+    super();
+    this.dataDir = options.dataDir || join(root, 'data');
+    this.reload();
+  }
+
+  reload() {
+    this.catalog = JSON.parse(readFileSync(join(this.dataDir, 'catalog.json'), 'utf8'));
+    this.stockDoc = JSON.parse(readFileSync(join(this.dataDir, 'stock.json'), 'utf8'));
+    this.envelope = loadJson('contracts/envelope-v1.json');
+    this.catalogHash = sha256(this.catalog);
+    this.stockHash = sha256(this.stockDoc);
+    this.envelopeHash = sha256(this.envelope);
+    this.refuse = loadRefuseCodes();
+  }
+
+  async getPins() {
+    return {
+      catalogHash: this.catalogHash,
+      stockHash: this.stockHash,
+      envelopeHash: this.envelopeHash,
+      itemCount: this.catalog.itemCount,
+      catalogClock: this.stockDoc.catalogClock,
+    };
+  }
+
+  /**
+   * Minimal deterministic evaluator for teaching + contract tests.
+   * Full manufacturing engine remains in Store Zero; this proves the port.
+   */
+  async evaluate(job) {
+    const evaluatedAt = new Date().toISOString();
+    const base = {
+      contractVersion: 'store-answer-v1',
+      jobId: job.jobId || 'unknown',
+      revisionId: job.revisionId || 'unknown',
+      catalogHash: this.catalogHash,
+      stockHash: this.stockHash,
+      envelopeHash: this.envelopeHash,
+      evaluatedAt,
+      priceBasis: 'MODELED',
+    };
+
+    if (!job.materialFamily && !job.sku) {
+      return {
+        ...base,
+        status: 'UNRESOLVED',
+        refuseCode: 'MISSING_REQUIRED_FACT',
+        refuseMessage: this.refuse.MISSING_REQUIRED_FACT,
+      };
+    }
+
+    const family = job.materialFamily;
+    if (family && this.envelope.limits.unsupportedSpecies?.includes(family)) {
+      return {
+        ...base,
+        status: 'REFUSED',
+        refuseCode: 'SPECIES_NOT_OFFERED',
+        refuseMessage: this.refuse.SPECIES_NOT_OFFERED,
+      };
+    }
+
+    if (job.lengthIn != null && job.lengthIn > this.envelope.limits.maxFinishedLengthIn) {
+      return {
+        ...base,
+        status: 'REFUSED',
+        refuseCode: 'LENGTH_EXCEEDS_ENVELOPE',
+        refuseMessage: this.refuse.LENGTH_EXCEEDS_ENVELOPE,
+      };
+    }
+
+    if (job.operations) {
+      for (const op of job.operations) {
+        const reg = this.envelope.operations[op];
+        if (!reg || !reg.registered) {
+          return {
+            ...base,
+            status: 'REFUSED',
+            refuseCode: 'OPERATION_NOT_REGISTERED',
+            refuseMessage: this.refuse.OPERATION_NOT_REGISTERED,
+          };
+        }
+      }
+    }
+
+    let item = null;
+    if (job.sku) {
+      item = this.catalog.items.find((i) => i.sku === job.sku);
+    } else {
+      const candidates = this.catalog.items
+        .filter(
+          (i) =>
+            i.materialFamily === job.materialFamily &&
+            (!job.grade || i.grade === job.grade) &&
+            (!job.nominal || i.nominal === job.nominal) &&
+            (job.lengthIn == null || i.lengthIn >= job.lengthIn) &&
+            i.offered
+        )
+        .sort((a, b) => a.lengthIn - b.lengthIn);
+      item = candidates[0] || null;
+    }
+
+    if (!item) {
+      return {
+        ...base,
+        status: 'REFUSED',
+        refuseCode: 'MATERIAL_NOT_IN_CATALOG',
+        refuseMessage: this.refuse.MATERIAL_NOT_IN_CATALOG,
+      };
+    }
+
+    const st = this.stockDoc.stock[item.sku];
+    const qty = job.qty || 1;
+    if (!st || st.onHand < qty) {
+      return {
+        ...base,
+        status: 'UNAVAILABLE',
+        refuseCode: 'STOCK_UNAVAILABLE',
+        refuseMessage: this.refuse.STOCK_UNAVAILABLE,
+        notes: [`sku=${item.sku}`, `onHand=${st?.onHand ?? 0}`, `requested=${qty}`],
+      };
+    }
+
+    const lineTotal = Math.round(item.unitPriceUsd * qty * 100) / 100;
+    return {
+      ...base,
+      status: 'SUPPORTABLE',
+      lines: [
+        {
+          sku: item.sku,
+          qty,
+          unitPriceUsd: item.unitPriceUsd,
+          lineTotalUsd: lineTotal,
+          modeledWorkMinutes: 0,
+        },
+      ],
+      totalUsd: lineTotal,
+      notes: ['Modeled price. Reference Store One. No production authority.'],
+    };
+  }
+}
+
+export default StoreOneAdapter;
