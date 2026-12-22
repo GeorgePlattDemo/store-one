@@ -1,0 +1,81 @@
+// Read-only Home-1 rehearsal. Only synthetic opening IDs can cross this boundary.
+import { createServer } from 'node:http';
+import { pathToFileURL } from 'node:url';
+import { isDeepStrictEqual as equal } from 'node:util';
+import Adapter from '../adapters/specialty-manufacturer-adapter.mjs';
+import { SystemStoreConsumer } from './store-consumer.mjs';
+
+const storeId = 'store-one-specialty-provia-sandbox';
+const triple = 'PV-SB-OPT-TRIPLE';
+const origin = 'http://127.0.0.1:8091';
+const pins = ['catalogHash', 'stockHash', 'envelopeHash'];
+
+function valid(job) {
+  if (!job || !Array.isArray(job.units) || !job.units.length || job.units.length > 14 ||
+      typeof job.revisionId !== 'string' || !/^r[1-9]\d{0,8}$/.test(job.revisionId)) return false;
+  const ids = job.units.map(u => u?.openingId);
+  if (new Set(ids).size !== ids.length ||
+      ids.some(id => typeof id !== 'string' || !/^W-0(0[1-9]|1[0-4])$/.test(id))) return false;
+  const units = ids.map(openingId => ({ openingId, unitId: openingId.replace('W-', 'U-') }));
+  const targets = job.optionUnits?.[triple] ?? [];
+  if (!Array.isArray(targets) || new Set(targets).size !== targets.length ||
+      targets.some(id => !units.some(u => u.unitId === id))) return false;
+  const basis = {};
+  if (pins.some(k => Object.hasOwn(job, k))) {
+    for (const k of pins) {
+      if (typeof job[k] !== 'string' || !/^sha256:[a-f0-9]{64}$/.test(job[k])) return false;
+      basis[k] = job[k];
+    }
+  }
+  const services = ['STANDARD_INSTALL_WINDOW'];
+  if (job.services?.length === 2) services.push('FIELD_MEASURE');
+  return equal(job, {
+    jobId: 'home-1-windows', revisionId: job.revisionId, purpose: 'budget',
+    sku: 'PV-SB-WIN-DH-ENDURE', method: 'insert', qty: units.length, units,
+    optionSkus: targets.length ? [triple] : [], optionUnits: targets.length ? { [triple]: targets } : {},
+    services, ...basis,
+  });
+}
+
+export function windowServer(createAdapter = () => new Adapter()) {
+  return createServer(async (req, res) => {
+    const send = (status, body) => {
+      res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify(body));
+    };
+    if (req.url !== '/v1/home-1/window-budget') return send(404);
+    if (req.headers.host !== '127.0.0.1:' + req.socket.localPort ||
+        req.headers.origin !== origin) return send(403);
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Methods', 'POST');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    if (req.method === 'OPTIONS') return send(204);
+    if (req.method !== 'POST') return send(405);
+    if (req.headers['content-type'] !== 'application/json') return send(415);
+    let job;
+    try {
+      const chunks = [];
+      let size = 0;
+      for await (const chunk of req) {
+        size += chunk.length;
+        if (size > 8192) return send(413);
+        chunks.push(chunk);
+      }
+      job = JSON.parse(Buffer.concat(chunks).toString());
+      if (!valid(job)) return send(400);
+    } catch {
+      return send(400);
+    }
+    try {
+      // Re-read Store facts on each request, including a revision after a field return.
+      const consumer = new SystemStoreConsumer().registerStore(storeId, createAdapter());
+      send(200, await consumer.askOne(storeId, job));
+    } catch {
+      send(503, { error: 'Store evaluation unavailable' });
+    }
+  });
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  windowServer().listen(8092, '127.0.0.1', () => console.log('Home-1 budgets on 127.0.0.1:8092'));
+}

@@ -10,6 +10,7 @@
  *   node admin/admin-cli.mjs add --family pine --grade select --nominal 1x6 --lengthFt 10 --price 25.50 --onHand 12
  *   node admin/admin-cli.mjs pins
  */
+import { catalogPin } from '../lib/catalog-pin.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -30,6 +31,7 @@ function sha(obj) {
 function refreshManifest(catalog, stockDoc) {
   const manifest = {
     generatedAt: new Date().toISOString(),
+    catalogHash: catalogPin(catalog),
     files: {
       'catalog.json': sha(catalog),
       'stock.json': sha(stockDoc),

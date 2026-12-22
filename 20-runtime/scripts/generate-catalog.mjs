@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /** Generate modeled catalog from data/price-seeds.json. MODELED only. */
+import { catalogPin } from '../lib/catalog-pin.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -97,6 +98,7 @@ writeFileSync(join(dataDir, 'catalog.json'), JSON.stringify(catalog, null, 2) + 
 writeFileSync(join(dataDir, 'stock.json'), JSON.stringify(stockDoc, null, 2) + '\n');
 writeFileSync(join(dataDir, 'MANIFEST.json'), JSON.stringify({
   generatedAt: new Date().toISOString(),
+  catalogHash: catalogPin(catalog),
   files: { 'catalog.json': sha(catalog), 'stock.json': sha(stockDoc) },
   itemCount: items.length,
   pricing: 'MODELED public midpoint + 10%',

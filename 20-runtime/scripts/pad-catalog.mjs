@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { catalogPin } from '../lib/catalog-pin.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -180,6 +181,7 @@ writeFileSync(
   JSON.stringify(
     {
       generatedAt: new Date().toISOString(),
+      catalogHash: catalogPin(catalog),
       files: { 'catalog.json': ch, 'stock.json': sh },
       itemCount: catalog.itemCount,
       pricing: 'MODELED public midpoint + 10%',
@@ -189,5 +191,5 @@ writeFileSync(
   ) + '\n'
 );
 console.log('items', catalog.itemCount);
-console.log(ch);
+console.log(catalogPin(catalog));
 console.log(sh);

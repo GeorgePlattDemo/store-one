@@ -2,6 +2,7 @@
  * Store One adapter — evaluates jobs against data/catalog.json + stock.json + envelope.
  * Executable reference implementation. No live dealer integration.
  */
+import { catalogPin } from '../lib/catalog-pin.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -37,7 +38,7 @@ export class StoreOneAdapter extends StorePort {
     this.stockDoc = JSON.parse(readFileSync(join(this.dataDir, 'stock.json'), 'utf8'));
     this.envelope = loadJson('contracts/envelope-v1.json');
     this.serviceRegistry = loadJson('contracts/service-registry-v1.json');
-    this.catalogHash = sha256(this.catalog);
+    this.catalogHash = catalogPin(this.catalog);
     this.stockHash = sha256(this.stockDoc);
     this.envelopeHash = sha256(this.envelope);
     this.serviceRegistryHash = sha256(this.serviceRegistry);
