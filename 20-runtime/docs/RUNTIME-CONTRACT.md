@@ -29,6 +29,17 @@ GitHub Actions workflow `store-one-runtime` on `main`:
 
 A green run means the port and refuse paths still hold after catalog regeneration. It does not mean a yard is live.
 
+### Branch protection (`main`)
+
+Repository ruleset **main-store-one-runtime-gate** (active):
+
+- Target: `refs/heads/main`
+- Required status check: **StorePort contract** (strict — branch must be up to date)
+- Pull request required for changes; force-push (non-fast-forward) blocked
+- No bypass actors configured
+
+Ruleset: https://github.com/GeorgePlattDemo/store-one/rules/30181142
+
 ## Adapters
 
 | Implementation | Backing data |
