@@ -1,0 +1,99 @@
+{
+  "contractVersion": "specialty-services-v1",
+  "connectionId": "provia-sandbox",
+  "priceBasis": "MODELED",
+  "note": "Local / dealer-side services modeled for demonstration. Not manufacturer list prices.",
+  "services": [
+    {
+      "id": "FIELD_MEASURE",
+      "label": "Field measurement",
+      "disposition": "extra_charge",
+      "capacity": "staff",
+      "unitPriceUsd": 75,
+      "modeledWorkMinutes": 45,
+      "appliesTo": ["entry_door", "patio_door", "storm_door", "window"]
+    },
+    {
+      "id": "DELIVERY",
+      "label": "Delivery to site",
+      "disposition": "extra_charge",
+      "capacity": "staff",
+      "unitPriceUsd": 85,
+      "modeledWorkMinutes": 60,
+      "appliesTo": ["entry_door", "patio_door", "storm_door", "window"]
+    },
+    {
+      "id": "REMOVE_DISPOSE_DOOR",
+      "label": "Existing door removal and disposal",
+      "disposition": "extra_charge",
+      "capacity": "staff",
+      "unitPriceUsd": 125,
+      "modeledWorkMinutes": 90,
+      "appliesTo": ["entry_door", "patio_door", "storm_door"]
+    },
+    {
+      "id": "STANDARD_INSTALL_DOOR",
+      "label": "Standard entry door installation",
+      "disposition": "extra_charge",
+      "capacity": "staff",
+      "unitPriceUsd": 550,
+      "modeledWorkMinutes": 240,
+      "appliesTo": ["entry_door"]
+    },
+    {
+      "id": "TRIM_PACKAGE",
+      "label": "Interior and exterior trim package",
+      "disposition": "extra_charge",
+      "capacity": "staff",
+      "unitPriceUsd": 175,
+      "modeledWorkMinutes": 120,
+      "appliesTo": ["entry_door", "window"]
+    },
+    {
+      "id": "STANDARD_INSTALL_WINDOW",
+      "label": "Standard window replacement installation",
+      "disposition": "extra_charge",
+      "capacity": "staff",
+      "unitPriceUsd": 225,
+      "modeledWorkMinutes": 120,
+      "appliesTo": ["window"]
+    },
+    {
+      "id": "FULL_FRAME_INSTALL_WINDOW",
+      "label": "Full-frame window installation",
+      "disposition": "extra_charge",
+      "capacity": "staff",
+      "unitPriceUsd": 425,
+      "modeledWorkMinutes": 210,
+      "appliesTo": ["window"]
+    },
+    {
+      "id": "WINDOW_DISPOSAL",
+      "label": "Existing window disposal",
+      "disposition": "extra_charge",
+      "capacity": "staff",
+      "unitPriceUsd": 35,
+      "modeledWorkMinutes": 20,
+      "appliesTo": ["window"]
+    },
+    {
+      "id": "FIELD_MEASURE_PER_OPENING",
+      "label": "Field measurement per opening",
+      "disposition": "extra_charge",
+      "capacity": "staff",
+      "unitPriceUsd": 25,
+      "modeledWorkMinutes": 15,
+      "appliesTo": ["window"]
+    },
+    {
+      "id": "OEM_CONFIG_REVIEW",
+      "label": "Manufacturer configuration review (sandbox)",
+      "disposition": "requires_review",
+      "capacity": "staff",
+      "unitPriceUsd": 0,
+      "modeledWorkMinutes": 0,
+      "appliesTo": ["entry_door", "patio_door", "storm_door", "window"],
+      "note": "Placeholder for future live OEM handoff. Sandbox returns UNRESOLVED if requested alone as authority."
+    }
+  ]
+}

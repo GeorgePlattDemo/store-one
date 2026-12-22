@@ -6,7 +6,8 @@
 Inventory authority: [INVENTORY-AUTHORITY.md](INVENTORY-AUTHORITY.md) (Increment 39).  
 Service disposition: [SERVICE-DISPOSITION.md](SERVICE-DISPOSITION.md) (Increment 42).  
 System consumer: [SYSTEM-CONSUMER.md](SYSTEM-CONSUMER.md) (Increment 43).  
-Public views: [PUBLIC-VIEWS.md](PUBLIC-VIEWS.md) (Increment 44).
+Public views: [PUBLIC-VIEWS.md](PUBLIC-VIEWS.md) (Increment 44).  
+Specialty manufacturers: [SPECIALTY-MANUFACTURER.md](SPECIALTY-MANUFACTURER.md) (Increment 45).
 
 ## What is guaranteed
 
@@ -18,11 +19,13 @@ Public views: [PUBLIC-VIEWS.md](PUBLIC-VIEWS.md) (Increment 44).
 6. **Service disposition (demo path)** — requested `job.services` are answered from `contracts/service-registry-v1.json`; unknown/unsupported/review are first-class outcomes; price and capacity minutes are separate fields.
 7. **System read-only consumer** — `system/store-consumer.mjs` asks registered Stores and presents attributed answers; it does not invent price/stock and does not merge multi-yard totals.
 8. **Public demonstration views** — `public/index.html` shows Customer, Store, and Research lenses for one transaction under explicit demo authority banners.
+9. **Specialty manufacturer sandbox** — ProVia-language connection (`provia-sandbox`) answers doors/windows under MODELED prices with the same StorePort shape; no live OEM API.
 
 ## What is not guaranteed
 
 - Physical inventory accuracy
-- Dealer list prices
+- Dealer list prices (wood or specialty)
+- Live ProVia / entryLINK configuration retrieval or order placement
 - Machine registration or cut authority
 - Write-back from System into Store data
 - Hosted production deployment of the HTML demo
@@ -35,7 +38,7 @@ GitHub Actions workflow `store-one-runtime` on `main`:
 
 1. Generate modeled catalog from `data/price-seeds.json`
 2. Pad extended SKUs
-3. Run all `tests/*.test.mjs` (including public-views fixture checks)
+3. Run all `tests/*.test.mjs` (including specialty manufacturer contract tests)
 4. Record adapter pins as a CI artifact
 
 Deferred (non-gating): section 09–19 manufacturing suites, 24-permissions, 34-commercial — until a later inventory merge. See INVENTORY-AUTHORITY.md.
@@ -57,40 +60,15 @@ Ruleset: https://github.com/GeorgePlattDemo/store-one/rules/30181142
 |---|---|
 | `StoreOneAdapter` | `data/catalog.json`, `data/stock.json` |
 | `PartnerCsvAdapter` | Partner-supplied `catalog.csv`, `stock.csv` |
+| `SpecialtyManufacturerAdapter` | `data/specialty/provia-sandbox/` + manufacturer connection registry |
 
-Both share `StorePort`, the same envelope limits, and the demo `service-registry-v1`.
+## Specialty package demo
+
+`npm run example:specialty-package` — wood kit + entry door + windows as independent attributed answers (totals not merged).
 
 ## Pricing label
 
-All unit prices in generated data are **MODELED** (documented public midpoint + 10%). See `docs/PRICING-METHOD.md`.
-
-## Two yards, one job
-
-Independent evaluation of the same job against different catalogs and stock. System must not merge those answers. Enforced by `SystemStoreConsumer` + `presentAttributedAnswers` (`policy: NO_MERGE_NO_AVERAGE`).
-
-## Refusal expansion (Increment 40)
-
-- **REFUSE** `qty <= 0` or non-finite quantity (`INVALID_QUANTITY`)
-- **REFUSE** a selected or pinned SKU whose `lengthIn` cannot satisfy the job `lengthIn` (`STOCK_LENGTH_INSUFFICIENT`)
-
-## Service disposition (Increment 42)
-
-- Unknown service → `REFUSED` / `SERVICE_UNKNOWN`
-- Unsupported → `REFUSED` / `SERVICE_UNSUPPORTED`
-- Requires review → `UNRESOLVED` / `SERVICE_REQUIRES_REVIEW`
-- Offered services → SUPPORTABLE lines with disposition, price, and modeled work minutes
-
-## System consumer (Increment 43)
-
-- `registerStore` / `askOne` / `askAll` / `pinsAll`
-- Presentation never includes combined or average totals
-- Example: `npm run example:system-ask-stores`
-
-## Public views (Increment 44)
-
-- `public/index.html` — Customer | Store | Research tabs
-- `npm run build:views` regenerates `transaction.json` from live adapters after `npm run generate`
-- `demo-transaction.json` — frozen MODELED offline snapshot
+All unit prices in generated data and specialty sandbox are **MODELED**. See `docs/PRICING-METHOD.md` and specialty catalog notes.
 
 ## Answer shape enforcement
 
