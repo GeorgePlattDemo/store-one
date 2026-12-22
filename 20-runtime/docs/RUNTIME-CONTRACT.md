@@ -5,7 +5,8 @@
 
 Inventory authority: [INVENTORY-AUTHORITY.md](INVENTORY-AUTHORITY.md) (Increment 39).  
 Service disposition: [SERVICE-DISPOSITION.md](SERVICE-DISPOSITION.md) (Increment 42).  
-System consumer: [SYSTEM-CONSUMER.md](SYSTEM-CONSUMER.md) (Increment 43).
+System consumer: [SYSTEM-CONSUMER.md](SYSTEM-CONSUMER.md) (Increment 43).  
+Public views: [PUBLIC-VIEWS.md](PUBLIC-VIEWS.md) (Increment 44).
 
 ## What is guaranteed
 
@@ -16,13 +17,15 @@ System consumer: [SYSTEM-CONSUMER.md](SYSTEM-CONSUMER.md) (Increment 43).
 5. **Partner replaceability** — CSV columns in `fixtures/partner-csv/` are the v1 intake contract; adapters do not hard-code a dealer.
 6. **Service disposition (demo path)** — requested `job.services` are answered from `contracts/service-registry-v1.json`; unknown/unsupported/review are first-class outcomes; price and capacity minutes are separate fields.
 7. **System read-only consumer** — `system/store-consumer.mjs` asks registered Stores and presents attributed answers; it does not invent price/stock and does not merge multi-yard totals.
+8. **Public demonstration views** — `public/index.html` shows Customer, Store, and Research lenses for one transaction under explicit demo authority banners.
 
 ## What is not guaranteed
 
 - Physical inventory accuracy
 - Dealer list prices
 - Machine registration or cut authority
-- Public HTML customer journey or write-back from System into Store data
+- Write-back from System into Store data
+- Hosted production deployment of the HTML demo
 - Identity between section 09 manufacturing SKUs and runtime StorePort SKUs without the bridge
 - Full commercial service menu, scheduling, or delivery auto-quote
 
@@ -32,7 +35,7 @@ GitHub Actions workflow `store-one-runtime` on `main`:
 
 1. Generate modeled catalog from `data/price-seeds.json`
 2. Pad extended SKUs
-3. Run all `tests/*.test.mjs` (port, two-yards, refusal, authority, services, system consumer)
+3. Run all `tests/*.test.mjs` (including public-views fixture checks)
 4. Record adapter pins as a CI artifact
 
 Deferred (non-gating): section 09–19 manufacturing suites, 24-permissions, 34-commercial — until a later inventory merge. See INVENTORY-AUTHORITY.md.
@@ -82,6 +85,12 @@ Independent evaluation of the same job against different catalogs and stock. Sys
 - `registerStore` / `askOne` / `askAll` / `pinsAll`
 - Presentation never includes combined or average totals
 - Example: `npm run example:system-ask-stores`
+
+## Public views (Increment 44)
+
+- `public/index.html` — Customer | Store | Research tabs
+- `npm run build:views` regenerates `transaction.json` from live adapters after `npm run generate`
+- `demo-transaction.json` — frozen MODELED offline snapshot
 
 ## Answer shape enforcement
 
