@@ -1,0 +1,137 @@
+{
+  "catalogVersion": "specialty-catalog-v1",
+  "connectionId": "provia-sandbox",
+  "priceBasis": "MODELED",
+  "note": "Invented demonstration prices. Not ProVia dealer list prices. Not a quote.",
+  "items": [
+    {
+      "sku": "PV-SB-ENTRY-FIBER-3680",
+      "productFamily": "entry_door",
+      "series": "legacy",
+      "style": "6-panel",
+      "description": "Prehung fiberglass entry system, nominal 36×80",
+      "nominalWidthIn": 36,
+      "nominalHeightIn": 80,
+      "unitPriceUsd": 1250,
+      "offered": true,
+      "options": {
+        "glass": ["none", "decorative"],
+        "finish": ["prime", "factory"],
+        "hardware": ["standard", "upgrade"]
+      }
+    },
+    {
+      "sku": "PV-SB-ENTRY-FIBER-3680-DEC",
+      "productFamily": "entry_door",
+      "series": "legacy",
+      "style": "craftsman",
+      "description": "Prehung fiberglass entry system with decorative glass package (MODELED bundle)",
+      "nominalWidthIn": 36,
+      "nominalHeightIn": 80,
+      "unitPriceUsd": 1575,
+      "offered": true,
+      "options": {
+        "glass": ["decorative"],
+        "finish": ["factory"],
+        "hardware": ["upgrade"]
+      }
+    },
+    {
+      "sku": "PV-SB-PATIO-VINYL-DBL",
+      "productFamily": "patio_door",
+      "series": "endure",
+      "style": "sliding-double",
+      "description": "Vinyl sliding patio door pair (sandbox sample)",
+      "nominalWidthIn": 72,
+      "nominalHeightIn": 80,
+      "unitPriceUsd": 1890,
+      "offered": true
+    },
+    {
+      "sku": "PV-SB-STORM-FULLVIEW",
+      "productFamily": "storm_door",
+      "series": "storm",
+      "style": "full-view",
+      "description": "Full-view storm door (sandbox sample)",
+      "nominalWidthIn": 36,
+      "nominalHeightIn": 80,
+      "unitPriceUsd": 420,
+      "offered": true
+    },
+    {
+      "sku": "PV-SB-WIN-DH-ENDURE",
+      "productFamily": "window",
+      "series": "endure",
+      "style": "double-hung",
+      "description": "Endure double-hung replacement window (sandbox sample)",
+      "unitPriceUsd": 425,
+      "offered": true,
+      "options": {
+        "glass": ["double", "triple"],
+        "grids": ["none", "colonial"]
+      }
+    },
+    {
+      "sku": "PV-SB-WIN-DH-ASPECT",
+      "productFamily": "window",
+      "series": "aspect",
+      "style": "double-hung",
+      "description": "Aspect double-hung replacement window (sandbox sample)",
+      "unitPriceUsd": 385,
+      "offered": true
+    },
+    {
+      "sku": "PV-SB-WIN-CASE-ENDURE",
+      "productFamily": "window",
+      "series": "endure",
+      "style": "casement",
+      "description": "Endure casement replacement window (sandbox sample)",
+      "unitPriceUsd": 495,
+      "offered": true
+    },
+    {
+      "sku": "PV-SB-WIN-PIC-ASPECT",
+      "productFamily": "window",
+      "series": "aspect",
+      "style": "picture",
+      "description": "Aspect picture window (sandbox sample)",
+      "unitPriceUsd": 510,
+      "offered": true
+    },
+    {
+      "sku": "PV-SB-OPT-GLASS-DEC",
+      "productFamily": "option",
+      "description": "Decorative glass upgrade (MODELED add-on)",
+      "unitPriceUsd": 325,
+      "offered": true
+    },
+    {
+      "sku": "PV-SB-OPT-FINISH-FACTORY",
+      "productFamily": "option",
+      "description": "Factory finish (MODELED add-on)",
+      "unitPriceUsd": 225,
+      "offered": true
+    },
+    {
+      "sku": "PV-SB-OPT-HARDWARE-UP",
+      "productFamily": "option",
+      "description": "Hardware package upgrade (MODELED add-on)",
+      "unitPriceUsd": 145,
+      "offered": true
+    },
+    {
+      "sku": "PV-SB-OPT-TRIPLE",
+      "productFamily": "option",
+      "description": "Triple-pane glass upgrade (MODELED add-on)",
+      "unitPriceUsd": 95,
+      "offered": true
+    },
+    {
+      "sku": "PV-SB-OPT-GRIDS",
+      "productFamily": "option",
+      "description": "Decorative grids (MODELED add-on)",
+      "unitPriceUsd": 45,
+      "offered": true
+    }
+  ]
+}

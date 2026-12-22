@@ -1,0 +1,48 @@
+{
+  "contractVersion": "manufacturer-connections-v1",
+  "purpose": "Register specialty manufacturers that may answer under StorePort without claiming live OEM API authority.",
+  "connections": [
+    {
+      "connectionId": "provia-sandbox",
+      "displayName": "ProVia (sandbox)",
+      "status": "SANDBOX_MODELED",
+      "liveApi": false,
+      "productionAuthority": false,
+      "publicDesignTools": {
+        "entryDoors": "https://www.provia.com/design-center/envision/",
+        "patioDoors": "https://www.provia.com/design-center/envision/",
+        "stormDoors": "https://www.provia.com/design-center/envision/",
+        "windows": "https://www.provia.com/design-center/envision/",
+        "note": "Public Envision tools. Guest design is external. Automated configuration retrieval is not implemented."
+      },
+      "handoff": {
+        "mechanism": "Dealer Access Code",
+        "ownerRetainsCode": true,
+        "note": "Homeowner may share a Dealer Access Code with a participating dealer. This sandbox stores the code as an owner-supplied reference only."
+      },
+      "productPathways": [
+        "entry_door",
+        "patio_door",
+        "storm_door",
+        "window"
+      ],
+      "configurationSequence": {
+        "entry_door": ["Configuration", "Series", "Style", "Color", "Glass", "Hardware", "Review"],
+        "window": ["Style", "Mulling", "Color", "Glass", "Review"]
+      },
+      "windowSeriesSampling": [
+        { "id": "endure", "label": "Endure", "positioning": "High-performance vinyl (sandbox label)" },
+        { "id": "aspect", "label": "Aspect", "positioning": "Midrange vinyl (sandbox label)" },
+        { "id": "ecolite", "label": "ecoLite", "positioning": "Economy vinyl (sandbox label)" },
+        { "id": "aeris", "label": "Aeris", "positioning": "Wood-clad interior / vinyl exterior (sandbox label)" }
+      ],
+      "futureLiveIntegration": {
+        "path": "ProVia entryLINK application API (editunit mode) requires manufacturer-issued API key and application validation",
+        "status": "NOT_IMPLEMENTED",
+        "doNotClaim": ["live list pricing", "order placement", "automated unit retrieval"]
+      },
+      "catalogRelativePath": "data/specialty/provia-sandbox/catalog.json",
+      "serviceRegistryRelativePath": "data/specialty/provia-sandbox/services.json"
+    }
+  ]
+}
