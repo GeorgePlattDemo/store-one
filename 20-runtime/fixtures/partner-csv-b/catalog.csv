@@ -1,0 +1,5 @@
+sku,materialFamily,grade,nominal,lengthIn,unitPriceUsd,offered,description
+B-PINE-1X6-96,pine,select,1x6,96,16.80,true,Yard B pine 1x6 x 8ft (higher list)
+B-PINE-1X6-120,pine,select,1x6,120,21.00,true,Yard B pine 1x6 x 10ft
+B-POPLAR-1X4-96,poplar,clear,1x4,96,19.50,true,Yard B poplar 1x4 x 8ft
+B-CHERRY-1X8-96,cherry,select,1x8,96,52.00,true,Yard B cherry 1x8 x 8ft
