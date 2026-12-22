@@ -1,0 +1,195 @@
+{
+  "contractVersion": "public-transaction-v1",
+  "generatedAt": "2026-12-22T05:30:00.000Z",
+  "authority": {
+    "modeled": true,
+    "liveAi": false,
+    "productionAuthority": false,
+    "payment": false,
+    "note": "Frozen MODELED snapshot for offline demo. Prefer npm run build:views after generate."
+  },
+  "job": {
+    "jobId": "public-demo-pine-1x6",
+    "revisionId": "r1",
+    "materialFamily": "pine",
+    "grade": "select",
+    "nominal": "1x6",
+    "lengthIn": 96,
+    "qty": 1,
+    "services": ["COURTESY_ROUGH_CUT"]
+  },
+  "results": [
+    {
+      "storeId": "store-one",
+      "receivedAt": "2026-12-22T05:30:00.000Z",
+      "answer": {
+        "contractVersion": "store-answer-v1",
+        "jobId": "public-demo-pine-1x6",
+        "revisionId": "r1",
+        "status": "SUPPORTABLE",
+        "catalogHash": "sha256:0000000000000000000000000000000000000000000000000000000000000001",
+        "stockHash": "sha256:0000000000000000000000000000000000000000000000000000000000000002",
+        "envelopeHash": "sha256:0000000000000000000000000000000000000000000000000000000000000003",
+        "evaluatedAt": "2026-12-22T05:30:00.000Z",
+        "priceBasis": "MODELED",
+        "totalUsd": 18.48,
+        "modeledWorkMinutes": 3,
+        "lines": [
+          {
+            "kind": "material",
+            "sku": "S1-PINE-1X6-96-001",
+            "qty": 1,
+            "unitPriceUsd": 18.48,
+            "lineTotalUsd": 18.48,
+            "modeledWorkMinutes": 0
+          },
+          {
+            "kind": "service",
+            "serviceId": "COURTESY_ROUGH_CUT",
+            "label": "Courtesy rough cut",
+            "disposition": "included_with_purchase",
+            "qty": 1,
+            "unitPriceUsd": 0,
+            "lineTotalUsd": 0,
+            "modeledWorkMinutes": 3,
+            "capacity": "staff"
+          }
+        ],
+        "notes": [
+          "Modeled price. Reference Store One. No production authority.",
+          "service=COURTESY_ROUGH_CUT;disposition=included_with_purchase;capacity=staff"
+        ]
+      }
+    },
+    {
+      "storeId": "partner-a",
+      "receivedAt": "2026-12-22T05:30:00.000Z",
+      "answer": {
+        "contractVersion": "store-answer-v1",
+        "jobId": "public-demo-pine-1x6",
+        "revisionId": "r1",
+        "status": "SUPPORTABLE",
+        "catalogHash": "sha256:0000000000000000000000000000000000000000000000000000000000000004",
+        "stockHash": "sha256:0000000000000000000000000000000000000000000000000000000000000005",
+        "envelopeHash": "sha256:0000000000000000000000000000000000000000000000000000000000000003",
+        "evaluatedAt": "2026-12-22T05:30:00.000Z",
+        "priceBasis": "MODELED",
+        "totalUsd": 14.5,
+        "modeledWorkMinutes": 3,
+        "lines": [
+          {
+            "kind": "material",
+            "sku": "P-PINE-1X6-96",
+            "qty": 1,
+            "unitPriceUsd": 14.5,
+            "lineTotalUsd": 14.5,
+            "modeledWorkMinutes": 0
+          },
+          {
+            "kind": "service",
+            "serviceId": "COURTESY_ROUGH_CUT",
+            "label": "Courtesy rough cut",
+            "disposition": "included_with_purchase",
+            "qty": 1,
+            "unitPriceUsd": 0,
+            "lineTotalUsd": 0,
+            "modeledWorkMinutes": 3,
+            "capacity": "staff"
+          }
+        ],
+        "notes": ["Partner CSV adapter. Synthetic or partner-declared rows only."]
+      }
+    },
+    {
+      "storeId": "partner-b",
+      "receivedAt": "2026-12-22T05:30:00.000Z",
+      "answer": {
+        "contractVersion": "store-answer-v1",
+        "jobId": "public-demo-pine-1x6",
+        "revisionId": "r1",
+        "status": "SUPPORTABLE",
+        "catalogHash": "sha256:0000000000000000000000000000000000000000000000000000000000000006",
+        "stockHash": "sha256:0000000000000000000000000000000000000000000000000000000000000007",
+        "envelopeHash": "sha256:0000000000000000000000000000000000000000000000000000000000000003",
+        "evaluatedAt": "2026-12-22T05:30:00.000Z",
+        "priceBasis": "MODELED",
+        "totalUsd": 16.8,
+        "modeledWorkMinutes": 3,
+        "lines": [
+          {
+            "kind": "material",
+            "sku": "P-PINE-1X6-96",
+            "qty": 1,
+            "unitPriceUsd": 16.8,
+            "lineTotalUsd": 16.8,
+            "modeledWorkMinutes": 0
+          },
+          {
+            "kind": "service",
+            "serviceId": "COURTESY_ROUGH_CUT",
+            "label": "Courtesy rough cut",
+            "disposition": "included_with_purchase",
+            "qty": 1,
+            "unitPriceUsd": 0,
+            "lineTotalUsd": 0,
+            "modeledWorkMinutes": 3,
+            "capacity": "staff"
+          }
+        ],
+        "notes": ["Partner CSV adapter. Synthetic or partner-declared rows only."]
+      }
+    }
+  ],
+  "presentation": {
+    "contractVersion": "system-store-presentation-v1",
+    "policy": "NO_MERGE_NO_AVERAGE",
+    "count": 3,
+    "byStore": [
+      {
+        "storeId": "store-one",
+        "status": "SUPPORTABLE",
+        "refuseCode": null,
+        "refuseMessage": null,
+        "totalUsd": 18.48,
+        "lineCount": 2,
+        "catalogHash": "sha256:0000000000000000000000000000000000000000000000000000000000000001",
+        "stockHash": "sha256:0000000000000000000000000000000000000000000000000000000000000002",
+        "envelopeHash": "sha256:0000000000000000000000000000000000000000000000000000000000000003",
+        "priceBasis": "MODELED",
+        "evaluatedAt": "2026-12-22T05:30:00.000Z",
+        "receivedAt": "2026-12-22T05:30:00.000Z",
+        "notes": []
+      },
+      {
+        "storeId": "partner-a",
+        "status": "SUPPORTABLE",
+        "refuseCode": null,
+        "refuseMessage": null,
+        "totalUsd": 14.5,
+        "lineCount": 2,
+        "catalogHash": "sha256:0000000000000000000000000000000000000000000000000000000000000004",
+        "stockHash": "sha256:0000000000000000000000000000000000000000000000000000000000000005",
+        "envelopeHash": "sha256:0000000000000000000000000000000000000000000000000000000000000003",
+        "priceBasis": "MODELED",
+        "evaluatedAt": "2026-12-22T05:30:00.000Z",
+        "receivedAt": "2026-12-22T05:30:00.000Z",
+        "notes": []
+      },
+      {
+        "storeId": "partner-b",
+        "status": "SUPPORTABLE",
+        "refuseCode": null,
+        "refuseMessage": null,
+        "totalUsd": 16.8,
+        "lineCount": 2,
+        "catalogHash": "sha256:0000000000000000000000000000000000000000000000000000000000000006",
+        "stockHash": "sha256:0000000000000000000000000000000000000000000000000000000000000007",
+        "envelopeHash": "sha256:0000000000000000000000000000000000000000000000000000000000000003",
+        "priceBasis": "MODELED",
+        "evaluatedAt": "2026-12-22T05:30:00.000Z",
+        "receivedAt": "2026-12-22T05:30:00.000Z",
+        "notes": []
+      }
+    ]
+  }
+}
