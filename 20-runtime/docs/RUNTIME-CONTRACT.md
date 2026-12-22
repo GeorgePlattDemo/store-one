@@ -4,7 +4,8 @@
 **Authority:** No live yard, payment, or production authority. Store Zero remains the manufacturing-cycle specimen until a deliberate merge.
 
 Inventory authority: [INVENTORY-AUTHORITY.md](INVENTORY-AUTHORITY.md) (Increment 39).  
-Service disposition: [SERVICE-DISPOSITION.md](SERVICE-DISPOSITION.md) (Increment 42).
+Service disposition: [SERVICE-DISPOSITION.md](SERVICE-DISPOSITION.md) (Increment 42).  
+System consumer: [SYSTEM-CONSUMER.md](SYSTEM-CONSUMER.md) (Increment 43).
 
 ## What is guaranteed
 
@@ -14,13 +15,14 @@ Service disposition: [SERVICE-DISPOSITION.md](SERVICE-DISPOSITION.md) (Increment
 4. **Admin without code** — price and stock edits rewrite data files and refresh `MANIFEST.json`.
 5. **Partner replaceability** — CSV columns in `fixtures/partner-csv/` are the v1 intake contract; adapters do not hard-code a dealer.
 6. **Service disposition (demo path)** — requested `job.services` are answered from `contracts/service-registry-v1.json`; unknown/unsupported/review are first-class outcomes; price and capacity minutes are separate fields.
+7. **System read-only consumer** — `system/store-consumer.mjs` asks registered Stores and presents attributed answers; it does not invent price/stock and does not merge multi-yard totals.
 
 ## What is not guaranteed
 
 - Physical inventory accuracy
 - Dealer list prices
 - Machine registration or cut authority
-- Integration with System main (explicit future step)
+- Public HTML customer journey or write-back from System into Store data
 - Identity between section 09 manufacturing SKUs and runtime StorePort SKUs without the bridge
 - Full commercial service menu, scheduling, or delivery auto-quote
 
@@ -30,7 +32,7 @@ GitHub Actions workflow `store-one-runtime` on `main`:
 
 1. Generate modeled catalog from `data/price-seeds.json`
 2. Pad extended SKUs
-3. Run all `tests/*.test.mjs` (port, two-yards, refusal expansion, authority, service disposition)
+3. Run all `tests/*.test.mjs` (port, two-yards, refusal, authority, services, system consumer)
 4. Record adapter pins as a CI artifact
 
 Deferred (non-gating): section 09–19 manufacturing suites, 24-permissions, 34-commercial — until a later inventory merge. See INVENTORY-AUTHORITY.md.
@@ -61,7 +63,7 @@ All unit prices in generated data are **MODELED** (documented public midpoint + 
 
 ## Two yards, one job
 
-Independent evaluation of the same job against different catalogs and stock. System must not merge those answers.
+Independent evaluation of the same job against different catalogs and stock. System must not merge those answers. Enforced by `SystemStoreConsumer` + `presentAttributedAnswers` (`policy: NO_MERGE_NO_AVERAGE`).
 
 ## Refusal expansion (Increment 40)
 
@@ -74,6 +76,12 @@ Independent evaluation of the same job against different catalogs and stock. Sys
 - Unsupported → `REFUSED` / `SERVICE_UNSUPPORTED`
 - Requires review → `UNRESOLVED` / `SERVICE_REQUIRES_REVIEW`
 - Offered services → SUPPORTABLE lines with disposition, price, and modeled work minutes
+
+## System consumer (Increment 43)
+
+- `registerStore` / `askOne` / `askAll` / `pinsAll`
+- Presentation never includes combined or average totals
+- Example: `npm run example:system-ask-stores`
 
 ## Answer shape enforcement
 
