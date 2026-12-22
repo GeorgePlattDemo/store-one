@@ -42,3 +42,5 @@ These codes are the campaign authority. Additional codes may be added only by ex
 - Full definitions: [DEFINITIONS.md](DEFINITIONS.md)
 - User-1 narrative: https://github.com/GeorgePlattDemo/user-1/blob/main/NARRATIVE.md
 - Store One narrative: [../NARRATIVE.md](../NARRATIVE.md)
+- User-1 skills library (local guidance for fenced helper only): https://github.com/GeorgePlattDemo/user-1/tree/main/skills
+- Skills cross-link note: [../SKILLS-CROSSLINK.md](../SKILLS-CROSSLINK.md)
