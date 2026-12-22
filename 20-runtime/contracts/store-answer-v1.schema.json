@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scan-to-build.local/contracts/store-answer-v1.schema.json",
+  "title": "StoreAnswerV1",
+  "type": "object",
+  "required": [
+    "contractVersion",
+    "jobId",
+    "revisionId",
+    "status",
+    "catalogHash",
+    "stockHash",
+    "envelopeHash",
+    "evaluatedAt"
+  ],
+  "properties": {
+    "contractVersion": { "const": "store-answer-v1" },
+    "jobId": { "type": "string", "minLength": 1 },
+    "revisionId": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["SUPPORTABLE", "UNRESOLVED", "REFUSED", "UNAVAILABLE"]
+    },
+    "catalogHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "stockHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "envelopeHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "evaluatedAt": { "type": "string", "format": "date-time" },
+    "refuseCode": { "type": "string" },
+    "refuseMessage": { "type": "string" },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sku", "qty", "unitPriceUsd", "lineTotalUsd"],
+        "properties": {
+          "sku": { "type": "string" },
+          "qty": { "type": "number", "minimum": 0 },
+          "unitPriceUsd": { "type": "number" },
+          "lineTotalUsd": { "type": "number" },
+          "modeledWorkMinutes": { "type": "number" }
+        }
+      }
+    },
+    "totalUsd": { "type": "number" },
+    "priceBasis": { "const": "MODELED" },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

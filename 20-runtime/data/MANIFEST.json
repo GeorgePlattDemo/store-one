@@ -1,0 +1,9 @@
+{
+  "generatedAt": "2026-12-21T23:38:15.201Z",
+  "files": {
+    "catalog.json": "sha256:ed3ff75d8537996d731add27851b220cf9450ae5d5c93b641c1cc39f2d70355c",
+    "stock.json": "sha256:06f24c93c532680d99f1b7600993b71a893b4d298e7cfb060a7af219acb4e524"
+  },
+  "itemCount": 419,
+  "pricing": "MODELED public midpoint + 10%"
+}
