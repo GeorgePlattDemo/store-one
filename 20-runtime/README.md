@@ -2,21 +2,14 @@
 
 Executable StorePort, modeled catalog pins, partner CSV intake, and an admin CLI that changes price and stock **without editing application code**.
 
-Governing note: [docs/RUNTIME-CONTRACT.md](docs/RUNTIME-CONTRACT.md) (what is guaranteed vs not).
+Governing note: [docs/RUNTIME-CONTRACT.md](docs/RUNTIME-CONTRACT.md).
 
-## Relationship to existing folders
-
-- Does **not** replace `09-inventory` worksheets or `14-manufacturing-core`.
-- Does **not** change Store Zero.
-- Catalog and stock under `data/` are **MODELED** (public midpoint + 10%). Method: `docs/PRICING-METHOD.md`.
-- Answers always carry `catalogHash`, `stockHash`, and `envelopeHash`.
-
-## Generate modeled catalog
+## Quick start
 
 ```bash
 cd 20-runtime
-npm run generate
-node admin/admin-cli.mjs pins
+npm run ci                 # generate + all contract tests
+npm run example:two-yards  # same job → three independent Store answers
 ```
 
 ## Adapters (same StorePort)
@@ -24,9 +17,9 @@ node admin/admin-cli.mjs pins
 | Adapter | Source |
 |---|---|
 | `StoreOneAdapter` | `data/catalog.json` + `stock.json` |
-| `PartnerCsvAdapter` | `fixtures/partner-csv/catalog.csv` + `stock.csv` (replaceable) |
+| `PartnerCsvAdapter` | Partner CSV pair (A and B fixtures included) |
 
-A yard can drop new CSVs without changing application code. Column names are the v1 contract.
+A yard replaces CSV files without changing application code. Column names are the v1 contract.
 
 ## Admin
 
@@ -36,18 +29,16 @@ node admin/admin-cli.mjs set-price <SKU> <usd>
 node admin/admin-cli.mjs set-stock <SKU> <onHand>
 ```
 
-## Tests and CI
+## What CI gates
 
-```bash
-npm run ci    # generate + contract tests
-```
+GitHub Actions **store-one-runtime** on `main`:
 
-GitHub Actions workflow **store-one-runtime** on `main` regenerates the catalog, runs the same tests, and uploads pin hashes as an artifact for teaching evidence.
-
-Covers SUPPORTABLE, REFUSED (species / length / not offered), UNAVAILABLE (zero stock), UNRESOLVED (missing facts), for both adapters.
+1. Regenerate modeled catalog from seeds
+2. Run all `tests/*.test.mjs` (support / refuse / unavailable / two-yards)
+3. Upload pin hashes as a teaching artifact
 
 ## Integrity
 
-- Synthetic reference only.
-- No live yard, payment, or production authority.
-- Full manufacturing cycle engine remains Store Zero until a deliberate merge.
+- Synthetic / MODELED only
+- No live yard, payment, or production authority
+- Store Zero remains the manufacturing-cycle specimen until a deliberate merge
