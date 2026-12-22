@@ -43,7 +43,11 @@ jobs:
           node admin/admin-cli.mjs pins
 
       - name: Contract tests
-        run: node --test tests/store-port.contract.test.mjs
+        run: node --test tests/*.test.mjs
+
+      # Deferred (non-gating until a later inventory merge):
+      # section 09–19 manufacturing suites, 24-permissions, 34-commercial.
+      # See 20-runtime/docs/INVENTORY-AUTHORITY.md.
 
       - name: Record pins (teaching evidence)
         run: node scripts/record-pins.mjs
