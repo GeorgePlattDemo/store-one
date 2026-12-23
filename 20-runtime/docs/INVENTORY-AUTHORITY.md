@@ -37,3 +37,15 @@ Merging without a mapping would either:
 ## Done criterion (39a)
 
 This document exists on `main` and is linked from `RUNTIME-CONTRACT.md`. No second silent catalog is introduced.
+
+## D1.2 opt-in modeled select edition
+
+The original manufacturing subset and adapter remain the default. The Store-owned [select entry](../system/wood-select.mjs) explicitly adds [section 09 select declarations](../../09-inventory/select.json) and a [bounded D-001 profile](../contracts/select-profile.json). A caller cannot enable either with a field in the demand. These records supplement the base edition only for this service. The answer carries the edition digest and runtime pins. No Zero inventory or price is imported.
+
+All amounts and counts below are MODELED. For 10-foot select 1×8 stock, use the existing [linear-foot seeds](../data/price-seeds.json) before uplift in the study. Pine is $2.70 × 10 and cherry is $6.30 × 10. The [generator](../scripts/generate-catalog.mjs) supplies the illustrative counts of 13 each and 25 hardware packs, the $18 pins and screws pack basis and the runtime multiplier of 1.10. The runtime material prices are independently evaluated from the generated StorePort catalog. The study prices and SKU cross-references never grant runtime availability. The modeled yard offers cherry as stock only. Its manufacturing record explicitly declines machining. A new yard determination is required.
+
+The 96-inch trial failed retained control after the reference cut and a 72-inch upright. The selected 120-inch edition is a bounded offering from the generated catalog. Its modeled plan uses four single-upright parents, three full-width shelf parents and three reduced-width shelf parents. The last two groups each supply five 44-inch strips. Each parent is charged once. The kit covers one pack only. Contents, installation and final drilling remain to be verified.
+
+Only far-edge parent preparation is enabled on the identified 7.25 × 0.75 inch pine stock. The model uses a one-inch tool, 0.75-inch pass depth, 48 inches/minute and at most one inch of removal. The service limits each declared finished edge to 60 inches. A 44-inch edge is covered by preparing the parent before separation. The actual modeled path runs over the parent after the reference kerf. It is billed once per prepared parent. These limits come from [createModel and boardCycle](../../14-manufacturing-core/core.mjs). No independent station profile, cherry profiling or physical execution is enabled. The calculated two-roller contact gaps remain in the answer.
+
+The simulated commercial budget is whole runtime board extensions plus the runtime kit extension plus the reconciled hourly charge. A missing or unsupported line blocks the budget. No reservation is made. Run the paired User-1 D1.2 checks on sibling checkouts after generating a disposable catalog.
