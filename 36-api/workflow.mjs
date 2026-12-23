@@ -1,8 +1,8 @@
 import {randomUUID} from 'node:crypto';
 import {calculationHash as hash} from '../14-manufacturing-core/core.mjs';
 import {check,integer} from '../22-data-model/domain.mjs';
-import {permissions,allow} from '../24-permissions/access.mjs';
-import {publication,allocate} from '../26-inventory/stock.mjs';
+import {permissions,allow,assertParticipation} from '../24-permissions/access.mjs';
+import {publication,allocate,applyServiceSlots} from '../26-inventory/stock.mjs';
 import {purchase,receive} from '../28-procurement/order.mjs';
 import {referral,reply} from '../29-providers/referral.mjs';
 import {post} from '../31-accounting/ledger.mjs';
@@ -38,6 +38,7 @@ export function execute(db,c,role,b,now=Date.now()){
     let j,result;
     if(action==='evidence')return evidence(db.job(b.id));
     if(action==='publish'){
+      if(b.changes && Object.hasOwn(b.changes,'participationLevel')) assertParticipation(role,b.changes.participationLevel);
       check(b.version===s.version,'PUBLICATION_CHANGED',409);
       publication(s,b.changes);
       if(b.preview===true)return s;
@@ -70,15 +71,35 @@ export function execute(db,c,role,b,now=Date.now()){
       };
       switch(action){
         case 'accept':{
+          const level=s.participationLevel||'FULL_CELL';
+          if(level==='OFF'||level==='QUOTE_ONLY')check(false,'ADMIN_HOLD',409);
+          if(level==='SERVICE_PROVIDER'&&j.picks?.length)check(false,'SERVICE_UNSUPPORTED',409);
           transition(['QUOTED'],'RESERVED');
           check(b.scope===j.scope&&b.definition===j.definition&&b.consent===true,'CONFIRM_EXACT_SCOPE',409);
           check(j.release===b.release&&now<j.expires&&s.version===j.publication,'REQUOTE_REQUIRED',409);
+          if(level==='SERVICE_PROVIDER'&&j.input?.referral){
+            const slots=s.serviceCapacity?.[j.input.referral.providerId];
+            for(const id of j.input.referral.services){
+              const slot=slots?.[id];
+              check(slot,'SERVICE_UNKNOWN',409);
+              check(slot.remaining>=1,'STOCK_UNAVAILABLE',409);
+            }
+          }
           const fresh=quote(c,s,j.input,now);
           check(fresh.total===j.total&&hash(fresh.picks)===hash(j.picks)&&fresh.state==='QUOTED','AVAILABILITY_CHANGED',409);
-          allocate(s,j,1);post(j,1);break;
+          allocate(s,j,1);
+          if(level==='SERVICE_PROVIDER'&&j.input?.referral){
+            const remaining=applyServiceSlots(s,j.input.referral.providerId,j.input.referral.services,1);
+            j.serviceReservation={providerId:j.input.referral.providerId,services:[...j.input.referral.services],qty:1,remaining};
+          }
+          post(j,1);break;
         }
         case 'cancel':
-          if(j.state==='RESERVED'){allocate(s,j,-1);post(j,-1)}
+          if(j.state==='RESERVED'){
+            allocate(s,j,-1);
+            if(j.serviceReservation)applyServiceSlots(s,j.serviceReservation.providerId,j.serviceReservation.services,-1);
+            post(j,-1);
+          }
           transition(['QUOTED','RESERVED','REVIEW'],'CANCELLED');break;
         case 'start':transition(['RESERVED'],'WORKING');break;
         case 'finish':transition(['WORKING','REWORK'],'CHECK');break;

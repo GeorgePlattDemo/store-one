@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Store One admin — change prices and stock without editing application code.
- * Rewrites data/*.json and refreshes MANIFEST hashes.
+ * Store One admin — change prices, stock, and node participation
+ * without editing application code.
  *
  * Usage:
  *   node admin/admin-cli.mjs list [--family pine]
@@ -9,6 +9,10 @@
  *   node admin/admin-cli.mjs set-stock <SKU> <onHand>
  *   node admin/admin-cli.mjs add --family pine --grade select --nominal 1x6 --lengthFt 10 --price 25.50 --onHand 12
  *   node admin/admin-cli.mjs pins
+ *   node admin/admin-cli.mjs set-participation <LEVEL>
+ *   node admin/admin-cli.mjs node-participation <LEVEL> --db <sqlite> --profile <store.json>
+ *   node admin/admin-cli.mjs node-stock <SKU> <onHand> --db <sqlite> --profile <store.json>
+ *   node admin/admin-cli.mjs node-capacity <providerId> <serviceId> <remaining> --db <sqlite> --profile <store.json>
  */
 import { catalogPin } from '../lib/catalog-pin.mjs';
 import { createHash } from 'node:crypto';
@@ -16,8 +20,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const participationLevels = ['OFF', 'QUOTE_ONLY', 'STOCK_AND_CUT', 'FULL_CELL', 'SERVICE_PROVIDER'];
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const dataDir = join(__dirname, '..', 'data');
+const dataDir = process.env.STORE_DATA || join(__dirname, '..', 'data');
 
 function load(name) {
   return JSON.parse(readFileSync(join(dataDir, name), 'utf8'));
@@ -42,8 +48,94 @@ function refreshManifest(catalog, stockDoc) {
   save('MANIFEST.json', manifest);
   return manifest;
 }
+function flagValue(argv, name) {
+  const i = argv.indexOf('--' + name);
+  return i >= 0 ? argv[i + 1] : undefined;
+}
 
 const [cmd, ...rest] = process.argv.slice(2);
+
+async function openNode(argv) {
+  const dbPath = flagValue(argv, 'db');
+  const profilePath = flagValue(argv, 'profile');
+  if (!dbPath || !profilePath) {
+    console.error('node commands require --db and --profile');
+    process.exit(1);
+  }
+  const { database } = await import('../../23-persistence/db.mjs');
+  const profile = JSON.parse(readFileSync(profilePath, 'utf8'));
+  return database(dbPath, profile, {});
+}
+
+if (cmd === 'set-participation') {
+  const level = rest[0];
+  if (!participationLevels.includes(level)) {
+    console.error('participationLevel must be one of ' + participationLevels.join(', '));
+    process.exit(1);
+  }
+  const profile = {
+    contractVersion: 'node-profile-v1',
+    participationLevel: level,
+    updatedAt: new Date().toISOString(),
+  };
+  save('node-profile.json', profile);
+  console.log(JSON.stringify(profile));
+  process.exit(0);
+}
+
+if (cmd === 'node-participation') {
+  const level = rest[0];
+  if (!participationLevels.includes(level)) {
+    console.error('participationLevel must be one of ' + participationLevels.join(', '));
+    process.exit(1);
+  }
+  const db = await openNode(rest);
+  const settings = db.setParticipation(level);
+  console.log(JSON.stringify({ participationLevel: settings.participationLevel, version: settings.version }));
+  db.db.close();
+  process.exit(0);
+}
+
+if (cmd === 'node-stock') {
+  const [sku, ohStr] = rest;
+  const onHand = Number(ohStr);
+  if (!sku || !Number.isInteger(onHand)) {
+    console.error('node-stock <SKU> <onHand> --db <sqlite> --profile <store.json>');
+    process.exit(1);
+  }
+  const db = await openNode(rest);
+  try {
+    const row = db.setOnHand(sku, onHand);
+    console.log(JSON.stringify({ sku: row.storeSku, onHand: row.onHand, version: db.settings().version }));
+  } catch (error) {
+    console.error(error.message);
+    process.exit(1);
+  } finally {
+    db.db.close();
+  }
+  process.exit(0);
+}
+
+if (cmd === 'node-capacity') {
+  const [providerId, serviceId, remainingStr] = rest;
+  const remaining = Number(remainingStr);
+  if (!providerId || !serviceId || !Number.isInteger(remaining)) {
+    console.error('node-capacity <providerId> <serviceId> <remaining> --db <sqlite> --profile <store.json>');
+    process.exit(1);
+  }
+  const db = await openNode(rest);
+  try {
+    const slot = db.setServiceCapacity(providerId, serviceId, remaining);
+    console.log(JSON.stringify(slot));
+  } catch (error) {
+    console.error(error.message);
+    process.exit(1);
+  } finally {
+    db.db.close();
+  }
+  process.exit(0);
+}
+
 const catalog = load('catalog.json');
 const stockDoc = load('stock.json');
 
@@ -148,5 +240,5 @@ if (cmd === 'add') {
   process.exit(0);
 }
 
-console.log(`Unknown or missing command: ${cmd || '(none)'}\nCommands: list | set-price | set-stock | add | pins`);
+console.log(`Unknown or missing command: ${cmd || '(none)'}\nCommands: list | set-price | set-stock | add | pins | set-participation | node-participation | node-stock | node-capacity`);
 process.exit(1);

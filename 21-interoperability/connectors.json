@@ -7,5 +7,11 @@
   {"area":"Delivery","local":"Pickup or simulated short-board courier","permission":"Dispatch or manager. No live dispatch, address or carrier quote.","systems":[["DoorDash Drive access","https://developer.doordash.com/en-US/docs/drive/how_to/get_production_access/"],["Roadie bulky items","https://www.roadie.com/solutions/big-bulky-delivery"],["GoShare construction","https://goshare.co/service/construction/"]]},
   {"area":"Internal progress","local":"Local activity log and department routing","permission":"No outgoing webhooks. Separate channel access required for live use.","systems":[["Slack","https://docs.slack.dev/messaging/"],["Teams","https://learn.microsoft.com/microsoftteams/platform/webhooks-and-connectors/what-are-webhooks-and-connectors"]]},
   {"area":"Accounting","local":"Simulated clearing and order entries","permission":"No payment, refund or ledger writes outside the study.","systems":[["QuickBooks","https://developer.intuit.com/app/developer/qbo/docs/api/accounting/all-entities/TimeActivity"]]},
-  {"area":"Manufacturing","local":"Virtual D-001 and S-001 records","permission":"Every role is blocked from controller release.","systems":[]}
+  {"area":"Manufacturing","local":"Virtual D-001 and S-001 records","permission":"Every role is blocked from controller release.","systems":[]},
+  {"area":"Store nodes","local":"Whole-of-home fan-out to declared Store One nodes","permission":"Quotes are read from the node that owns the stock or the crew slot. No price is averaged.","systems":[],"nodes":[
+    {"nodeId":"yard-full","displayName":"Independent Lumberyard","participationLevel":"FULL_CELL","baseUrl":"http://127.0.0.1:3001"},
+    {"nodeId":"yard-cut","displayName":"Partner Yard","participationLevel":"STOCK_AND_CUT","baseUrl":"http://127.0.0.1:3002"},
+    {"nodeId":"yard-quote","displayName":"Quote-Only Yard","participationLevel":"QUOTE_ONLY","baseUrl":"http://127.0.0.1:3003"},
+    {"nodeId":"yard-service","displayName":"Specialty Window and Triad Assembly","participationLevel":"SERVICE_PROVIDER","baseUrl":"http://127.0.0.1:3004","specialty":"provia-sandbox"}
+  ]}
 ]

@@ -5,6 +5,7 @@ if(location.hash){sessionStorage.setItem('yard',token);history.replaceState(null
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const money=n=>n==null?'Pending':'$'+(n/100).toFixed(2);
 const pretty=x=>'<pre>'+esc(JSON.stringify(x,null,2))+'</pre>';
+const levels=['OFF','QUOTE_ONLY','STOCK_AND_CUT','FULL_CELL','SERVICE_PROVIDER'];
 const names={B01:'Sand four cut ends · 120 grit',E01:'Two extra removable paper tags',E07:'Print one cut list',B08:'Vacuum both pieces',A01:'Counter pickup'};
 const uuid=()=>crypto.randomUUID();
 const tabs=['Job desk','Work orders','Inventory','Yard policy','Activity','Connections'];
@@ -64,14 +65,30 @@ function inventory(){
  const s=info.settings;
  return '<section class="card scroll"><h2>Manufacturing stock</h2><p>Only the mapped manufacturing subset is listed. Incoming material remains separate until receipt.</p><table><thead><tr><th>SKU</th><th>Item</th><th>On hand</th><th>Blocked / allocated</th><th>Available</th><th>Price</th></tr></thead><tbody>'+s.rows.map(r=>'<tr><td>'+esc(r.storeSku)+'</td><td>'+esc(r.description)+'</td><td>'+r.onHand+'</td><td>'+r.allocated+'</td><td>'+(Date.now()-(r.countAt??s.stockAt)>=info.inventoryHours*3600000?'Expired':r.onHand-r.allocated)+'</td><td>'+money(Math.round(r.sellingPrice*100))+'</td></tr>').join('')+'</tbody></table></section>'+
  '<div class="grid">'+(can('publish')?'<section class="card"><h2>Stock update</h2><p>Paste branch counts and prices in cents. Only listed SKUs will change.</p><textarea id="batch" aria-label="CSV stock" rows="5" placeholder="sku,on_hand,price_cents&#10;SPF-2X4-8,12,430">'+esc(batch)+'</textarea>'+btn('Load current counts','counts')+' '+btn('Preview rows','previewStock')+previewBox()+'</section>':'')+
- (can('order')?'<section class="card"><h2>Special order</h2><p>Local simulation · no vendor contacted</p><select id="sku" aria-label="SKU">'+options(Object.fromEntries(s.rows.map(r=>[r.storeSku,r.storeSku])))+'</select><label for="qty">Quantity</label><input id="qty" type="number" min="1" value="1"> '+btn('Simulate order','order')+'</section>':'')+'</div>';
+ (can('order')?'<section class="card"><h2>Special order</h2><p>Local simulation · no vendor contacted</p><select id="sku" aria-label="SKU">'+options(Object.fromEntries(s.rows.map(r=>[r.storeSku,r.storeSku])))+'</select><label for="qty">Quantity</label><input id="qty" type="number" min="1" value="1"> '+btn('Simulate order','order')+'</section>':'')+
+ (can('publish')?'<section class="card"><h2>Live on-hand</h2><p>One SKU. Does not change price or species.</p><select id="liveSku" aria-label="Live SKU">'+options(Object.fromEntries(s.rows.map(r=>[r.storeSku,r.storeSku])))+'</select><label for="liveQty">On hand</label><input id="liveQty" type="number" min="0" value="0"> '+btn('Update on hand','live','','primary')+'</section>':'')+'</div>';
 }
 function previewBox(){return preview?'<div class="card tint"><h3>Draft · check before publishing</h3>'+pretty(preview.summary)+btn('Publish locally','publish','','primary')+' '+btn('Discard','discard')+'</div>':''}
 function policy(){
  const s=info.settings;
+ const level=s.participationLevel||'FULL_CELL';
  return '<div class="grid"><section class="card"><h2>What will this yard include?</h2><p>Courtesy work keeps its labor requirement. Changes retire existing prices at acceptance.</p>'+
+ '<label for="participation">Participation</label><select id="participation">'+options(Object.fromEntries(levels.map(k=>[k,k.replaceAll('_',' ')])),level)+'</select>'+
  Object.entries(s.terms).map(([k,v])=>'<label for="'+k+'">'+names[k]+'</label><select id="'+k+'">'+options({...k==='B08'?{}:{priced:'Charge listed rate'},included:'Include with sale',off:'Unavailable'},v)+'</select>').join('')+
- '<label for="fee">Local delivery fee in cents</label><input id="fee" type="number" value="'+s.deliveryCents+'"><label class="pick"><input type="checkbox" id="courier" '+(s.courier?'checked':'')+'>Enable simulated courier</label>'+btn('Preview policy','previewPolicy','','primary')+(s.prior?' '+btn('Review prior policy','restore'):'')+'</section><section>'+previewBox()+'<div class="card"><h2>Publication '+s.version+'</h2><p>Restoring terms never overwrites physical counts, work records or existing commitments.</p>'+pretty(s.terms)+'</div></section></div>';
+ '<label for="fee">Local delivery fee in cents</label><input id="fee" type="number" value="'+s.deliveryCents+'"><label class="pick"><input type="checkbox" id="courier" '+(s.courier?'checked':'')+'>Enable simulated courier</label>'+btn('Preview policy','previewPolicy','','primary')+(s.prior?' '+btn('Review prior policy','restore'):'')+'</section><section>'+previewBox()+'<div class="card"><h2>Publication '+s.version+'</h2><p>Participation '+esc(level)+'. Restoring terms never overwrites physical counts, work records or existing commitments.</p>'+pretty(s.terms)+capacityEditor()+'</div></section></div>';
+}
+function capacityEditor(){
+ const slots=info.settings.serviceCapacity||{};
+ const providers=Object.keys(slots);
+ if(!providers.length||!can('publish'))return '';
+ const provider=providers[0];
+ const services=Object.keys(slots[provider]||{});
+ const current=services[0];
+ return '<div class="card"><h2>Service capacity</h2><p>Remaining crew slots for service providers. Accepting an offer decrements the slot. The next quote or acceptance past zero is refused.</p>'+
+  '<label for="capProvider">Provider</label><select id="capProvider">'+options(Object.fromEntries(providers.map(id=>[id,id])),provider)+'</select>'+
+  '<label for="capService">Service</label><select id="capService">'+options(Object.fromEntries(services.map(id=>[id,id])),current)+'</select>'+
+  '<label for="capRemaining">Remaining</label><input id="capRemaining" type="number" min="0" value="'+(slots[provider]?.[current]?.remaining??0)+'"> '+
+  btn('Update capacity','capacity','','primary')+pretty(slots)+'</div>';
 }
 function render(){
  $('branch').textContent=info.name;$('role').textContent=info.role;
@@ -113,11 +130,18 @@ async function act(k,v){
  }else if(['previewPolicy','previewStock','restore'].includes(k)){
   const changes=k==='restore'?{restore:true}:k==='previewStock'?{stock:batch=$('batch').value}:{
     terms:Object.fromEntries(Object.keys(info.settings.terms).map(id=>[id,$(id).value])),
-    courier:$('courier').checked,deliveryCents:$('fee').valueAsNumber};
+    courier:$('courier').checked,deliveryCents:$('fee').valueAsNumber,
+    participationLevel:$('participation').value};
   const version=info.settings.version;
   const draft=await api('/v1/publication',{version,changes,preview:true,action:'publish'});
-  preview={changes,version,summary:changes.stock?changes.stock:{terms:draft.terms,courier:draft.courier,fee:money(draft.deliveryCents)}};
+  preview={changes,version,summary:changes.stock?changes.stock:{terms:draft.terms,courier:draft.courier,fee:money(draft.deliveryCents),participation:draft.participationLevel}};
   return render();
+ }else if(k==='live'){
+  await api('/v1/publication',{action:'publish',changes:{liveStock:{sku:$('liveSku').value,onHand:$('liveQty').valueAsNumber}},version:info.settings.version,preview:false});
+  $('notice').textContent='On-hand updated. Request a new estimate before accepting.';
+ }else if(k==='capacity'){
+  await api('/v1/publication',{action:'publish',changes:{serviceCapacity:{providerId:$('capProvider').value,serviceId:$('capService').value,remaining:$('capRemaining').valueAsNumber}},version:info.settings.version,preview:false});
+  $('notice').textContent='Service capacity updated. Quotes now use the remaining slots.';
  }else if(k==='publish'){
   await api('/v1/publication',{action:'publish',changes:preview.changes,version:preview.version,preview:false});
   preview=null;batch='';$('notice').textContent='Published. Request a new estimate for open inquiries.';

@@ -9,6 +9,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { StorePort } from './store-port.mjs';
 import { normalizeQty, stockCoversLength } from '../lib/job-guards.mjs';
+import { substitutionRefusal } from '../lib/no-substitution.mjs';
 import { evaluateServices } from '../lib/service-disposition.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -53,6 +54,25 @@ export class StoreOneAdapter extends StorePort {
     this.envelopeHash = sha256(this.envelope);
     this.serviceRegistryHash = sha256(this.serviceRegistry);
     this.refuse = loadRefuseCodes();
+  }
+
+  setOnHand(sku, onHand) {
+    const row = this.stockDoc.stock[sku];
+    if (!row) {
+      const error = new Error('STOCK_UNAVAILABLE');
+      error.refuseCode = 'STOCK_UNAVAILABLE';
+      throw error;
+    }
+    if (!Number.isInteger(onHand) || onHand < 0) {
+      const error = new Error('INVALID_QUANTITY');
+      error.refuseCode = 'INVALID_QUANTITY';
+      throw error;
+    }
+    row.onHand = onHand;
+    row.updatedAt = new Date().toISOString();
+    this.stockDoc.catalogClock = row.updatedAt;
+    this.stockHash = sha256(this.stockDoc);
+    return this.stockHash;
   }
 
   async getPins() {
@@ -144,6 +164,17 @@ export class StoreOneAdapter extends StorePort {
         status: 'REFUSED',
         refuseCode: 'MATERIAL_NOT_IN_CATALOG',
         refuseMessage: this.refuse.MATERIAL_NOT_IN_CATALOG,
+      };
+    }
+
+    const clash = substitutionRefusal(job, item, this.refuse);
+    if (clash) {
+      return {
+        ...base,
+        status: 'REFUSED',
+        refuseCode: clash.refuseCode,
+        refuseMessage: clash.refuseMessage,
+        notes: clash.notes,
       };
     }
 

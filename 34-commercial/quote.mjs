@@ -7,16 +7,61 @@ import {integer,check,exact,modes} from '../22-data-model/domain.mjs';
 import {inventory} from '../26-inventory/stock.mjs';
 import {workload} from '../27-workforce/schedule.mjs';
 import {delivery} from '../30-delivery/fulfillment.mjs';
+import {evaluateServiceJob} from '../20-runtime/adapters/service-provider-adapter.mjs';
+import {blockedCutOp,levelOf,participationLevels} from '../20-runtime/system/participation.mjs';
+
+function held(input,s,now,def,scope,manifest,code){
+  const parts=manifest.boardPartIds||[];
+  return {kind:'job',project:input.project,revision:input.revision,definition:def,scope,publication:s.version,
+    expires:now+60000,answer:{complete:false,reasonCodes:[code],Q:null,totals:null,physicalRelease:false,
+      calculationIdentity:null,time:null},
+    input,inspection:null,total:null,state:'REVIEW',parts,partCount:parts.length,
+    issues:[code],picks:[],lines:[],extras:0,labor:{seconds:0,available:false,cost:0},
+    route:{method:input.method,cents:null,status:code},audit:{totalCents:0,hourlyCents:0,sawCents:0}};
+}
+function serviceQuote(c,s,input,now,def,scope,manifest){
+  const referral=input.referral;
+  if(!referral)return held(input,s,now,def,scope,manifest,'SERVICE_UNSUPPORTED');
+  const live=s.serviceCapacity?.[referral.providerId]||{};
+  const capacity=Object.fromEntries(Object.entries(live).map(([id,slot])=>[id,slot.remaining]));
+  const offer=evaluateServiceJob(referral.providerId,referral.services,{
+    jobId:input.project,revisionId:'r'+input.revision,qty:1,capacity});
+  if(offer.status!=='SUPPORTABLE')return held(input,s,now,def,scope,manifest,offer.refuseCode||'SERVICE_UNSUPPORTED');
+  const cents=Math.round(offer.totalUsd*100);
+  const seconds=offer.lines.reduce((n,line)=>n+Math.round((line.modeledWorkMinutes||0)*60),0);
+  const parts=manifest.boardPartIds||[];
+  return {kind:'job',project:input.project,revision:input.revision,definition:def,scope,publication:s.version,
+    expires:now+c.minutesValid*60000,
+    answer:{complete:true,reasonCodes:[],Q:null,totals:null,physicalRelease:false,
+      calculationIdentity:offer.catalogHash,time:{totalSeconds:seconds}},
+    input,inspection:null,total:cents,state:'QUOTED',parts,partCount:parts.length,issues:[],picks:[],
+    lines:offer.lines.map(line=>({id:line.sku,cents:Math.round(line.lineTotalUsd*100),status:'AVAILABLE',policy:'priced'})),
+    extras:cents,labor:{seconds,available:true,cost:0},
+    route:{method:input.method,cents:0,status:'SERVICE'},
+    audit:{totalCents:cents,hourlyCents:0,sawCents:0},
+    serviceOffer:{status:offer.status,totalUsd:offer.totalUsd,catalogHash:offer.catalogHash,notes:offer.notes}};
+}
 
 export function quote(c,s,input,now){
-  exact(input,['inquiry','services','method','project','revision']);
+  exact(input,['inquiry','services','method','project','revision','referral']);
   const {inquiry,services,method,project,revision}=input;
   check(typeof project==='string'&&/^[a-zA-Z0-9_-]{1,60}$/.test(project)&&integer(revision)&&revision>0,'REVISION_REQUIRED');
   check(Array.isArray(services)&&services.every(k=>modes.includes(k))&&new Set(services).size===services.length,'INVALID_SERVICE_SCOPE');
+  if('referral' in input){
+    const r=input.referral;
+    check(r&&typeof r==='object'&&typeof r.providerId==='string'&&/^[a-z0-9-]{1,40}$/.test(r.providerId)&&
+      Array.isArray(r.services)&&r.services.length>0&&new Set(r.services).size===r.services.length&&
+      r.services.every(id=>typeof id==='string'&&/^[A-Z0-9_]{1,40}$/.test(id)),'INVALID_SERVICE_SCOPE');
+  }
   check(inquiry?.manifest&&inquiry?.demand,'MISSING_MANIFEST');
   const {manifest,...request}=inquiry;
   const def=hash({demand:request.demand,manifest,type:request.requestType});
   const scope=hash({def,services,method,revision});
+  const level=levelOf(s);
+  check(participationLevels.includes(level),'INVALID_PROFILE');
+  if(level==='OFF')return held(input,s,now,def,scope,manifest,'ADMIN_HOLD');
+  if(level==='SERVICE_PROVIDER')return serviceQuote(c,s,input,now,def,scope,manifest);
+  if(level==='STOCK_AND_CUT'&&blockedCutOp(request))return held(input,s,now,def,scope,manifest,'OPERATION_NOT_REGISTERED');
   const model=createModel();
   const stock=inventory(s,c,now);
   // Expired counts may not silently steer selection toward a different SKU.

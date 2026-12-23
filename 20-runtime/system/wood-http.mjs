@@ -1,6 +1,7 @@
 // Private read-only transport. The yard selects the service at startup.
 import { createHash } from 'node:crypto';
 import { evaluate } from './wood.mjs';
+import { projectWoodSubmission, isEnvelope } from '../../../user-1-main/04-home/envelope.mjs';
 
 import Store from '../adapters/store-one-adapter.mjs';
 import { catalog, select } from '../../14-manufacturing-core/catalog.mjs';
@@ -51,10 +52,17 @@ export async function woodBudget(req, send, service) {
       chunks.push(chunk);
     }
     const body = Buffer.concat(chunks);
-    if (req.headers['x-wood-request'] !== digest(body)) return send(400);
     input = JSON.parse(body.toString());
-    if (!body.equals(Buffer.from(JSON.stringify(input))) || !bounded(input)) return send(400);
+    const projected = isEnvelope(input) ? projectWoodSubmission(input, input.focus || null) : null;
+    if (projected) {
+      input = projected;
+    } else if (req.headers['x-wood-request'] !== digest(body) || !body.equals(Buffer.from(JSON.stringify(input))) || !bounded(input)) {
+      return send(400);
+    }
   } catch { return send(400); }
-  const answer = await evaluate(input, { selectStock: service === 'select', cutOnly: service === 'cut-only' });
+  const alcove = input?.definition?.requestType === 'CUT_PACKAGE_V1';
+  const headerSelect = req.headers['x-select-profile'] === '1';
+  const selectStock = service === 'select' || (alcove && service !== 'cut-only' && (headerSelect || process.env.SELECT_PROFILE === '1' || Boolean(process.env.SYSTEM_ROOT)));
+  const answer = await evaluate(input, { selectStock, cutOnly: service === 'cut-only' && !selectStock });
   return send(200, answer);
 }

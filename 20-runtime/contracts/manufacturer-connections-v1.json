@@ -44,5 +44,36 @@
       "catalogRelativePath": "data/specialty/provia-sandbox/catalog.json",
       "serviceRegistryRelativePath": "data/specialty/provia-sandbox/services.json"
     }
+  ],
+  "nodes": [
+    {
+      "nodeId": "yard-full",
+      "displayName": "Independent Lumberyard",
+      "participationLevel": "FULL_CELL",
+      "baseUrl": "http://127.0.0.1:3001",
+      "roles": ["lumber", "dimensional"]
+    },
+    {
+      "nodeId": "yard-cut",
+      "displayName": "Partner Yard",
+      "participationLevel": "STOCK_AND_CUT",
+      "baseUrl": "http://127.0.0.1:3002",
+      "roles": ["dimensional"]
+    },
+    {
+      "nodeId": "yard-quote",
+      "displayName": "Quote-Only Yard",
+      "participationLevel": "QUOTE_ONLY",
+      "baseUrl": "http://127.0.0.1:3003",
+      "roles": ["quote"]
+    },
+    {
+      "nodeId": "yard-service",
+      "displayName": "Specialty Window and Triad Assembly",
+      "participationLevel": "SERVICE_PROVIDER",
+      "baseUrl": "http://127.0.0.1:3004",
+      "specialty": "provia-sandbox",
+      "roles": ["window", "service"]
+    }
   ]
 }
