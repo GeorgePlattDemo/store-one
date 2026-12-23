@@ -1,7 +1,14 @@
 // Private read-only transport. The yard selects the service at startup.
 import { createHash } from 'node:crypto';
 import { evaluate } from './wood.mjs';
-import { projectWoodSubmission, isEnvelope } from '../../../user-1-main/04-home/envelope.mjs';
+// User-1 projection is optional. A lone Store checkout keeps the non-envelope route.
+let projectWoodSubmission = (body) => body;
+let isEnvelope = () => false;
+try {
+  ({ projectWoodSubmission, isEnvelope } = await import('../../../user-1-main/04-home/envelope.mjs'));
+} catch (error) {
+  if (error?.code !== 'ERR_MODULE_NOT_FOUND') throw error;
+}
 
 import Store from '../adapters/store-one-adapter.mjs';
 import { catalog, select } from '../../14-manufacturing-core/catalog.mjs';

@@ -50,6 +50,10 @@ Node 22 was used. Do not set `SYSTEM_ROOT` to a fake System checkout. The offici
 
 The skipped test is `separate Node client uses System session and manifest` in `38-integration/yard.test.mjs`. **Not yet verified.** No `session.ts` was created.
 
+Store One's own contract workflow originally pinned Node 20. That runner has no `node:sqlite`, which the yard database and the new slice tests use. The workflow pin in this branch is Node 22, the same runtime used for the counts above. That is not a bypass. It is the version the code already requires.
+
+Wood and window routes load `../user-1-main/04-home/envelope.mjs` only when that sibling file is present. A lone Store checkout still runs the older non-envelope checks. The four-node recording had the sibling, so the projection ran.
+
 One negative check, not part of the green run: with only the previous one-line smoke `stock.json` and no generated select parent, the same select-profile alcove returned `UNAVAILABLE` instead of `SUPPORTABLE`. The green result uses the generated modeled catalog already in this working tree (`S1-PINE-1X8-120-001` on hand 13). That stock is **modeled**, not a Greensboro count.
 
 ## Input

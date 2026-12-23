@@ -4,7 +4,15 @@ import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual as equal } from 'node:util';
 import Adapter from '../adapters/specialty-manufacturer-adapter.mjs';
 import { SystemStoreConsumer } from './store-consumer.mjs';
-import { projectWindowJob, isEnvelope } from '../../../user-1-main/04-home/envelope.mjs';
+
+// User-1 projection is optional. A lone Store checkout keeps the non-envelope route.
+let projectWindowJob = (body) => body;
+let isEnvelope = () => false;
+try {
+  ({ projectWindowJob, isEnvelope } = await import('../../../user-1-main/04-home/envelope.mjs'));
+} catch (error) {
+  if (error?.code !== 'ERR_MODULE_NOT_FOUND') throw error;
+}
 
 const storeId = 'store-one-specialty-provia-sandbox';
 const triple = 'PV-SB-OPT-TRIPLE';
