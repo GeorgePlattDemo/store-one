@@ -1,0 +1,16 @@
+{
+  "registered": true,
+  "edition": "SELECT-1",
+  "basis": "MODELED",
+  "mode": "PARENT_FAR_EDGE_ONLY",
+  "sku": "S1-PINE-1X8-120-001",
+  "stockLengthIn": 120,
+  "stockWidthIn": 7.25,
+  "stockThicknessIn": 0.75,
+  "maxRemovalIn": 1,
+  "maxFeatureLengthIn": 60,
+  "toolDiameterIn": 1,
+  "passDepthIn": 0.75,
+  "feedInPerMin": 48,
+  "physicalRelease": false
+}

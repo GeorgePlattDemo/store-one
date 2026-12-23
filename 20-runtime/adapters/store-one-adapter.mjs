@@ -30,6 +30,7 @@ export class StoreOneAdapter extends StorePort {
   constructor(options = {}) {
     super();
     this.dataDir = options.dataDir || join(root, 'data');
+    this.selectStock = options.selectStock === true;
     this.reload();
   }
 
@@ -37,6 +38,15 @@ export class StoreOneAdapter extends StorePort {
     this.catalog = JSON.parse(readFileSync(join(this.dataDir, 'catalog.json'), 'utf8'));
     this.stockDoc = JSON.parse(readFileSync(join(this.dataDir, 'stock.json'), 'utf8'));
     this.envelope = loadJson('contracts/envelope-v1.json');
+    // Preserve the base yard and its pins. Only a Store-selected edition can
+    // attach this SKU-specific parent preparation to the envelope.
+    if (this.selectStock) {
+      const profile = loadJson('contracts/select-profile.json');
+      this.envelope.operations.MILL_LONGITUDINAL_PROFILE = profile;
+      const item = this.catalog.items.find(i => i.sku === profile.sku);
+      if (item && profile.registered && !item.operations.includes('MILL_LONGITUDINAL_PROFILE'))
+        item.operations.push('MILL_LONGITUDINAL_PROFILE');
+    }
     this.serviceRegistry = loadJson('contracts/service-registry-v1.json');
     this.catalogHash = catalogPin(this.catalog);
     this.stockHash = sha256(this.stockDoc);
@@ -135,6 +145,23 @@ export class StoreOneAdapter extends StorePort {
         refuseCode: 'MATERIAL_NOT_IN_CATALOG',
         refuseMessage: this.refuse.MATERIAL_NOT_IN_CATALOG,
       };
+    }
+
+    if (job.operations?.includes('MILL_LONGITUDINAL_PROFILE')) {
+      const reg = this.envelope.operations.MILL_LONGITUDINAL_PROFILE;
+      const features = job.parentProfiles;
+      if (reg.mode !== 'PARENT_FAR_EDGE_ONLY' || reg.physicalRelease !== false ||
+          !Number.isFinite(reg.maxRemovalIn) || !Number.isFinite(reg.maxFeatureLengthIn) ||
+          item.sku !== reg.sku || !item.offered || !item.operations.includes('MILL_LONGITUDINAL_PROFILE') ||
+          item.lengthIn !== reg.stockLengthIn || item.actualWidthIn !== reg.stockWidthIn ||
+          item.actualThicknessIn !== reg.stockThicknessIn || !Array.isArray(features) || !features.length ||
+          features.some(f => !f || f.mode !== reg.mode || !Number.isFinite(f.removalIn) ||
+            f.removalIn <= 0 || f.removalIn > reg.maxRemovalIn ||
+            !Number.isFinite(f.pathLengthIn) || f.pathLengthIn <= 0 || f.pathLengthIn > reg.maxFeatureLengthIn ||
+            f.totalDepthIn !== reg.stockThicknessIn)) {
+        return { ...base, status: 'REFUSED', refuseCode: 'SERVICE_UNSUPPORTED',
+          refuseMessage: 'Select profiling requires a qualified parent and explicit far-edge geometry within the modeled envelope.' };
+      }
     }
 
     const qtyNorm = normalizeQty(job.qty);

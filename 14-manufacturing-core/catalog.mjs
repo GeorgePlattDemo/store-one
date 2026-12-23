@@ -1,7 +1,7 @@
 // Pinned local, simulated manufacturing subset of the section 09 edition.
 import {readFileSync} from 'node:fs';
 const file = new URL('../09-inventory/stock.csv',import.meta.url);
-export function catalog() {
+export function catalog(edition = 'base') {
   const [header,...lines]=readFileSync(file,'utf8').trim().split(/\r?\n/);
   if(header!=='sku,description,purchase_size,unit,USD_cents,source,on_hand,reserved,unavailable,incoming,lot_origin,worksheet')
     throw Error('STOCK_SCHEMA_CHANGED');
@@ -28,5 +28,25 @@ export function catalog() {
     priceBasis:'S1_COMPARISON_ASSUMPTION',sellingPrice:26.55,onHand:3,allocated:0,offered:true,
     species:'pine',grade:'sheathing-4ply',actualT:0.5,sheetL_in:96,sheetW_in:48,
     cellFamily:['S-001'],supportedOps:['CROSSCUT','RIP','ROUTE_PROFILE']});
+  if (edition === select.edition) offerings.push(...selectOfferings());
+  else if (edition !== 'base') throw Error('Unknown manufacturing edition');
   return {store:'STORE-1',clock:'2026-12-21',scenarioOnly:true,offerings};
+}
+
+export const select = JSON.parse(readFileSync(new URL('../09-inventory/select.json', import.meta.url)));
+function selectOfferings() {
+  const row = item => {
+    if (select.basis !== 'MODELED' || !Number.isSafeInteger(item.cents) || item.cents <= 0 ||
+        !Number.isSafeInteger(item.onHand) || item.onHand < 0 || typeof item.offered !== 'boolean')
+      throw Error('Invalid select edition');
+    return { storeSku: item.storeSku, offered: item.offered, onHand: item.onHand, allocated: 0,
+      sellingPrice: item.cents / 100, priceBasis: select.basis, restriction: item.reason ?? null };
+  };
+  return [...select.boards.map(item => ({
+    ...row(item), description: item.species + ' select 1x8 x 10 ft', form: 'board',
+    species: item.species, grade: 'select', nominalW: 8, nominalT: 1, actualT: 0.75,
+    actualW: 7.25, stockL_in: 120, cellFamily: ['D-001'],
+    supportedOps: ['CROSSCUT','SPOT_ON_LOCATION','MILL_LONGITUDINAL_PROFILE'],
+  })), { ...row(select.pack), form: 'hardware', cellFamily: [], supportedOps: [], uom: 'kit', description: 'Alcove hardware pack — pins + screws',
+    satisfiesRequirementIds: [select.pack.requirementId] }];
 }
