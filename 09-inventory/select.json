@@ -1,0 +1,10 @@
+{
+  "edition": "SELECT-1",
+  "basis": "MODELED",
+  "source": "Store One price-seeds boardLf 1x8 times declared feet before uplift. Pack and illustrative counts from generate-catalog.mjs before uplift. Eligibility is a separate modeled yard decision.",
+  "boards": [
+    {"species":"pine","storeSku":"S1-STUDY-PINE-1X8-120","runtimeSku":"S1-PINE-1X8-120-001","cents":2700,"onHand":13,"offered":true},
+    {"species":"cherry","storeSku":"S1-STUDY-CHERRY-1X8-120","runtimeSku":"S1-CHERRY-1X8-120-001","cents":6300,"onHand":13,"offered":false,"reason":"Select cherry is sold as stock only under this modeled yard policy. Machining this species requires yard approval."}
+  ],
+  "pack": {"storeSku":"S1-STUDY-ALCOVE-PACK","runtimeSku":"S1-HW-ALCOVE-PACK-001","cents":1800,"onHand":25,"offered":true,"requirementId":"ALCOVE-PINS-AND-SCREWS"}
+}

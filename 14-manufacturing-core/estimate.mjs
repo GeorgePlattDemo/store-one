@@ -5,8 +5,8 @@ import {catalog} from './catalog.mjs';
 import {reconcile} from '../19-manufacturing-economics/reconcile.mjs';
 import {inspectionPlan} from '../18-accuracy-and-inspection/inspect.mjs';
 
-export function estimate({manifest,...request}) {
-  const stock=catalog(), model=createModel();
+export function estimate({manifest,...request}, edition) {
+  const stock=catalog(edition), model=createModel();
   const answer=evaluateDefinition(stock,request,manifest,model);
   return {supplier:stock.store,catalogClock:stock.clock,scenarioOnly:true,answer,
     audit:answer.complete?reconcile(answer,model):null,inspection:inspectionPlan(answer)};
