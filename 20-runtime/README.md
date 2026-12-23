@@ -42,3 +42,5 @@ GitHub Actions **store-one-runtime** on `main`:
 - Synthetic / MODELED only
 - No live yard, payment, or production authority
 - Store Zero remains the manufacturing-cycle specimen until a deliberate merge
+
+<!-- path-filter trigger for docs-only PR #10; no runtime behavior change -->
