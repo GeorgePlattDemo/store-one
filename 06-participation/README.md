@@ -16,3 +16,6 @@ Begin with the [N10 two-brace inquiry](../03-specifications/STORE-NODE-SPECIFICA
 | Workforce and public agencies — Who can enter and who benefits? | Use the [Program evidence](../04-evidence/EVIDENCE.md) and anonymized inquiry outcomes. Follow one supported job from first contact to decision. | Record elapsed time, abandoned requests, skill requirements, income recipients and displacement. Distinguish proposed roles from commitments. | Study coordinator |
 
 For a first field assessment, seek one willing yard, one supported job, documented demand and a named coordinator. Keep the parallel engineering review separately identifiable. Record a reason to stop when the evidence warrants it.
+
+A later modeled result for one registered profile is recorded in [the 23 December capability note](../04-evidence/CAPABILITY-REGISTRATION-2026-12-23.md). It does not assign these rows to an institution, and it does not replace this table.
+
