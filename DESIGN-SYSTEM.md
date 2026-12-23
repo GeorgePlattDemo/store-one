@@ -12,6 +12,27 @@ Tokens and components are defined once and reused. Status vocabulary is identica
 - Radius: 6 px on cards and buttons.
 - Focus: visible outline on all interactive elements.
 
+## Working tokens (display pass)
+
+These values are applied in the existing stylesheets. They are not a substitute for owner approval of a final palette. Contrast below is WCAG relative luminance, measured locally against the named pair.
+
+| Token | Value | Pair checked | Ratio |
+| --- | --- | --- | --- |
+| Background | `#f7f5f2` | — | — |
+| Ink | `#1c1917` | ink on background | 16.07 |
+| Muted | `#3f3a34` | muted on background | 10.34 |
+| Primary action | `#0b4f8a` | white on primary | 8.40 |
+| Header | `#102e54` | white on header | 13.63 |
+| Refusal | `#7f1d1d` on `#fdecec` | text on refusal background | 8.77 |
+| Radius | 6 px | cards and buttons | — |
+| Focus | 2 px solid `#0b4f8a`, 2 px offset | keyboard focus | — |
+| Type | system sans, 16 px, line-height 1.4 | — | — |
+| Space | 4 / 8 / 16 / 24 / 32 px | — | — |
+
+Status chips use the words already on the screen. The seven campaign statuses are not renamed onto screens that still say Reported, Estimated, Dated, Conflicting, Owner checked, or Unknown.
+
+Simulated and modeled labels are not reduced. The example “sim” mark is 13 px, up from 9 px. The Store yard badge still reads “Local simulation.”
+
 ## Header / nav
 
 User-1: Home / Projects / Record / Helper
