@@ -1,4 +1,4 @@
-// Read-only Home-1 rehearsal. Only synthetic opening IDs can cross this boundary.
+// Read-only Home-1 rehearsal. Separate credentials for synthetic window and wood requests.
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual as equal } from 'node:util';
@@ -37,7 +37,9 @@ function valid(job) {
   });
 }
 
-export function windowServer(createAdapter = () => new Adapter(), token = null) {
+export function windowServer(createAdapter = () => new Adapter(), token = null, wood = null) {
+  if (wood && (!token || wood.token === token || !/^[a-f0-9]{64}$/.test(wood.token) ||
+      !['select', 'cut-only'].includes(wood.service))) throw Error('Invalid wood service settings');
   if (token !== null && !/^[a-f0-9]{64}$/.test(token)) throw Error('Invalid service credential');
   return createServer(async (req, res) => {
     const send = (status, body) => {
@@ -45,6 +47,16 @@ export function windowServer(createAdapter = () => new Adapter(), token = null) 
       res.end(JSON.stringify(body));
     };
     if (req.url === '/healthz' && req.method === 'GET') return send(200, { service: 'store-one' });
+    if (wood && req.url === '/v1/home-1/wood-budget') {
+      if (req.headers.origin !== undefined || req.headers.authorization !== 'Bearer ' + wood.token)
+        return send(403);
+      if (req.method !== 'POST') return send(405);
+      if (req.headers['content-type'] !== 'application/json') return send(415);
+      try {
+        const { woodBudget } = await import('./wood-http.mjs');
+        return await woodBudget(req, send, wood.service);
+      } catch { return send(503, { status: 'UNRESOLVED', reason: 'Store evaluation unavailable' }); }
+    }
     if (req.url !== '/v1/home-1/window-budget') return send(404);
     if (token !== null) {
       if (req.headers.authorization !== 'Bearer ' + token || req.headers.origin) return send(403);
@@ -86,7 +98,9 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   if (process.env.PORT) {
     if (!process.env.WINDOW_TOKEN) throw Error('Missing service credential');
     new Adapter(); // Fail startup if the catalog or registry cannot load.
-    windowServer(undefined, process.env.WINDOW_TOKEN).listen(Number(process.env.PORT), '::');
+    const wood = process.env.WOOD_TOKEN ? { token: process.env.WOOD_TOKEN, service: process.env.WOOD_SERVICE } : null;
+    if (wood) (await import('./wood-http.mjs')).checkWood(wood.service);
+    windowServer(undefined, process.env.WINDOW_TOKEN, wood).listen(Number(process.env.PORT), '::');
   } else {
     windowServer().listen(8092, '127.0.0.1');
   }
