@@ -5,6 +5,15 @@ import { isDeepStrictEqual as equal } from 'node:util';
 import Adapter from '../adapters/specialty-manufacturer-adapter.mjs';
 import { SystemStoreConsumer } from './store-consumer.mjs';
 
+// User-1 projection is optional. A lone Store checkout keeps the non-envelope route.
+let projectWindowJob = (body) => body;
+let isEnvelope = () => false;
+try {
+  ({ projectWindowJob, isEnvelope } = await import('../../../user-1-main/04-home/envelope.mjs'));
+} catch (error) {
+  if (error?.code !== 'ERR_MODULE_NOT_FOUND') throw error;
+}
+
 const storeId = 'store-one-specialty-provia-sandbox';
 const triple = 'PV-SB-OPT-TRIPLE';
 const origin = 'http://127.0.0.1:8091';
@@ -35,6 +44,13 @@ function valid(job) {
     optionSkus: targets.length ? [triple] : [], optionUnits: targets.length ? { [triple]: targets } : {},
     services, ...basis,
   });
+}
+
+export async function quoteWindow(body, createAdapter = () => new Adapter()) {
+  const job = isEnvelope(body) ? projectWindowJob(body) : body;
+  if (!valid(job)) return null;
+  const consumer = new SystemStoreConsumer().registerStore(storeId, createAdapter());
+  return consumer.askOne(storeId, job);
 }
 
 export function windowServer(createAdapter = () => new Adapter(), token = null, wood = null) {
@@ -76,10 +92,11 @@ export function windowServer(createAdapter = () => new Adapter(), token = null, 
       let size = 0;
       for await (const chunk of req) {
         size += chunk.length;
-        if (size > 8192) return send(413);
+        if (size > 65536) return send(413);
         chunks.push(chunk);
       }
       job = JSON.parse(Buffer.concat(chunks).toString());
+      if (isEnvelope(job)) job = projectWindowJob(job);
       if (!valid(job)) return send(400);
     } catch {
       return send(400);

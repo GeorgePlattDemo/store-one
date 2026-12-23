@@ -1,0 +1,5954 @@
+{
+  "storeId": "store-one-reference",
+  "label": "Store One reference yard (modeled)",
+  "generatedAt": "2026-12-23T07:36:12.740Z",
+  "priceBasis": "MODELED",
+  "priceNote": "Public retail midpoint + 10%. Not a live quote. No named dealer.",
+  "itemCount": 258,
+  "items": [
+    {
+      "sku": "S1-PINE-1X4-72-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x4 × 6 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 9.24,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X4-96-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x4 × 8 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 12.32,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X4-120-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x4 × 10 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 15.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X4-144-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x4 × 12 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 18.48,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X4-168-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x4 × 14 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 21.56,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X4-192-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x4 × 16 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 24.64,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X4-216-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x4 × 18 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 27.72,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X4-240-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x4 × 20 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 30.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X6-72-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x6 × 6 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 13.86,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X6-96-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x6 × 8 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 18.48,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X6-120-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x6 × 10 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 23.1,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X6-144-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x6 × 12 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 27.72,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X6-168-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x6 × 14 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 32.34,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X6-192-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x6 × 16 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 36.96,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X6-216-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x6 × 18 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 41.58,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X6-240-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x6 × 20 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 46.2,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X8-72-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x8 × 6 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 17.82,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X8-96-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x8 × 8 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 23.76,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X8-120-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x8 × 10 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 29.7,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X8-144-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x8 × 12 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 35.64,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X8-168-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x8 × 14 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 41.58,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X8-192-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x8 × 16 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 47.52,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X8-216-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x8 × 18 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 53.46,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X8-240-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x8 × 20 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 59.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X10-72-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x10 × 6 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 22.44,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X10-96-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x10 × 8 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 29.92,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X10-120-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x10 × 10 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 37.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X10-144-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x10 × 12 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 44.88,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X10-168-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x10 × 14 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 52.36,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X10-192-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x10 × 16 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 59.84,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X10-216-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x10 × 18 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 67.32,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X10-240-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x10 × 20 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 74.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X12-72-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x12 × 6 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 27.06,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X12-96-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x12 × 8 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 36.08,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X12-120-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x12 × 10 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 45.1,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X12-144-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x12 × 12 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 54.12,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X12-168-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x12 × 14 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 63.14,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X12-192-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x12 × 16 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 72.16,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X12-216-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x12 × 18 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 81.18,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-1X12-240-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select S4S 1x12 × 20 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 90.2,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X4-72-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x4 × 6 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 15.18,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X4-96-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x4 × 8 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 20.24,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X4-120-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x4 × 10 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 25.3,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X4-144-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x4 × 12 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 30.36,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X4-168-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x4 × 14 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 35.42,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X4-192-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x4 × 16 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 40.48,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X4-216-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x4 × 18 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 45.54,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X4-240-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x4 × 20 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 50.6,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X6-72-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x6 × 6 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 24.42,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X6-96-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x6 × 8 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 32.56,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X6-120-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x6 × 10 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 40.7,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X6-144-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x6 × 12 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 48.84,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X6-168-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x6 × 14 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 56.98,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X6-192-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x6 × 16 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 65.12,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X6-216-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x6 × 18 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 73.26,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X6-240-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x6 × 20 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 81.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X8-72-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x8 × 6 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 33,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X8-96-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x8 × 8 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 44,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X8-120-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x8 × 10 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 55,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X8-144-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x8 × 12 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 66,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X8-168-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x8 × 14 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 77,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X8-192-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x8 × 16 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 88,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X8-216-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x8 × 18 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 99,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X8-240-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x8 × 20 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 110,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X10-72-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x10 × 6 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 44.22,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X10-96-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x10 × 8 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 58.96,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X10-120-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x10 × 10 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 73.7,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X10-144-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x10 × 12 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 88.44,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X10-168-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x10 × 14 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 103.18,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X10-192-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x10 × 16 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 117.92,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X10-216-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x10 × 18 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 132.66,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X10-240-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x10 × 20 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 147.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X12-72-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x12 × 6 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 51.48,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X12-96-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x12 × 8 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 68.64,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X12-120-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x12 × 10 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 85.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X12-144-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x12 × 12 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 102.96,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X12-168-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x12 × 14 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 120.12,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X12-192-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x12 × 16 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 137.28,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X12-216-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x12 × 18 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 154.44,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-POPLAR-1X12-240-001",
+      "materialFamily": "poplar",
+      "grade": "clear",
+      "description": "Poplar clear S4S 1x12 × 20 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 171.6,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X4-96-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x4 × 8 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 27.28,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X4-120-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x4 × 10 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 34.1,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X4-144-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x4 × 12 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 40.92,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X4-168-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x4 × 14 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 47.74,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X4-192-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x4 × 16 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 54.56,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X4-216-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x4 × 18 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 61.38,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X4-240-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x4 × 20 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 68.2,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X6-72-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x6 × 6 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 31.68,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X6-96-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x6 × 8 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 42.24,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X6-120-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x6 × 10 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 52.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X6-144-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x6 × 12 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 63.36,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X6-168-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x6 × 14 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 73.92,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X6-192-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x6 × 16 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 84.48,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X6-216-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x6 × 18 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 95.04,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X6-240-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x6 × 20 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 105.6,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X8-72-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x8 × 6 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 40.92,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X8-96-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x8 × 8 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 54.56,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X8-120-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x8 × 10 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 68.2,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X8-144-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x8 × 12 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 81.84,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X8-168-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x8 × 14 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 95.48,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X8-192-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x8 × 16 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 109.12,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X8-216-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x8 × 18 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 122.76,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X8-240-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x8 × 20 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 136.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X10-72-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x10 × 6 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 52.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X10-96-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x10 × 8 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 70.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X10-120-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x10 × 10 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 88,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X10-144-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x10 × 12 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 105.6,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X10-168-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x10 × 14 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 123.2,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X10-192-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x10 × 16 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 140.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X10-216-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x10 × 18 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 158.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X10-240-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x10 × 20 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 176,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X12-72-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x12 × 6 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 64.68,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X12-96-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x12 × 8 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 86.24,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X12-120-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x12 × 10 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 107.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X12-144-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x12 × 12 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 129.36,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X12-168-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x12 × 14 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 150.92,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X12-192-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x12 × 16 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 172.48,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X12-216-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x12 × 18 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 194.04,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-OAK-RED-1X12-240-001",
+      "materialFamily": "oak-red",
+      "grade": "select",
+      "description": "Red oak select S4S 1x12 × 20 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 215.6,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X4-72-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x4 × 6 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 19.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X4-96-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x4 × 8 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 26.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X4-120-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x4 × 10 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 33,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X4-144-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x4 × 12 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 39.6,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X4-168-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x4 × 14 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 46.2,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X4-192-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x4 × 16 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 52.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X4-216-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x4 × 18 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 59.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X4-240-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x4 × 20 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 66,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X6-72-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x6 × 6 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 31.02,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X6-96-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x6 × 8 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 41.36,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X6-120-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x6 × 10 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 51.7,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X6-144-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x6 × 12 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 62.04,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X6-168-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x6 × 14 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 72.38,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X6-192-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x6 × 16 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 82.72,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X6-216-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x6 × 18 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 93.06,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X6-240-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x6 × 20 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 103.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X8-72-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x8 × 6 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 41.58,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X8-96-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x8 × 8 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 55.44,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X8-120-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x8 × 10 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 69.3,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X8-144-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x8 × 12 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 83.16,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X8-168-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x8 × 14 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 97.02,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X8-192-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x8 × 16 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 110.88,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X8-216-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x8 × 18 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 124.74,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X8-240-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x8 × 20 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 138.6,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X10-72-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x10 × 6 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 55.44,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X10-96-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x10 × 8 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 73.92,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X10-120-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x10 × 10 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 92.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X10-144-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x10 × 12 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 110.88,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X10-168-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x10 × 14 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 129.36,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X10-192-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x10 × 16 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 147.84,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X10-216-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x10 × 18 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 166.32,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X10-240-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x10 × 20 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 184.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X12-72-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x12 × 6 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 67.32,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X12-96-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x12 × 8 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 89.76,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X12-120-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x12 × 10 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 112.2,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X12-144-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x12 × 12 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 134.64,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X12-168-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x12 × 14 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 157.08,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X12-216-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x12 × 18 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 201.96,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CHERRY-1X12-240-001",
+      "materialFamily": "cherry",
+      "grade": "select",
+      "description": "Cherry select S4S 1x12 × 20 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 224.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X4-96-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x4 × 8 ft",
+      "nominal": "2x4",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 4.84,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X4-120-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x4 × 10 ft",
+      "nominal": "2x4",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 6.16,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X4-144-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x4 × 12 ft",
+      "nominal": "2x4",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 7.48,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X4-168-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x4 × 14 ft",
+      "nominal": "2x4",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 9.02,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X4-192-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x4 × 16 ft",
+      "nominal": "2x4",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 10.45,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X6-96-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x6 × 8 ft",
+      "nominal": "2x6",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 5.5,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 7.92,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X6-120-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x6 × 10 ft",
+      "nominal": "2x6",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 5.5,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 9.9,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X6-144-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x6 × 12 ft",
+      "nominal": "2x6",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 5.5,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 12.1,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X6-168-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x6 × 14 ft",
+      "nominal": "2x6",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 5.5,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 14.52,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X6-192-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x6 × 16 ft",
+      "nominal": "2x6",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 5.5,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 17.05,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X8-96-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x8 × 8 ft",
+      "nominal": "2x8",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 7.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 11,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X8-120-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x8 × 10 ft",
+      "nominal": "2x8",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 7.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 13.75,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X8-144-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x8 × 12 ft",
+      "nominal": "2x8",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 7.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 17.05,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X8-168-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x8 × 14 ft",
+      "nominal": "2x8",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 7.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 20.35,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X8-192-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x8 × 16 ft",
+      "nominal": "2x8",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 7.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 24.2,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X10-96-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x10 × 8 ft",
+      "nominal": "2x10",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 9.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 15.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X10-120-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x10 × 10 ft",
+      "nominal": "2x10",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 9.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 19.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X10-144-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x10 × 12 ft",
+      "nominal": "2x10",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 9.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 24.2,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X10-168-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x10 × 14 ft",
+      "nominal": "2x10",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 9.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 28.6,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X10-192-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x10 × 16 ft",
+      "nominal": "2x10",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 9.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 34.1,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X12-96-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x12 × 8 ft",
+      "nominal": "2x12",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 11.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 19.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X12-120-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x12 × 10 ft",
+      "nominal": "2x12",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 11.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 25.3,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X12-144-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x12 × 12 ft",
+      "nominal": "2x12",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 11.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 30.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X12-168-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x12 × 14 ft",
+      "nominal": "2x12",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 11.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 37.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-2X12-192-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 2x12 × 16 ft",
+      "nominal": "2x12",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 11.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 44,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-4X4-96-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 4x4 × 8 ft",
+      "nominal": "4x4",
+      "actualThicknessIn": 3.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 13.2,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-4X4-120-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 4x4 × 10 ft",
+      "nominal": "4x4",
+      "actualThicknessIn": 3.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 16.5,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-4X4-144-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 4x4 × 12 ft",
+      "nominal": "4x4",
+      "actualThicknessIn": 3.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 19.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-4X4-168-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 4x4 × 14 ft",
+      "nominal": "4x4",
+      "actualThicknessIn": 3.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 24.2,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SPF-4X4-192-001",
+      "materialFamily": "spf",
+      "grade": "construction",
+      "description": "SPF construction 4x4 × 16 ft",
+      "nominal": "4x4",
+      "actualThicknessIn": 3.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 28.6,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X4-96-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x4 × 8 ft",
+      "nominal": "2x4",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 4.84,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X4-120-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x4 × 10 ft",
+      "nominal": "2x4",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 6.16,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X4-144-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x4 × 12 ft",
+      "nominal": "2x4",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 7.48,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X4-168-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x4 × 14 ft",
+      "nominal": "2x4",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 9.02,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X4-192-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x4 × 16 ft",
+      "nominal": "2x4",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 10.45,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X6-96-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x6 × 8 ft",
+      "nominal": "2x6",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 5.5,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 7.92,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X6-120-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x6 × 10 ft",
+      "nominal": "2x6",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 5.5,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 9.9,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X6-144-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x6 × 12 ft",
+      "nominal": "2x6",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 5.5,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 12.1,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X6-168-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x6 × 14 ft",
+      "nominal": "2x6",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 5.5,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 14.52,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X6-192-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x6 × 16 ft",
+      "nominal": "2x6",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 5.5,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 17.05,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X8-96-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x8 × 8 ft",
+      "nominal": "2x8",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 7.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 11,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X8-120-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x8 × 10 ft",
+      "nominal": "2x8",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 7.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 13.75,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X8-144-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x8 × 12 ft",
+      "nominal": "2x8",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 7.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 17.05,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X8-168-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x8 × 14 ft",
+      "nominal": "2x8",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 7.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 20.35,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X8-192-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x8 × 16 ft",
+      "nominal": "2x8",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 7.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 24.2,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X10-96-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x10 × 8 ft",
+      "nominal": "2x10",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 9.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 15.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X10-120-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x10 × 10 ft",
+      "nominal": "2x10",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 9.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 19.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X10-144-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x10 × 12 ft",
+      "nominal": "2x10",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 9.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 24.2,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X10-168-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x10 × 14 ft",
+      "nominal": "2x10",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 9.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 28.6,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X10-192-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x10 × 16 ft",
+      "nominal": "2x10",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 9.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 34.1,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X12-96-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x12 × 8 ft",
+      "nominal": "2x12",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 11.25,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 19.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X12-120-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x12 × 10 ft",
+      "nominal": "2x12",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 11.25,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 25.3,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X12-144-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x12 × 12 ft",
+      "nominal": "2x12",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 11.25,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 30.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X12-168-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x12 × 14 ft",
+      "nominal": "2x12",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 11.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 37.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-2X12-192-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 2x12 × 16 ft",
+      "nominal": "2x12",
+      "actualThicknessIn": 1.5,
+      "actualWidthIn": 11.25,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 44,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "DRILL",
+        "SPOT_ON_LOCATION"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-4X4-96-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 4x4 × 8 ft",
+      "nominal": "4x4",
+      "actualThicknessIn": 3.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 13.2,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-4X4-120-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 4x4 × 10 ft",
+      "nominal": "4x4",
+      "actualThicknessIn": 3.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 16.5,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-4X4-144-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 4x4 × 12 ft",
+      "nominal": "4x4",
+      "actualThicknessIn": 3.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 19.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-4X4-168-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 4x4 × 14 ft",
+      "nominal": "4x4",
+      "actualThicknessIn": 3.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 24.2,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-SYP-4X4-192-001",
+      "materialFamily": "syp",
+      "grade": "construction",
+      "description": "SYP construction 4x4 × 16 ft",
+      "nominal": "4x4",
+      "actualThicknessIn": 3.5,
+      "actualWidthIn": 3.5,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 28.6,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "MITER_LIMITED"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-HW-SHELFPIN-5MM-12-001",
+      "materialFamily": "hardware",
+      "grade": "kit",
+      "description": "5 mm shelf pins — 12 pack",
+      "nominal": null,
+      "actualThicknessIn": null,
+      "actualWidthIn": null,
+      "lengthIn": null,
+      "sellUnit": "each",
+      "unitPriceUsd": 2.86,
+      "priceBasis": "MODELED",
+      "cells": [],
+      "operations": [],
+      "offered": true
+    },
+    {
+      "sku": "S1-HW-SHELFPIN-5MM-100-001",
+      "materialFamily": "hardware",
+      "grade": "kit",
+      "description": "5 mm shelf pins — 100 box",
+      "nominal": null,
+      "actualThicknessIn": null,
+      "actualWidthIn": null,
+      "lengthIn": null,
+      "sellUnit": "each",
+      "unitPriceUsd": 16.72,
+      "priceBasis": "MODELED",
+      "cells": [],
+      "operations": [],
+      "offered": true
+    },
+    {
+      "sku": "S1-HW-SCREW-8X150-110-001",
+      "materialFamily": "hardware",
+      "grade": "kit",
+      "description": "#8 × 1-1/2 in wood screw 110 count",
+      "nominal": null,
+      "actualThicknessIn": null,
+      "actualWidthIn": null,
+      "lengthIn": null,
+      "sellUnit": "each",
+      "unitPriceUsd": 16.5,
+      "priceBasis": "MODELED",
+      "cells": [],
+      "operations": [],
+      "offered": true
+    },
+    {
+      "sku": "S1-HW-ALCOVE-PACK-001",
+      "materialFamily": "hardware",
+      "grade": "kit",
+      "description": "Alcove hardware pack — pins + screws",
+      "nominal": null,
+      "actualThicknessIn": null,
+      "actualWidthIn": null,
+      "lengthIn": null,
+      "sellUnit": "each",
+      "unitPriceUsd": 19.8,
+      "priceBasis": "MODELED",
+      "cells": [],
+      "operations": [],
+      "offered": true
+    },
+    {
+      "sku": "S1-PLY-PINE-250-48X96-010",
+      "materialFamily": "ply-pine",
+      "grade": "standard",
+      "description": "ply-pine 0.25 × 48 × 96",
+      "nominal": "0.25x48x96",
+      "actualThicknessIn": 0.25,
+      "actualWidthIn": 96,
+      "lengthIn": 48,
+      "sellUnit": "each",
+      "unitPriceUsd": 19.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "S-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CDX-250-48X96-011",
+      "materialFamily": "cdx",
+      "grade": "standard",
+      "description": "cdx 0.25 × 48 × 96",
+      "nominal": "0.25x48x96",
+      "actualThicknessIn": 0.25,
+      "actualWidthIn": 96,
+      "lengthIn": 48,
+      "sellUnit": "each",
+      "unitPriceUsd": 19.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "S-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PLY-PINE-375-48X96-012",
+      "materialFamily": "ply-pine",
+      "grade": "standard",
+      "description": "ply-pine 0.375 × 48 × 96",
+      "nominal": "0.375x48x96",
+      "actualThicknessIn": 0.375,
+      "actualWidthIn": 96,
+      "lengthIn": 48,
+      "sellUnit": "each",
+      "unitPriceUsd": 26.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "S-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CDX-375-48X96-013",
+      "materialFamily": "cdx",
+      "grade": "standard",
+      "description": "cdx 0.375 × 48 × 96",
+      "nominal": "0.375x48x96",
+      "actualThicknessIn": 0.375,
+      "actualWidthIn": 96,
+      "lengthIn": 48,
+      "sellUnit": "each",
+      "unitPriceUsd": 26.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "S-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PLY-PINE-1000-48X96-014",
+      "materialFamily": "ply-pine",
+      "grade": "standard",
+      "description": "ply-pine 1 × 48 × 96",
+      "nominal": "1x48x96",
+      "actualThicknessIn": 1,
+      "actualWidthIn": 96,
+      "lengthIn": 48,
+      "sellUnit": "each",
+      "unitPriceUsd": 60.5,
+      "priceBasis": "MODELED",
+      "cells": [
+        "S-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CDX-1000-48X96-015",
+      "materialFamily": "cdx",
+      "grade": "standard",
+      "description": "cdx 1 × 48 × 96",
+      "nominal": "1x48x96",
+      "actualThicknessIn": 1,
+      "actualWidthIn": 96,
+      "lengthIn": 48,
+      "sellUnit": "each",
+      "unitPriceUsd": 60.5,
+      "priceBasis": "MODELED",
+      "cells": [
+        "S-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PLY-PINE-625-48X96-016",
+      "materialFamily": "ply-pine",
+      "grade": "standard",
+      "description": "ply-pine 0.625 × 48 × 96",
+      "nominal": "0.625x48x96",
+      "actualThicknessIn": 0.625,
+      "actualWidthIn": 96,
+      "lengthIn": 48,
+      "sellUnit": "each",
+      "unitPriceUsd": 44,
+      "priceBasis": "MODELED",
+      "cells": [
+        "S-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-CDX-625-48X96-017",
+      "materialFamily": "cdx",
+      "grade": "standard",
+      "description": "cdx 0.625 × 48 × 96",
+      "nominal": "0.625x48x96",
+      "actualThicknessIn": 0.625,
+      "actualWidthIn": 96,
+      "lengthIn": 48,
+      "sellUnit": "each",
+      "unitPriceUsd": 44,
+      "priceBasis": "MODELED",
+      "cells": [
+        "S-001"
+      ],
+      "operations": [
+        "CROSSCUT",
+        "RIP"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-SELECT-1X2-96-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select 1x2 × 8 ft",
+      "nominal": "1x2",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 1.5,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 6.16,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-SELECT-1X2-120-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select 1x2 × 10 ft",
+      "nominal": "1x2",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 1.5,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 7.7,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-SELECT-1X2-144-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select 1x2 × 12 ft",
+      "nominal": "1x2",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 1.5,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 9.24,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-SELECT-1X2-192-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select 1x2 × 16 ft",
+      "nominal": "1x2",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 1.5,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 12.32,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-SELECT-1X3-96-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select 1x3 × 8 ft",
+      "nominal": "1x3",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 2.5,
+      "lengthIn": 96,
+      "sellUnit": "each",
+      "unitPriceUsd": 8.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-SELECT-1X3-120-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select 1x3 × 10 ft",
+      "nominal": "1x3",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 2.5,
+      "lengthIn": 120,
+      "sellUnit": "each",
+      "unitPriceUsd": 11,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-SELECT-1X3-144-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select 1x3 × 12 ft",
+      "nominal": "1x3",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 2.5,
+      "lengthIn": 144,
+      "sellUnit": "each",
+      "unitPriceUsd": 13.2,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-SELECT-1X3-192-001",
+      "materialFamily": "pine",
+      "grade": "select",
+      "description": "Pine select 1x3 × 16 ft",
+      "nominal": "1x3",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 2.5,
+      "lengthIn": 192,
+      "sellUnit": "each",
+      "unitPriceUsd": 17.6,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X4-72-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x4 × 6 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 5.08,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X4-168-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x4 × 14 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 11.86,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X4-216-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x4 × 18 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 15.25,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X4-240-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x4 × 20 ft",
+      "nominal": "1x4",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 3.5,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 16.94,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X6-72-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x6 × 6 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 7.62,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X6-168-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x6 × 14 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 17.79,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X6-216-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x6 × 18 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 22.87,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X6-240-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x6 × 20 ft",
+      "nominal": "1x6",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 5.5,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 25.41,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X8-72-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x8 × 6 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 9.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X8-168-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x8 × 14 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 22.87,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X8-216-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x8 × 18 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 29.4,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X8-240-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x8 × 20 ft",
+      "nominal": "1x8",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 7.25,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 32.67,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X10-72-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x10 × 6 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 12.34,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X10-168-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x10 × 14 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 28.8,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X10-216-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x10 × 18 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 37.03,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X10-240-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x10 × 20 ft",
+      "nominal": "1x10",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 9.25,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 41.14,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X12-72-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x12 × 6 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 72,
+      "sellUnit": "each",
+      "unitPriceUsd": 14.88,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X12-168-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x12 × 14 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 168,
+      "sellUnit": "each",
+      "unitPriceUsd": 34.73,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X12-216-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x12 × 18 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 216,
+      "sellUnit": "each",
+      "unitPriceUsd": 44.65,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    },
+    {
+      "sku": "S1-PINE-STANDARD-1X12-240-002",
+      "materialFamily": "pine",
+      "grade": "standard",
+      "description": "Pine standard 1x12 × 20 ft",
+      "nominal": "1x12",
+      "actualThicknessIn": 0.75,
+      "actualWidthIn": 11.25,
+      "lengthIn": 240,
+      "sellUnit": "each",
+      "unitPriceUsd": 49.61,
+      "priceBasis": "MODELED",
+      "cells": [
+        "D-001"
+      ],
+      "operations": [
+        "CROSSCUT"
+      ],
+      "offered": true
+    }
+  ]
+}

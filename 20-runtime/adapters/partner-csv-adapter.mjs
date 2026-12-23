@@ -9,6 +9,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { StorePort } from './store-port.mjs';
 import { normalizeQty, stockCoversLength } from '../lib/job-guards.mjs';
+import { substitutionRefusal } from '../lib/no-substitution.mjs';
 import { evaluateServices } from '../lib/service-disposition.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -97,6 +98,22 @@ export class PartnerCsvAdapter extends StorePort {
     this.stockHash = sha256Text(this.stockText);
     this.envelopeHash = sha256Obj(this.envelope);
     this.serviceRegistryHash = sha256Obj(this.serviceRegistry);
+  }
+
+  setOnHand(sku, onHand) {
+    if (!this.stock[sku]) {
+      const error = new Error('STOCK_UNAVAILABLE');
+      error.refuseCode = 'STOCK_UNAVAILABLE';
+      throw error;
+    }
+    if (!Number.isInteger(onHand) || onHand < 0) {
+      const error = new Error('INVALID_QUANTITY');
+      error.refuseCode = 'INVALID_QUANTITY';
+      throw error;
+    }
+    this.stock[sku].onHand = onHand;
+    this.stockHash = sha256Obj(this.stock);
+    return this.stockHash;
   }
 
   async getPins() {
@@ -188,6 +205,17 @@ export class PartnerCsvAdapter extends StorePort {
         status: 'REFUSED',
         refuseCode: 'MATERIAL_NOT_IN_CATALOG',
         refuseMessage: this.refuse.MATERIAL_NOT_IN_CATALOG,
+      };
+    }
+
+    const clash = substitutionRefusal(job, item, this.refuse);
+    if (clash) {
+      return {
+        ...base,
+        status: 'REFUSED',
+        refuseCode: clash.refuseCode,
+        refuseMessage: clash.refuseMessage,
+        notes: [...base.notes, ...clash.notes],
       };
     }
 

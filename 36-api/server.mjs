@@ -8,6 +8,7 @@ import {database} from '../23-persistence/db.mjs';
 import {sessions} from '../24-permissions/access.mjs';
 import {initial} from '../26-inventory/stock.mjs';
 import {snapshot,execute} from './workflow.mjs';
+import {answerEnvelope,acceptPackage,nodeStatus} from '../20-runtime/system/node-answer.mjs';
 import {createHash} from 'node:crypto';
 import {readdirSync} from 'node:fs';
 const root=new URL('../',import.meta.url);
@@ -25,7 +26,7 @@ const routes=new Map([
   ['/v1/commercial-events',['accept','cancel','start','finish','inspect','reject','handoff','deliver','refer','reply','order','receipt']],
   ['/v1/publication',['publish']]
 ]);
-export async function launch(config,path,port=0){
+export async function launch(config,path,port=0,extras={}){
   const c=configuration(config);
   const db=database(path,c,initial(c,Date.now())), auth=sessions();
   const identity={node:c.location,release,protocol};
@@ -44,7 +45,31 @@ export async function launch(config,path,port=0){
         const [file,type]=files.get(route);
         return send(200,readFileSync(new URL('../37-yard/'+file,import.meta.url)),type);
       }
-      if(req.method==='GET'&&route==='/health')return send(200,{...identity,data:{simulation:true,physicalAuthority:false,publication:db.settings().version,paths:[...routes.keys()]}});
+      if(req.method==='GET'&&route==='/health')return send(200,{...identity,data:{simulation:true,physicalAuthority:false,publication:db.settings().version,paths:[...routes.keys(),'/v1/store-answer','/v1/store-accept','/v1/store-node']}});
+      if(req.method==='GET'&&route==='/v1/store-node')return send(200,nodeStatus(db,c,extras));
+      if(req.method==='POST'&&(route==='/v1/store-answer'||route==='/v1/store-accept'||route==='/v1/home-1/wood-budget'||route==='/v1/home-1/window-budget')){
+        check(req.headers['content-type']?.split(';')[0]==='application/json','JSON_REQUIRED',415);
+        let chunks=[],size=0;
+        for await(const chunk of req){size+=chunk.length;check(size<=262144,'REQUEST_TOO_LARGE',413);chunks.push(chunk)}
+        const raw=Buffer.concat(chunks);
+        const selectProfile=req.headers['x-select-profile']==='1';
+        if(route==='/v1/home-1/wood-budget'){
+          const {woodBudget}=await import('../20-runtime/system/wood-http.mjs');
+          const proxy={headers:req.headers,async *[Symbol.asyncIterator](){yield raw}};
+          return woodBudget(proxy,(status,data)=>send(status,data??{}),'base');
+        }
+        if(route==='/v1/home-1/window-budget'){
+          const {quoteWindow}=await import('../20-runtime/system/window-http.mjs');
+          let body;try{body=JSON.parse(raw.toString())}catch{return send(400,{error:'INVALID_JSON'})}
+          const receipt=await quoteWindow(body);
+          if(!receipt)return send(400,{error:'INVALID_WINDOW'});
+          return send(200,receipt);
+        }
+        let body;try{body=JSON.parse(raw.toString())}catch{return send(400,{error:'INVALID_JSON'})}
+        const opts={specialty:extras.specialty||null,nodeId:extras.nodeId||c.location,selectProfile,release};
+        if(route==='/v1/store-accept')return send(200,await acceptPackage(db,c,body,opts));
+        return send(200,await answerEnvelope(db,c,body,opts));
+      }
       const role=auth.identify(req.headers.authorization);
       if(req.method==='GET'&&route==='/v1/yard')return send(200,{...identity,data:{...snapshot(db,c,role),inventoryHours:c.inventoryHours,connections,scenarios}});
       check(req.method==='POST'&&routes.has(route),'NO_ROUTE',404);

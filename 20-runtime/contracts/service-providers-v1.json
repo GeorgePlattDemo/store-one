@@ -1,0 +1,62 @@
+{
+  "contractVersion": "service-providers-v1",
+  "note": "Declared modeled offers for independent trades. Not a live dispatch feed. Prices are the provider's published demonstration rates.",
+  "providers": [
+    {
+      "providerId": "triad-assembly",
+      "displayName": "Triad Independent Assembly",
+      "participationLevel": "SERVICE_PROVIDER",
+      "trades": ["ASSEMBLY", "HARDWARE_INSTALL"],
+      "capacity": {
+        "ASSEMBLY": 4,
+        "HARDWARE_INSTALL": 4
+      },
+      "services": {
+        "ASSEMBLY": {
+          "label": "On-site assembly of owner-supplied parts",
+          "disposition": "available_extra_charge",
+          "unitPriceUsd": 85,
+          "modeledWorkMinutes": 90,
+          "capacity": "crew",
+          "priceUnit": "per_visit"
+        },
+        "HARDWARE_INSTALL": {
+          "label": "Hardware installation on owner-supplied parts",
+          "disposition": "available_extra_charge",
+          "unitPriceUsd": 45,
+          "modeledWorkMinutes": 40,
+          "capacity": "crew",
+          "priceUnit": "per_visit"
+        }
+      }
+    },
+    {
+      "providerId": "gate-city-install",
+      "displayName": "Gate City Opening Install",
+      "participationLevel": "SERVICE_PROVIDER",
+      "trades": ["WINDOW_INSTALL", "DOOR_INSTALL"],
+      "capacity": {
+        "WINDOW_INSTALL": 6,
+        "DOOR_INSTALL": 3
+      },
+      "services": {
+        "WINDOW_INSTALL": {
+          "label": "Window install from an owner work package",
+          "disposition": "available_extra_charge",
+          "unitPriceUsd": 180,
+          "modeledWorkMinutes": 120,
+          "capacity": "crew",
+          "priceUnit": "per_opening"
+        },
+        "DOOR_INSTALL": {
+          "label": "Door install from an owner work package",
+          "disposition": "available_extra_charge",
+          "unitPriceUsd": 220,
+          "modeledWorkMinutes": 150,
+          "capacity": "crew",
+          "priceUnit": "per_opening"
+        }
+      }
+    }
+  ]
+}

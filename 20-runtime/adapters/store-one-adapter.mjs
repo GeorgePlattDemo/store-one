@@ -9,7 +9,10 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { StorePort } from './store-port.mjs';
 import { normalizeQty, stockCoversLength } from '../lib/job-guards.mjs';
+import { substitutionRefusal } from '../lib/no-substitution.mjs';
 import { evaluateServices } from '../lib/service-disposition.mjs';
+import { createModel } from '../../14-manufacturing-core/core.mjs';
+import { select } from '../../14-manufacturing-core/catalog.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -31,6 +34,8 @@ export class StoreOneAdapter extends StorePort {
     super();
     this.dataDir = options.dataDir || join(root, 'data');
     this.selectStock = options.selectStock === true;
+    this.capabilityLog = [];
+    this._profileSkuOp = null;
     this.reload();
   }
 
@@ -53,6 +58,99 @@ export class StoreOneAdapter extends StorePort {
     this.envelopeHash = sha256(this.envelope);
     this.serviceRegistryHash = sha256(this.serviceRegistry);
     this.refuse = loadRefuseCodes();
+  }
+
+  setOnHand(sku, onHand) {
+    const row = this.stockDoc.stock[sku];
+    if (!row) {
+      const error = new Error('STOCK_UNAVAILABLE');
+      error.refuseCode = 'STOCK_UNAVAILABLE';
+      throw error;
+    }
+    if (!Number.isInteger(onHand) || onHand < 0) {
+      const error = new Error('INVALID_QUANTITY');
+      error.refuseCode = 'INVALID_QUANTITY';
+      throw error;
+    }
+    row.onHand = onHand;
+    row.updatedAt = new Date().toISOString();
+    this.stockDoc.catalogClock = row.updatedAt;
+    this.stockHash = sha256(this.stockDoc);
+    return this.stockHash;
+  }
+
+  // Register the existing SELECT-1 far-edge profile on this yard's envelope.
+  // The record must match the approved profile and the declared router model.
+  // physicalRelease cannot be turned on here. Disk catalogs are not rewritten.
+  registerLongitudinalProfile(record) {
+    const operation = 'MILL_LONGITUDINAL_PROFILE';
+    const approved = loadJson('contracts/select-profile.json');
+    const model = createModel().dimensional.router;
+    const same = record && record.physicalRelease === false && record.registered === true
+      && record.edition === select.edition && record.edition === approved.edition
+      && record.basis === approved.basis && record.mode === approved.mode
+      && record.sku === approved.sku
+      && record.stockLengthIn === approved.stockLengthIn
+      && record.stockWidthIn === approved.stockWidthIn
+      && record.stockThicknessIn === approved.stockThicknessIn
+      && record.maxRemovalIn === approved.maxRemovalIn
+      && record.maxFeatureLengthIn === approved.maxFeatureLengthIn
+      && record.toolDiameterIn === model.diameterIn
+      && record.passDepthIn === model.axialPassDepthIn
+      && record.feedInPerMin === model.longitudinalFeedInPerMin
+      && record.maxRemovalIn <= model.maxRadialRemovalPerSideIn
+      && record.maxFeatureLengthIn <= model.maxProfileLengthIn;
+    if (!same) {
+      const error = new Error('CAPABILITY_OUTSIDE_ENVELOPE');
+      error.refuseCode = 'CAPABILITY_OUTSIDE_ENVELOPE';
+      throw error;
+    }
+    const beforeEnvelopeHash = this.envelopeHash;
+    const beforeCatalogHash = this.catalogHash;
+    this.envelope.operations[operation] = { ...record, registered: true, physicalRelease: false };
+    const item = this.catalog.items.find((row) => row.sku === record.sku);
+    if (!item) {
+      const error = new Error('MATERIAL_NOT_IN_CATALOG');
+      error.refuseCode = 'MATERIAL_NOT_IN_CATALOG';
+      throw error;
+    }
+    let addedToSku = false;
+    if (!item.operations.includes(operation)) {
+      item.operations.push(operation);
+      addedToSku = true;
+      this._profileSkuOp = record.sku;
+    }
+    this.catalogHash = catalogPin(this.catalog);
+    this.envelopeHash = sha256(this.envelope);
+    const entry = {
+      action: 'register', operation, sku: record.sku, addedToSku, physicalRelease: false,
+      beforeEnvelopeHash, envelopeHash: this.envelopeHash,
+      beforeCatalogHash, catalogHash: this.catalogHash,
+      source: 'contracts/select-profile.json', edition: record.edition,
+    };
+    this.capabilityLog.push(entry);
+    return entry;
+  }
+
+  disableLongitudinalProfile() {
+    const operation = 'MILL_LONGITUDINAL_PROFILE';
+    const beforeEnvelopeHash = this.envelopeHash;
+    const beforeCatalogHash = this.catalogHash;
+    this.envelope.operations[operation] = { registered: false };
+    if (this._profileSkuOp) {
+      const item = this.catalog.items.find((row) => row.sku === this._profileSkuOp);
+      if (item) item.operations = item.operations.filter((op) => op !== operation);
+      this._profileSkuOp = null;
+    }
+    this.catalogHash = catalogPin(this.catalog);
+    this.envelopeHash = sha256(this.envelope);
+    const entry = {
+      action: 'disable', operation, physicalRelease: false,
+      beforeEnvelopeHash, envelopeHash: this.envelopeHash,
+      beforeCatalogHash, catalogHash: this.catalogHash,
+    };
+    this.capabilityLog.push(entry);
+    return entry;
   }
 
   async getPins() {
@@ -144,6 +242,17 @@ export class StoreOneAdapter extends StorePort {
         status: 'REFUSED',
         refuseCode: 'MATERIAL_NOT_IN_CATALOG',
         refuseMessage: this.refuse.MATERIAL_NOT_IN_CATALOG,
+      };
+    }
+
+    const clash = substitutionRefusal(job, item, this.refuse);
+    if (clash) {
+      return {
+        ...base,
+        status: 'REFUSED',
+        refuseCode: clash.refuseCode,
+        refuseMessage: clash.refuseMessage,
+        notes: clash.notes,
       };
     }
 

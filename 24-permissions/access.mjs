@@ -1,5 +1,6 @@
 import {randomBytes} from 'node:crypto';
 import {check} from '../22-data-model/domain.mjs';
+export const participationLevels=['OFF','QUOTE_ONLY','STOCK_AND_CUT','FULL_CELL','SERVICE_PROVIDER'];
 export const permissions={
   manager:['view','cost','publish','quote','accept','cancel','start','finish','inspect','reject','handoff','deliver','order','receipt','refer','reply','evidence'],
   counter:['view','quote','accept','cancel','order','receipt'],
@@ -17,4 +18,8 @@ export function sessions(){
 }
 export function allow(role,action){
   check(permissions[role]?.includes(action),'PERMISSION_DENIED',403);
+}
+export function assertParticipation(role, level){
+  check(participationLevels.includes(level),'INVALID_PROFILE');
+  allow(role,'publish');
 }

@@ -32,3 +32,8 @@ Use the two isolated N10 fixture locations to test the same Store 1 software. Th
 Record each adapter's source and destination, field ownership, units, version, identity, credentials boundary, permitted reads and writes, freshness, error handling, retry policy, recovery test and evidence location. Record unresolved vendor access explicitly. A file import cannot certify a live vendor connection. A virtual replay cannot qualify an installed machine.
 
 For each row retain the exact input, expected result, actual result, software revision, configuration, timestamp and independent review outcome. Track simulated, live-tested, failed and unverified connections separately. Do not declare Store 1 complete while a required connection lacks evidence. Further supplier profiles must be isolated by configuration, stock, authority and records.
+
+## Later observation
+
+The paragraphs and table above are the plan. They are not a completion record. Observations from 23 December 2026, including which single row has a local modeled result and which defects remain, are in [the dated status](../04-evidence/STATUS-2026-12-23.md). That note does not change this plan.
+

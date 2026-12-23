@@ -1,0 +1,310 @@
+// Live node evaluation of a whole-of-home work package. Prices come from the
+// yard quote engine or the declared StorePort adapters. No species substitution.
+import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { scenarios } from '../../22-data-model/domain.mjs';
+import { quote } from '../../34-commercial/quote.mjs';
+import { execute } from '../../36-api/workflow.mjs';
+import { levelOf, blockedCutOp } from './participation.mjs';
+import { StoreOneAdapter } from '../adapters/store-one-adapter.mjs';
+import { ServiceProviderAdapter } from '../adapters/service-provider-adapter.mjs';
+import { SpecialtyManufacturerAdapter } from '../adapters/specialty-manufacturer-adapter.mjs';
+
+const codes = JSON.parse(readFileSync(new URL('../contracts/refuse-codes-v1.json', import.meta.url), 'utf8')).codes;
+const profile = JSON.parse(readFileSync(new URL('../contracts/select-profile.json', import.meta.url), 'utf8'));
+const CUTS = new Set(['CROSSCUT', 'RIP', 'MITER_LIMITED']);
+const terminal = new Set(['ADMIN_HOLD', 'OPERATION_NOT_REGISTERED', 'SERVICE_UNSUPPORTED', 'SERVICE_UNKNOWN', 'SPECIES_NOT_OFFERED', 'MATERIAL_NOT_IN_CATALOG', 'PRODUCT_FAMILY_UNKNOWN', 'LENGTH_EXCEEDS_ENVELOPE', 'WIDTH_EXCEEDS_ENVELOPE', 'INVALID_QUANTITY', 'STOCK_LENGTH_INSUFFICIENT', 'MISSING_REQUIRED_FACT', 'STOCK_UNAVAILABLE', 'SPECIALTY_SKU_NOT_FOUND', 'SPECIALTY_SCOPE_INVALID', 'SPECIALTY_SERVICE_NOT_APPLICABLE', 'SPECIALTY_OPTION_NOT_APPLICABLE', 'ENVELOPE_VERSION_MISMATCH', 'SPECIALTY_BASIS_CHANGED', 'GRADE_NOT_OFFERED', 'SERVICE_REQUIRES_REVIEW']);
+
+function packagesOf(body) {
+  if (!body || typeof body !== 'object') return [];
+  if (body.schema === 'work-package-v1') return [body];
+  if (Array.isArray(body.packages)) return body.packages;
+  if (body.package?.schema === 'work-package-v1') return [body.package];
+  return [];
+}
+
+function nominalOf(geometry = {}) {
+  const t = geometry.thicknessIn;
+  const w = geometry.widthIn;
+  if (t === 1.5 && w === 3.5) return '2x4';
+  if (t === 1.5 && w === 5.5) return '2x6';
+  if (t === 0.75 && w === 3.5) return '1x4';
+  if (t === 0.75 && w === 5.5) return '1x6';
+  if (t === 0.75 && w === 7.25) return '1x8';
+  return null;
+}
+
+function gradeFor(species) {
+  if (species === 'spf' || species === 'syp') return 'construction';
+  return 'select';
+}
+
+export function selectProfileActive(flag) {
+  return flag === true || process.env.SELECT_PROFILE === '1' || Boolean(process.env.SYSTEM_ROOT);
+}
+
+function projectAnswer(raw, extraNotes = []) {
+  const notes = [...(raw.notes || []), ...extraNotes].map(String);
+  const answer = {
+    contractVersion: 'store-answer-v1',
+    jobId: String(raw.jobId || 'unknown'),
+    revisionId: String(raw.revisionId || 'r1'),
+    status: raw.status,
+    catalogHash: raw.catalogHash,
+    stockHash: raw.stockHash,
+    envelopeHash: raw.envelopeHash,
+    evaluatedAt: raw.evaluatedAt || new Date().toISOString(),
+    priceBasis: 'MODELED',
+    notes,
+  };
+  if (raw.refuseCode) {
+    answer.refuseCode = raw.refuseCode;
+    answer.refuseMessage = raw.refuseMessage || codes[raw.refuseCode] || raw.refuseCode;
+  }
+  if (Array.isArray(raw.lines) && raw.lines.length) {
+    answer.lines = raw.lines.map((line) => ({
+      sku: String(line.sku || line.serviceId || 'UNKNOWN'),
+      qty: Number(line.qty),
+      unitPriceUsd: Number(line.unitPriceUsd),
+      lineTotalUsd: Number(line.lineTotalUsd),
+      ...(Number.isFinite(line.modeledWorkMinutes) ? { modeledWorkMinutes: Number(line.modeledWorkMinutes) } : {}),
+    }));
+  }
+  if (Number.isFinite(raw.totalUsd)) answer.totalUsd = Number(raw.totalUsd);
+  return answer;
+}
+
+async function pinsOf(adapter) {
+  const pins = await adapter.getPins();
+  return { catalogHash: pins.catalogHash, stockHash: pins.stockHash, envelopeHash: pins.envelopeHash };
+}
+
+function refuse(jobId, revisionId, pin, code, notes) {
+  const status = code === 'STOCK_UNAVAILABLE' ? 'UNAVAILABLE' : code === 'MISSING_REQUIRED_FACT' || code === 'SERVICE_REQUIRES_REVIEW' ? 'UNRESOLVED' : 'REFUSED';
+  return projectAnswer({
+    jobId, revisionId, status, refuseCode: terminal.has(code) ? code : 'SERVICE_UNSUPPORTED',
+    refuseMessage: codes[code] || codes.SERVICE_UNSUPPORTED,
+    ...pin, notes,
+  });
+}
+
+function dollars(cents) {
+  return Number((cents / 100).toFixed(2));
+}
+
+function fromQuote(pkg, quoted, pin, level) {
+  const jobId = pkg.packageId || pkg.kind || 'job';
+  const revisionId = 'r1';
+  const issue = quoted.issues?.[0] || null;
+  if (quoted.total == null || quoted.state !== 'QUOTED') {
+    const code = terminal.has(issue) ? issue : 'SERVICE_UNSUPPORTED';
+    return refuse(jobId, revisionId, pin, code, [`participation=${level}`, `issue=${issue || 'none'}`]);
+  }
+  const totalUsd = dollars(quoted.total);
+  const sku = quoted.picks?.[0]?.sku || quoted.lines?.[0]?.id || 'MODELED-JOB';
+  const notes = [`participation=${level}`, `basis=manufacturing-quote`, `cents=${quoted.total}`];
+  if (level === 'QUOTE_ONLY') notes.push('acceptance=blocked', 'code=ADMIN_HOLD');
+  return projectAnswer({
+    jobId, revisionId, status: 'SUPPORTABLE', ...pin,
+    lines: [{
+      sku, qty: quoted.picks?.[0]?.qty || 1, unitPriceUsd: totalUsd, lineTotalUsd: totalUsd,
+      modeledWorkMinutes: Math.round((quoted.labor?.seconds || 0) / 60),
+    }],
+    totalUsd, notes,
+  });
+}
+
+export async function answerPackage(db, config, pkg, opts = {}) {
+  const level = levelOf(db.settings());
+  const jobId = pkg?.packageId || pkg?.kind || 'job';
+  const revisionId = 'r1';
+  const selectOn = selectProfileActive(opts.selectProfile) && pkg?.kind === 'wood-alcove';
+  const lumber = new StoreOneAdapter({ selectStock: selectOn });
+  const pin = await pinsOf(lumber);
+  const notes = [`participation=${level}`];
+  if (level === 'OFF') return refuse(jobId, revisionId, pin, 'ADMIN_HOLD', notes);
+  if (!pkg?.definition) return refuse(jobId, revisionId, pin, 'MISSING_REQUIRED_FACT', [...notes, 'definition']);
+
+  if (pkg.kind === 'wood-brace') {
+    if (level === 'SERVICE_PROVIDER') return refuse(jobId, revisionId, pin, 'SERVICE_UNSUPPORTED', [...notes, 'substitution=refused', 'requested=spf']);
+    if (level === 'STOCK_AND_CUT' && blockedCutOp(scenarios.brace)) {
+      return refuse(jobId, revisionId, pin, 'OPERATION_NOT_REGISTERED', [...notes, 'op=SPOT_ON_LOCATION']);
+    }
+    const priced = quote(config, db.settings(), {
+      project: 'brace-' + randomUUID(), revision: 1, inquiry: scenarios.brace,
+      services: ['B01', 'E01', 'E07', 'B08'], method: 'pickup',
+    }, opts.now || Date.now());
+    return fromQuote(pkg, priced, pin, level);
+  }
+
+  if (pkg.kind === 'wood-alcove') {
+    if (level === 'SERVICE_PROVIDER') return refuse(jobId, revisionId, pin, 'SERVICE_UNSUPPORTED', [...notes, 'substitution=refused', 'requested=pine']);
+    if (!selectOn) {
+      const blocked = await lumber.evaluate({
+        jobId, revisionId, materialFamily: 'pine', grade: 'select', nominal: '1x8', lengthIn: 72, qty: 1,
+        operations: pkg.definition.operations || ['MILL_LONGITUDINAL_PROFILE'],
+      });
+      return projectAnswer(blocked, [...notes, 'routing=reference-cell']);
+    }
+    const parent = await lumber.evaluate({
+      jobId, revisionId, sku: profile.sku, materialFamily: 'pine', grade: 'select', nominal: '1x8',
+      lengthIn: pkg.definition.geometry?.lengthIn || 72, qty: 1,
+      operations: ['CROSSCUT', 'SPOT_ON_LOCATION', 'MILL_LONGITUDINAL_PROFILE'],
+      parentProfiles: [{ mode: 'PARENT_FAR_EDGE_ONLY', removalIn: 0.5, pathLengthIn: 44, totalDepthIn: 0.75 }],
+    });
+    return projectAnswer(parent, [...notes, 'routing=select-profile', `sku=${profile.sku}`]);
+  }
+
+  if (pkg.kind === 'outdoor' || (pkg.definition.species && ['wood-brace', 'wood-alcove', 'outdoor'].includes(pkg.kind))) {
+    if (level === 'SERVICE_PROVIDER') {
+      return refuse(jobId, revisionId, pin, 'SERVICE_UNSUPPORTED', [...notes, 'substitution=refused', `requested=${pkg.definition.species}`]);
+    }
+    const ops = pkg.definition.operations || [];
+    if (level === 'STOCK_AND_CUT' && ops.some((op) => !CUTS.has(op))) {
+      return refuse(jobId, revisionId, pin, 'OPERATION_NOT_REGISTERED', [...notes, `op=${ops.find((op) => !CUTS.has(op))}`]);
+    }
+    const species = pkg.definition.species;
+    const nominal = nominalOf(pkg.definition.geometry);
+    const answer = await lumber.evaluate({
+      jobId, revisionId, materialFamily: species, grade: gradeFor(species),
+      ...(nominal ? { nominal } : {}),
+      lengthIn: pkg.definition.geometry?.lengthIn, qty: 1, operations: ops,
+    });
+    const tagged = projectAnswer(answer, [...notes, nominal ? `nominal=${nominal}` : 'nominal=unspecified']);
+    if (level === 'QUOTE_ONLY' && tagged.status === 'SUPPORTABLE') tagged.notes.push('acceptance=blocked', 'code=ADMIN_HOLD');
+    return tagged;
+  }
+
+  if (pkg.kind === 'window' || pkg.kind === 'door') {
+    if (opts.specialty) {
+      const specialty = new SpecialtyManufacturerAdapter({ connectionId: opts.specialty });
+      const spin = await pinsOf(specialty);
+      if (pkg.kind === 'window') {
+        const openingId = pkg.definition.geometry?.openingId || 'W-001';
+        const answer = await specialty.evaluate({
+          jobId, revisionId, purpose: 'budget', sku: 'PV-SB-WIN-DH-ENDURE', method: 'insert', qty: 1,
+          units: [{ openingId, unitId: openingId.replace('W-', 'U-') }],
+          optionSkus: [], optionUnits: {}, services: ['STANDARD_INSTALL_WINDOW'],
+        });
+        return projectAnswer({ ...answer, ...spin }, [...notes, 'routing=provia-sandbox']);
+      }
+      const answer = await specialty.evaluate({
+        jobId, revisionId, purpose: 'budget', sku: 'PV-SB-ENTRY-FIBER-3680', productFamily: 'entry_door', qty: 1,
+      });
+      return projectAnswer({ ...answer, ...spin }, [...notes, 'routing=provia-sandbox']);
+    }
+    if (level === 'SERVICE_PROVIDER' && pkg.definition.providerId && pkg.definition.services?.length) {
+      return serviceAnswer(db, pkg, pin, notes, level);
+    }
+    return refuse(jobId, revisionId, pin, 'PRODUCT_FAMILY_UNKNOWN', notes);
+  }
+
+  if (pkg.kind === 'service-referral' || pkg.definition.providerId) {
+    if (level !== 'SERVICE_PROVIDER') return refuse(jobId, revisionId, pin, 'SERVICE_UNSUPPORTED', [...notes, 'not-a-service-node']);
+    if (pkg.definition.species) return refuse(jobId, revisionId, pin, 'SERVICE_UNSUPPORTED', [...notes, 'substitution=refused', `requested=${pkg.definition.species}`]);
+    return serviceAnswer(db, pkg, pin, notes, level);
+  }
+
+  return refuse(jobId, revisionId, pin, 'MISSING_REQUIRED_FACT', [...notes, 'kind']);
+}
+
+async function serviceAnswer(db, pkg, fallbackPin, notes, level) {
+  const adapter = new ServiceProviderAdapter();
+  const providerId = pkg.definition.providerId;
+  const services = pkg.definition.services || [];
+  const live = db.settings().serviceCapacity?.[providerId] || {};
+  for (const id of services) {
+    if (Number.isInteger(live[id]?.remaining)) adapter.setCapacity(providerId, id, live[id].remaining);
+  }
+  const answer = await adapter.evaluate({
+    jobId: pkg.packageId || 'service', revisionId: 'r1', providerId, services, qty: 1,
+    ...(pkg.definition.species ? { materialFamily: pkg.definition.species } : {}),
+  });
+  const pin = await pinsOf(adapter);
+  const tagged = projectAnswer({ ...answer, ...pin }, [...notes, `provider=${providerId}`, `remaining=${services.map((id) => live[id]?.remaining ?? 'na').join(',')}`]);
+  if (!tagged.catalogHash) Object.assign(tagged, fallbackPin);
+  if (level === 'QUOTE_ONLY' && tagged.status === 'SUPPORTABLE') tagged.notes.push('acceptance=blocked', 'code=ADMIN_HOLD');
+  return tagged;
+}
+
+export async function answerEnvelope(db, config, body, opts = {}) {
+  const packages = packagesOf(body);
+  const answers = [];
+  for (const pkg of packages) answers.push(await answerPackage(db, config, pkg, opts));
+  return {
+    contractVersion: 'store-node-reply-v1',
+    nodeId: opts.nodeId || config.location,
+    displayName: config.name,
+    participationLevel: levelOf(db.settings()),
+    answers,
+  };
+}
+
+function yardInput(pkg) {
+  const project = ('p' + randomUUID()).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 60);
+  if (pkg.kind === 'wood-brace') {
+    return { project, revision: 1, inquiry: scenarios.brace, services: ['B01', 'E01', 'E07', 'B08'], method: 'pickup' };
+  }
+  if ((pkg.kind === 'service-referral' || pkg.definition?.providerId) && !pkg.definition?.species) {
+    return {
+      project, revision: 1, inquiry: scenarios.brace, services: [], method: 'pickup',
+      referral: { providerId: pkg.definition.providerId, services: pkg.definition.services },
+    };
+  }
+  return null;
+}
+
+export async function acceptPackage(db, config, body, opts = {}) {
+  const pkg = body?.schema === 'work-package-v1' ? body : body?.package;
+  const level = levelOf(db.settings());
+  const preview = pkg ? await answerPackage(db, config, pkg, opts) : null;
+  if (!pkg) return refuse('accept', 'r1', await pinsOf(new StoreOneAdapter()), 'MISSING_REQUIRED_FACT', []);
+  if (level === 'OFF' || level === 'QUOTE_ONLY') {
+    return projectAnswer({ ...preview, status: 'REFUSED', refuseCode: 'ADMIN_HOLD', refuseMessage: codes.ADMIN_HOLD, lines: undefined, totalUsd: undefined }, ['acceptance=blocked']);
+  }
+  const input = yardInput(pkg);
+  if (!input) {
+    if (preview.status !== 'SUPPORTABLE') return preview;
+    return projectAnswer(preview, ['accepted=false', 'reason=no-yard-reservation']);
+  }
+  const release = opts.release || 'local-test';
+  let quoted;
+  try {
+    quoted = execute(db, config, 'manager', { key: randomUUID(), action: 'quote', release, input }, opts.now || Date.now());
+  } catch (error) {
+    const code = terminal.has(error.message) ? error.message : 'SERVICE_UNSUPPORTED';
+    return refuse(pkg.packageId || pkg.kind, 'r1', { catalogHash: preview.catalogHash, stockHash: preview.stockHash, envelopeHash: preview.envelopeHash }, code, [`participation=${level}`, error.message]);
+  }
+  if (quoted.state !== 'QUOTED') {
+    const code = terminal.has(quoted.issues?.[0]) ? quoted.issues[0] : 'SERVICE_UNSUPPORTED';
+    return refuse(pkg.packageId || pkg.kind, 'r1', { catalogHash: preview.catalogHash, stockHash: preview.stockHash, envelopeHash: preview.envelopeHash }, code, [`participation=${level}`]);
+  }
+  let accepted;
+  try {
+    accepted = execute(db, config, 'manager', {
+      key: randomUUID(), action: 'accept', release, id: quoted.id, version: quoted.version,
+      scope: quoted.scope, definition: quoted.definition, consent: true,
+    }, opts.now || Date.now());
+  } catch (error) {
+    const code = terminal.has(error.message) ? error.message : 'SERVICE_UNSUPPORTED';
+    return refuse(pkg.packageId || pkg.kind, 'r1', { catalogHash: preview.catalogHash, stockHash: preview.stockHash, envelopeHash: preview.envelopeHash }, code, [`participation=${level}`, error.message]);
+  }
+  const slots = accepted.serviceReservation?.remaining || null;
+  return projectAnswer({
+    ...preview,
+    status: 'SUPPORTABLE',
+    notes: [...(preview.notes || []), 'accepted=true', `state=${accepted.state}`, slots ? `remaining=${JSON.stringify(slots)}` : 'remaining=na'],
+  });
+}
+
+export function nodeStatus(db, config, extras = {}) {
+  const settings = db.settings();
+  return {
+    nodeId: extras.nodeId || config.location,
+    location: config.location,
+    name: config.name,
+    participationLevel: levelOf(settings),
+    specialty: extras.specialty || null,
+    serviceCapacity: settings.serviceCapacity || {},
+  };
+}

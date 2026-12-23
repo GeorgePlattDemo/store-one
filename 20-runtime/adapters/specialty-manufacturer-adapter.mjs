@@ -81,6 +81,10 @@ export class SpecialtyManufacturerAdapter extends StorePort {
     this.catalog = loadJson(join(root, this.connection.catalogRelativePath));
     this.servicesDoc = loadJson(join(root, this.connection.serviceRegistryRelativePath));
     this.refuse = loadJson(join(root, 'contracts', 'refuse-codes-v1.json')).codes;
+    this.availability = Object.fromEntries(
+      this.catalog.items.filter((i) => i.offered).map((i) => [i.sku, 1000])
+    );
+    this.stockTouched = false;
     this.envelope = {
       kind: 'specialty-manufacturer-sandbox',
       billingVersion: 'specialty-billing-v1',
@@ -91,12 +95,39 @@ export class SpecialtyManufacturerAdapter extends StorePort {
     };
 
     this.catalogHash = sha256Obj(this.catalog);
-    this.stockHash = sha256Obj({
-      connectionId: this.connectionId,
-      availability: 'SANDBOX_ALWAYS_AVAILABLE',
-      note: 'Sandbox specialty items are treated as orderable under MODELED terms only.',
-    });
+    this.rehashStock();
     this.envelopeHash = sha256Obj(this.envelope);
+  }
+
+  rehashStock() {
+    this.stockHash = sha256Obj(this.stockTouched
+      ? {
+        connectionId: this.connectionId,
+        availability: this.availability,
+        basis: 'SANDBOX_MODELED_ON_HAND',
+      }
+      : {
+        connectionId: this.connectionId,
+        availability: 'SANDBOX_ALWAYS_AVAILABLE',
+        note: 'Sandbox specialty items are treated as orderable under MODELED terms only.',
+      });
+  }
+
+  setOnHand(sku, onHand) {
+    if (!Object.hasOwn(this.availability, sku)) {
+      const error = new Error('SPECIALTY_SKU_NOT_FOUND');
+      error.refuseCode = 'SPECIALTY_SKU_NOT_FOUND';
+      throw error;
+    }
+    if (!Number.isInteger(onHand) || onHand < 0) {
+      const error = new Error('INVALID_QUANTITY');
+      error.refuseCode = 'INVALID_QUANTITY';
+      throw error;
+    }
+    this.availability[sku] = onHand;
+    this.stockTouched = true;
+    this.rehashStock();
+    return this.stockHash;
   }
 
   async getPins() {
@@ -266,6 +297,16 @@ export class SpecialtyManufacturerAdapter extends StorePort {
       };
     }
 
+    if (job.materialFamily) {
+      return {
+        ...base,
+        status: 'REFUSED',
+        refuseCode: 'SPECIES_NOT_OFFERED',
+        refuseMessage: this.refuse.SPECIES_NOT_OFFERED,
+        notes: [...base.notes, `requested=${job.materialFamily}`, 'substitution=refused'],
+      };
+    }
+
     if (
       job.productFamily &&
       !['entry_door', 'patio_door', 'storm_door', 'window', 'option'].includes(job.productFamily)
@@ -287,6 +328,15 @@ export class SpecialtyManufacturerAdapter extends StorePort {
         refuseMessage: this.refuse.SPECIALTY_SKU_NOT_FOUND,
       };
     }
+    if (job.productFamily && primary.productFamily !== job.productFamily) {
+      return {
+        ...base,
+        status: 'REFUSED',
+        refuseCode: 'PRODUCT_FAMILY_UNKNOWN',
+        refuseMessage: this.refuse.PRODUCT_FAMILY_UNKNOWN,
+        notes: [...base.notes, `requested=${job.productFamily}`, `sku=${primary.sku}`, `skuFamily=${primary.productFamily}`, 'substitution=refused'],
+      };
+    }
 
     const qtyNorm = normalizeQty(job.qty ?? 1);
     if (job.qty === null || !qtyNorm.ok || !Number.isSafeInteger(qtyNorm.qty)) {
@@ -298,6 +348,16 @@ export class SpecialtyManufacturerAdapter extends StorePort {
       };
     }
     const qty = qtyNorm.qty;
+    const onHand = this.availability[primary.sku];
+    if (onHand == null || onHand < qty) {
+      return {
+        ...base,
+        status: 'UNAVAILABLE',
+        refuseCode: 'STOCK_UNAVAILABLE',
+        refuseMessage: this.refuse.STOCK_UNAVAILABLE,
+        notes: [...base.notes, `sku=${primary.sku}`, `onHand=${onHand ?? 0}`, `requested=${qty}`],
+      };
+    }
 
     const scope = billingScope(job, primary, qty);
     if (!scope) return stop('SPECIALTY_SCOPE_INVALID', 'REFUSED');
