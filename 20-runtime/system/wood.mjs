@@ -5,6 +5,8 @@ import { createHash } from 'node:crypto';
 import { isDeepStrictEqual as same } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { estimate } from '../../14-manufacturing-core/estimate.mjs';
+import { select } from '../../14-manufacturing-core/catalog.mjs';
+import { allocate } from './select-allocation.mjs';
 import Store from '../adapters/store-one-adapter.mjs';
 import { SystemStoreConsumer } from './store-consumer.mjs';
 
@@ -25,11 +27,11 @@ function matchesBrace(d) {
         locationRule: 'CENTERED_ON_PART', acrossWidthRule: 'CENTERED_ON_WIDE_FACE' }));
 }
 
-export async function evaluate(input, { cutOnly = false } = {}) {
+export async function evaluate(input, { cutOnly = false, selectStock = false } = {}) {
   const { definition, provenance } = input;
   const { manifest, ...request } = definition;
   const d = request.demand;
-  const store = new Store();
+  const store = new Store({ selectStock });
   const base = {
     schema: 'store-one/wood-budget/v1', supplier: 'store-one-reference',
     priceBasis: 'MODELED', simulated: true, physicalRelease: false,
@@ -45,12 +47,20 @@ export async function evaluate(input, { cutOnly = false } = {}) {
       'The definition has no matching owner confirmation.', 'Confirm the source, date and complete definition.');
   }
   if (request.requestType === 'CUT_PACKAGE_V1') {
-    const { answer } = estimate(definition);
+    const result = estimate(definition, selectStock ? select.edition : 'base');
+    const { answer } = result;
+    if (selectStock) base.manufacturingEdition = { name: select.edition, hash: hash(select) };
     const evidence = { manufacturing: answer };
     if (!answer.complete) {
       const missing = answer.reasonCodes.includes('NO_MATCHING_BOARD_OFFERING');
-      const requested = d.cutPackages.find(g => g.packageId === answer.reasonRecords[0]?.subject);
-      const description = requested ? requested.material.species + ' ' + requested.material.nominalT +
+      const requested = Array.isArray(d.cutPackages) && d.cutPackages.find(g => g?.packageId === answer.reasonRecords[0]?.subject);
+      const restricted = selectStock && select.boards.find(row =>
+        row.species === requested?.material?.species && !row.offered);
+      if (restricted && answer.reasonCodes.includes('NOT_OFFERED'))
+        return problem(base, answer.status, 'INVENTORY_INSUFFICIENT', restricted.reason,
+          'Obtain a new yard determination or choose an eligible species.',
+          { ...evidence, restrictedSku: restricted.storeSku });
+      const description = requested?.material ? requested.material.species + ' ' + requested.material.nominalT +
         '×' + requested.material.nominalW + ' ' + requested.material.grade : 'requested board';
       return problem(base, answer.status, missing ? 'INVENTORY_INSUFFICIENT' : 'CONTRADICTION_UNRESOLVED',
         missing ? 'No eligible ' + description + ' in the section 09 manufacturing subset. ' +
@@ -58,6 +68,7 @@ export async function evaluate(input, { cutOnly = false } = {}) {
         missing ? 'Qualify the required boards, milling and hardware or revise the scope.' :
           'Review the reported requirements before resubmission.', evidence);
     }
+    if (selectStock) return allocate(base, store, definition, result);
     return problem(base, 'UNRESOLVED', 'CAPABILITY_NOT_REGISTERED',
       'No complete StorePort allocation for this cut package.',
       'Qualify each material and operation before pricing.');
