@@ -9,10 +9,10 @@ on:
       - '20-runtime/**'
       - '.github/workflows/store-one-runtime.yml'
   pull_request:
+    # No path filter. The main ruleset requires "StorePort contract" on every
+    # pull request. A filter left a note-only pull request with no check, and
+    # the ruleset then blocked it.
     branches: [main]
-    paths:
-      - '20-runtime/**'
-      - '.github/workflows/store-one-runtime.yml'
   workflow_dispatch:
 
 permissions:
