@@ -1,0 +1,14 @@
+{
+  "contractSet": "store-contracts-1",
+  "storeCommit": "39afbb99eabc27b83416e6dbd8fa3ac0774576e5",
+  "files": {
+    "envelope-v1.json": "138838662fa0da3dcbf2f442d9a05c9057bbee1909ffe2988e9509cd9f5955fe",
+    "manufacturer-connections-v1.json": "2e924e38c7a65a1f158661cf6f94fa425d48e53fd290d0d97b0a49bd756b4e16",
+    "refuse-codes-v1.json": "a7d90b600cb04896421d34723ae721ed83d34e584dd757e970ed99c7cffadfaf",
+    "select-profile.json": "69c513f792ce14381cb5a44c94470b20f511b5646c1fbd2423832d18a70b8ac1",
+    "service-providers-v1.json": "4c191ce467c388ddb6fff2f78d3e6ebbd47b671e957ca39f742a42b997cb00be",
+    "service-registry-v1.json": "e3ca0fcd5a39bc15b17a78a659563adab3ee86adebd554da0b352c680e96e6a0",
+    "store-accept-v1.schema.json": "6b71ec503c65f19cfef4357720fd550bed3f57070990c2958258257135832f6d",
+    "store-answer-v1.schema.json": "7a20c7cb2d669c05817ac15a27e90c4c2cd5a2efd725e8ffc15622501336318a"
+  }
+}

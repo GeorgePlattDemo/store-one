@@ -85,3 +85,10 @@ Measurements and any other home fact are not part of the hash. A revision that d
 A valid binding does not override the yard. `OFF` and `QUOTE_ONLY` still return `ADMIN_HOLD` and reserve nothing. The yard still decides. On a reserved receipt, and on that administrative hold, the response echoes `approvalRevision` and `previewExpiresAt`. A supplied `previewTokenDigest` is echoed and is not checked against a token. The yard does not hold the owner's preview token. `revisionId` stays the yard's own `r1`. `physicalRelease` stays false.
 
 User-1 at `0924870aea83795ed1456f10f8ce0c14d40b34d2` posts `{ package }` from `server.mjs` and computes a different hash in `04-home/disclosure.mjs`, `approvalRevision`, over the full definition and measurements. That call is now refused. No Store One caller depended on the unbound accept. The manifest that pins this contract set is a later step and is not in this change.
+
+## Contract set, 24 December 2026
+
+`contracts/CONTRACTS-MANIFEST.json` publishes contract set `store-contracts-1`. The check and the update procedure are in [CONTRACT-PIN.md](CONTRACT-PIN.md).
+
+The wood and window routes do not import another repository. An envelope is not projected here. `x-select-profile: 1` remains a yard-side switch on the wood route, together with the yard process setting `SELECT_PROFILE=1`. `SYSTEM_ROOT` does not change the answer.
+

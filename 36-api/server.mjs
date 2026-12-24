@@ -93,12 +93,19 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const cfg=configuration(process.argv[2]?JSON.parse(readFileSync(process.argv[2])):read('../21-interoperability/store.json'));
   const folder=process.env.YARD_HOME||join(homedir(),'.stb-yard-local');
   mkdirSync(folder,{recursive:true,mode:0o700});
-  const app=await launch(cfg,join(folder,cfg.location+'.sqlite'),Number(process.env.PORT??0));
-  console.log('Local simulation only. Private session links expire at shutdown. Do not share the manager link.');
-  for(const [role,key] of Object.entries(app.keys)){
-    if(role==='manager'||process.env.SHOW_ROLES==='yes')
-      console.log(role,role==='system'?key:app.base+'/#'+key);
+  const app=await launch(cfg,join(folder,cfg.location+'.sqlite'),Number(process.env.PORT??0),{
+    specialty:process.env.YARD_SPECIALTY||null,
+    nodeId:process.env.YARD_NODE_ID||null,
+  });
+  if(process.env.YARD_JSON==='1'){
+    console.log(JSON.stringify({base:app.base,keys:app.keys,location:cfg.location,release}));
+  }else{
+    console.log('Local simulation only. Private session links expire at shutdown. Do not share the manager link.');
+    for(const [role,key] of Object.entries(app.keys)){
+      if(role==='manager'||process.env.SHOW_ROLES==='yes')
+        console.log(role,role==='system'?key:app.base+'/#'+key);
+    }
+    console.log('Location',cfg.location,'release',release);
   }
-  console.log('Location',cfg.location,'release',release);
   for(const signal of ['SIGINT','SIGTERM'])process.once(signal,async()=>{await app.close();process.exit(0)});
 }

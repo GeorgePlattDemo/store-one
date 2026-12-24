@@ -12,6 +12,7 @@
     "pins": "node admin/admin-cli.mjs pins",
     "list": "node admin/admin-cli.mjs list",
     "test": "node --test tests/*.test.mjs",
+    "test:system-bridge": "node --test ../38-integration/system-bridge.test.mjs",
     "example:two-yards": "node examples/two-yards.mjs",
     "example:system-ask-stores": "node examples/system-ask-stores.mjs",
     "example:specialty-package": "node examples/specialty-and-wood-package.mjs",

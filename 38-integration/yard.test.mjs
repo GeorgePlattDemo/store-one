@@ -4,8 +4,6 @@ import {randomUUID as key} from 'node:crypto';
 import {mkdtempSync,rmSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {execFile} from 'node:child_process';
-import {promisify} from 'node:util';
 import {createServer} from 'node:http';
 import {launch,release} from '../36-api/server.mjs';
 import {client} from '../25-network/client.mjs';
@@ -140,9 +138,4 @@ test('timeout and malformed replies do not become estimates',async t=>{
   t.after(()=>{server.closeAllConnections();server.close()});
   const c=client('http://127.0.0.1:'+server.address().port,'X','token','r',200);
   await assert.rejects(c('/health'),/WRONG_SUPPLIER/);await assert.rejects(ask(c),e=>e.name==='TimeoutError');
-});
-test('separate Node client uses System session and manifest',{skip:!process.env.SYSTEM_ROOT},async t=>{
-  const {a}=await yard(t);
-  const {stdout}=await promisify(execFile)(process.execPath,['25-network/system-bridge.mjs'],{env:{...process.env,YARD_URL:a.base,YARD_NODE:home.location,YARD_TOKEN:a.keys.system,YARD_RELEASE:release}});
-  assert.equal(JSON.parse(stdout).totalCents,1431);
 });

@@ -41,7 +41,7 @@ function gradeFor(species) {
 }
 
 export function selectProfileActive(flag) {
-  return flag === true || process.env.SELECT_PROFILE === '1' || Boolean(process.env.SYSTEM_ROOT);
+  return flag === true || process.env.SELECT_PROFILE === '1';
 }
 
 function projectAnswer(raw, extraNotes = []) {
