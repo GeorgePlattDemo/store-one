@@ -21,6 +21,9 @@
     "SPECIALTY_SCOPE_INVALID": "Check unit assignments, opening coverage, method and duplicated services.",
     "SPECIALTY_OPTION_NOT_APPLICABLE": "This option is not registered for the selected product.",
     "SPECIALTY_SKU_NOT_FOUND": "No specialty catalog SKU matches the requested product or options.",
-    "SPECIALTY_SERVICE_NOT_APPLICABLE": "Requested specialty service does not apply to this product family."
+    "SPECIALTY_SERVICE_NOT_APPLICABLE": "Requested specialty service does not apply to this product family.",
+    "PREVIEW_BINDING_MISSING": "Accept requires the disclosed package revision and a preview expiry.",
+    "PREVIEW_REVISION_MISMATCH": "Supplied approval revision does not match the package received.",
+    "PREVIEW_EXPIRED": "The owner's preview expiry has passed. Nothing was reserved."
   }
 }

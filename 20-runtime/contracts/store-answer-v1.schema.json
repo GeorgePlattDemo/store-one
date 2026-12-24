@@ -43,7 +43,10 @@
     },
     "totalUsd": { "type": "number" },
     "priceBasis": { "const": "MODELED" },
-    "notes": { "type": "array", "items": { "type": "string" } }
+    "notes": { "type": "array", "items": { "type": "string" } },
+    "approvalRevision": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "previewExpiresAt": { "type": "string", "format": "date-time" },
+    "previewTokenDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
   },
   "additionalProperties": false
 }
