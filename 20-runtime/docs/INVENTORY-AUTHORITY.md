@@ -65,7 +65,9 @@ Changing stock, a modeled price, or the select-profile registration is a data ch
 | Select edition for the wood route | `woodService` on the yard profile (`base`, `select`, or `cut-only`) | `36-api` passes it to the wood service at startup. A request header cannot turn it on. |
 | Longitudinal profile registration | `registered` in `contracts/select-profile.json` | applied only when that yard's wood or work-package path has selected the edition |
 
-`STORE_DATA` points the generator, the pad script, and the admin CLI at another directory. The committed files are the source. Regenerating them without an input change keeps `catalogHash` `sha256:f3320df000f8c0cdbdc0fd6fddfbbdc95e3c8a3f4d2a7e567a09c27fcdb79709` and the stock document bytes.
+`STORE_DATA` points the generator, the pad script, and the admin CLI at another directory. The committed files are the source. Regenerating them without an input change keeps `catalogHash` `sha256:f3320df000f8c0cdbdc0fd6fddfbbdc95e3c8a3f4d2a7e567a09c27fcdb79709` and the stock document bytes. A regeneration still rewrites `generatedAt`, so the raw file bytes change. Those regenerated catalog files are not committed.
+
+`catalogPin` in `lib/catalog-pin.mjs` removes `generatedAt` and hashes `JSON.stringify` of what remains. That pin follows the key order stored in the file. `calculationHash` in `14-manufacturing-core/core.mjs` sorts object keys before hashing. The two methods are different on purpose. Cleanup does not change either method or the committed pin values.
 
 What stays in code, and why: machine motion, saw and spot geometry, station positions, allowances, search limits, and the router feed defaults. Those are the manufacturing model, not a price list. `productiveHours` stays the `createModel` default (600) because callers already pass it as a utilization argument. The work-package `x-select-profile` header remains a yard-side switch for the separate store-answer route. It does not choose the wood-route edition.
 
