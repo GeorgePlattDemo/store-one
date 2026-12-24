@@ -8,4 +8,4 @@ After this change, that post is `PREVIEW_BINDING_MISSING` and leaves jobs, event
 
 The hash is of the disclosed package only. It is not User-1's private `approvalRevision`, which includes measurements that are not sent. User-1 `0924870` still posts the package alone. That caller is refused until its own change sends this revision and the preview expiry.
 
-Checked with Node v22.24.0. The contract-set manifest is not part of this note.
+Checked with Node v22.24.0. The contract-set manifest is not part of this note. The change is pull request 15, https://github.com/GeorgePlattDemo/store-one/pull/15, and it is not merged.
