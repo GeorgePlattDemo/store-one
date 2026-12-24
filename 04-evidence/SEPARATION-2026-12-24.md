@@ -9,3 +9,5 @@ On this date those imports are gone. A home envelope posted to the wood route is
 The optional System session check moved from `38-integration/yard.test.mjs` to `38-integration/system-bridge.test.mjs`. The default yard run does not include it. A skip of that file is not a pass.
 
 `YARD_JSON=1` makes `36-api/server.mjs` print one JSON line with the local base URL and keys, then stay up. It is for an operator process on the same machine. It is not a public API. `20-runtime/scripts/replay-check.mjs` answers a pinned integration check on stdin. User-1 may spawn it. This repository still does not import User-1.
+
+The published contract set is `store-contracts-1` in `20-runtime/contracts/CONTRACTS-MANIFEST.json`. The update procedure is `20-runtime/docs/CONTRACT-PIN.md`.
