@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scan-to-build.local/contracts/store-accept-v1.schema.json",
+  "title": "StoreAcceptV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "package", "approvalRevision", "previewExpiresAt"],
+  "properties": {
+    "schema": { "const": "store-accept-v1" },
+    "package": { "type": "object" },
+    "approvalRevision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "packageApprovalRevision of package. Not the owner's private measurement hash."
+    },
+    "previewExpiresAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Instant the owner's preview expires. An instant equal to the yard clock is expired."
+    },
+    "previewTokenDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Optional sha256 hex of the owner-side preview token. The yard echoes it and does not authenticate it."
+    }
+  }
+}

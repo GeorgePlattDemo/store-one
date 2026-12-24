@@ -6,6 +6,7 @@ import { scenarios } from '../../22-data-model/domain.mjs';
 import { quote } from '../../34-commercial/quote.mjs';
 import { execute } from '../../36-api/workflow.mjs';
 import { levelOf, blockedCutOp } from './participation.mjs';
+import { readAcceptBinding } from './accept-binding.mjs';
 import { StoreOneAdapter } from '../adapters/store-one-adapter.mjs';
 import { ServiceProviderAdapter } from '../adapters/service-provider-adapter.mjs';
 import { SpecialtyManufacturerAdapter } from '../adapters/specialty-manufacturer-adapter.mjs';
@@ -13,7 +14,7 @@ import { SpecialtyManufacturerAdapter } from '../adapters/specialty-manufacturer
 const codes = JSON.parse(readFileSync(new URL('../contracts/refuse-codes-v1.json', import.meta.url), 'utf8')).codes;
 const profile = JSON.parse(readFileSync(new URL('../contracts/select-profile.json', import.meta.url), 'utf8'));
 const CUTS = new Set(['CROSSCUT', 'RIP', 'MITER_LIMITED']);
-const terminal = new Set(['ADMIN_HOLD', 'OPERATION_NOT_REGISTERED', 'SERVICE_UNSUPPORTED', 'SERVICE_UNKNOWN', 'SPECIES_NOT_OFFERED', 'MATERIAL_NOT_IN_CATALOG', 'PRODUCT_FAMILY_UNKNOWN', 'LENGTH_EXCEEDS_ENVELOPE', 'WIDTH_EXCEEDS_ENVELOPE', 'INVALID_QUANTITY', 'STOCK_LENGTH_INSUFFICIENT', 'MISSING_REQUIRED_FACT', 'STOCK_UNAVAILABLE', 'SPECIALTY_SKU_NOT_FOUND', 'SPECIALTY_SCOPE_INVALID', 'SPECIALTY_SERVICE_NOT_APPLICABLE', 'SPECIALTY_OPTION_NOT_APPLICABLE', 'ENVELOPE_VERSION_MISMATCH', 'SPECIALTY_BASIS_CHANGED', 'GRADE_NOT_OFFERED', 'SERVICE_REQUIRES_REVIEW']);
+const terminal = new Set(['ADMIN_HOLD', 'OPERATION_NOT_REGISTERED', 'SERVICE_UNSUPPORTED', 'SERVICE_UNKNOWN', 'SPECIES_NOT_OFFERED', 'MATERIAL_NOT_IN_CATALOG', 'PRODUCT_FAMILY_UNKNOWN', 'LENGTH_EXCEEDS_ENVELOPE', 'WIDTH_EXCEEDS_ENVELOPE', 'INVALID_QUANTITY', 'STOCK_LENGTH_INSUFFICIENT', 'MISSING_REQUIRED_FACT', 'STOCK_UNAVAILABLE', 'SPECIALTY_SKU_NOT_FOUND', 'SPECIALTY_SCOPE_INVALID', 'SPECIALTY_SERVICE_NOT_APPLICABLE', 'SPECIALTY_OPTION_NOT_APPLICABLE', 'ENVELOPE_VERSION_MISMATCH', 'SPECIALTY_BASIS_CHANGED', 'GRADE_NOT_OFFERED', 'SERVICE_REQUIRES_REVIEW', 'PREVIEW_BINDING_MISSING', 'PREVIEW_REVISION_MISMATCH', 'PREVIEW_EXPIRED']);
 
 function packagesOf(body) {
   if (!body || typeof body !== 'object') return [];
@@ -254,47 +255,68 @@ function yardInput(pkg) {
   return null;
 }
 
+export { packageApprovalRevision } from './accept-binding.mjs';
+
+function stampBinding(answer, binding) {
+  return {
+    ...answer,
+    approvalRevision: binding.approvalRevision,
+    previewExpiresAt: binding.previewExpiresAt,
+    ...(binding.previewTokenDigest ? { previewTokenDigest: binding.previewTokenDigest } : {}),
+  };
+}
+
 export async function acceptPackage(db, config, body, opts = {}) {
-  const pkg = body?.schema === 'work-package-v1' ? body : body?.package;
+  const pkg = body?.package?.schema === 'work-package-v1'
+    ? body.package
+    : body?.schema === 'work-package-v1' ? body : null;
+  const now = opts.now || Date.now();
+  const pin = await pinsOf(new StoreOneAdapter());
+  if (!pkg) return refuse('accept', 'r1', pin, 'MISSING_REQUIRED_FACT', ['binding=package']);
+  const binding = readAcceptBinding(body, pkg, now);
+  if (!binding.ok) {
+    return refuse(pkg.packageId || pkg.kind || 'accept', 'r1', pin, binding.code, ['binding=refused', 'reserved=false']);
+  }
+  const preview = await answerPackage(db, config, pkg, opts);
   const level = levelOf(db.settings());
-  const preview = pkg ? await answerPackage(db, config, pkg, opts) : null;
-  if (!pkg) return refuse('accept', 'r1', await pinsOf(new StoreOneAdapter()), 'MISSING_REQUIRED_FACT', []);
   if (level === 'OFF' || level === 'QUOTE_ONLY') {
-    return projectAnswer({ ...preview, status: 'REFUSED', refuseCode: 'ADMIN_HOLD', refuseMessage: codes.ADMIN_HOLD, lines: undefined, totalUsd: undefined }, ['acceptance=blocked']);
+    return stampBinding(projectAnswer({
+      ...preview, status: 'REFUSED', refuseCode: 'ADMIN_HOLD', refuseMessage: codes.ADMIN_HOLD, lines: undefined, totalUsd: undefined,
+    }, ['acceptance=blocked']), binding);
   }
   const input = yardInput(pkg);
   if (!input) {
-    if (preview.status !== 'SUPPORTABLE') return preview;
-    return projectAnswer(preview, ['accepted=false', 'reason=no-yard-reservation']);
+    if (preview.status !== 'SUPPORTABLE') return stampBinding(preview, binding);
+    return stampBinding(projectAnswer(preview, ['accepted=false', 'reason=no-yard-reservation']), binding);
   }
   const release = opts.release || 'local-test';
   let quoted;
   try {
-    quoted = execute(db, config, 'manager', { key: randomUUID(), action: 'quote', release, input }, opts.now || Date.now());
+    quoted = execute(db, config, 'manager', { key: randomUUID(), action: 'quote', release, input }, now);
   } catch (error) {
     const code = terminal.has(error.message) ? error.message : 'SERVICE_UNSUPPORTED';
-    return refuse(pkg.packageId || pkg.kind, 'r1', { catalogHash: preview.catalogHash, stockHash: preview.stockHash, envelopeHash: preview.envelopeHash }, code, [`participation=${level}`, error.message]);
+    return stampBinding(refuse(pkg.packageId || pkg.kind, 'r1', { catalogHash: preview.catalogHash, stockHash: preview.stockHash, envelopeHash: preview.envelopeHash }, code, [`participation=${level}`, error.message]), binding);
   }
   if (quoted.state !== 'QUOTED') {
     const code = terminal.has(quoted.issues?.[0]) ? quoted.issues[0] : 'SERVICE_UNSUPPORTED';
-    return refuse(pkg.packageId || pkg.kind, 'r1', { catalogHash: preview.catalogHash, stockHash: preview.stockHash, envelopeHash: preview.envelopeHash }, code, [`participation=${level}`]);
+    return stampBinding(refuse(pkg.packageId || pkg.kind, 'r1', { catalogHash: preview.catalogHash, stockHash: preview.stockHash, envelopeHash: preview.envelopeHash }, code, [`participation=${level}`]), binding);
   }
   let accepted;
   try {
     accepted = execute(db, config, 'manager', {
       key: randomUUID(), action: 'accept', release, id: quoted.id, version: quoted.version,
       scope: quoted.scope, definition: quoted.definition, consent: true,
-    }, opts.now || Date.now());
+    }, now);
   } catch (error) {
     const code = terminal.has(error.message) ? error.message : 'SERVICE_UNSUPPORTED';
-    return refuse(pkg.packageId || pkg.kind, 'r1', { catalogHash: preview.catalogHash, stockHash: preview.stockHash, envelopeHash: preview.envelopeHash }, code, [`participation=${level}`, error.message]);
+    return stampBinding(refuse(pkg.packageId || pkg.kind, 'r1', { catalogHash: preview.catalogHash, stockHash: preview.stockHash, envelopeHash: preview.envelopeHash }, code, [`participation=${level}`, error.message]), binding);
   }
   const slots = accepted.serviceReservation?.remaining || null;
-  return projectAnswer({
+  return stampBinding(projectAnswer({
     ...preview,
     status: 'SUPPORTABLE',
     notes: [...(preview.notes || []), 'accepted=true', `state=${accepted.state}`, slots ? `remaining=${JSON.stringify(slots)}` : 'remaining=na'],
-  });
+  }), binding);
 }
 
 export function nodeStatus(db, config, extras = {}) {
