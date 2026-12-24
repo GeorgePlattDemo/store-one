@@ -45,6 +45,14 @@ jobs:
       - name: Contract tests
         run: node --test tests/*.test.mjs
 
+      - name: No other repository is imported
+        working-directory: ${{ github.workspace }}
+        run: |
+          if grep -RInF --include='*.mjs' --include='*.js' -e 'user-1-main' -e '../user-1' 20-runtime 25-network 36-api 38-integration; then
+            echo 'store-one code still names user-1'
+            exit 1
+          fi
+
       # Deferred (non-gating until a later inventory merge):
       # section 09–19 manufacturing suites, 24-permissions, 34-commercial.
       # See 20-runtime/docs/INVENTORY-AUTHORITY.md.
