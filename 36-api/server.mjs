@@ -56,7 +56,8 @@ export async function launch(config,path,port=0,extras={}){
         if(route==='/v1/home-1/wood-budget'){
           const {woodBudget}=await import('../20-runtime/system/wood-http.mjs');
           const proxy={headers:req.headers,async *[Symbol.asyncIterator](){yield raw}};
-          return woodBudget(proxy,(status,data)=>send(status,data??{}),'base');
+          const woodService=c.woodService==='select'||c.woodService==='cut-only'?c.woodService:'base';
+          return woodBudget(proxy,(status,data)=>send(status,data??{}),woodService);
         }
         if(route==='/v1/home-1/window-budget'){
           const {quoteWindow}=await import('../20-runtime/system/window-http.mjs');

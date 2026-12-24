@@ -49,3 +49,23 @@ The 96-inch trial failed retained control after the reference cut and a 72-inch 
 Only far-edge parent preparation is enabled on the identified 7.25 × 0.75 inch pine stock. The model uses a one-inch tool, 0.75-inch pass depth, 48 inches/minute and at most one inch of removal. The service limits each declared finished edge to 60 inches. A 44-inch edge is covered by preparing the parent before separation. The actual modeled path runs over the parent after the reference kerf. It is billed once per prepared parent. These limits come from [createModel and boardCycle](../../14-manufacturing-core/core.mjs). No independent station profile, cherry profiling or physical execution is enabled. The calculated two-roller contact gaps remain in the answer.
 
 The simulated commercial budget is whole runtime board extensions plus the runtime kit extension plus the reconciled hourly charge. A missing or unsupported line blocks the budget. No reservation is made. Run the paired User-1 D1.2 checks on sibling checkouts after generating a disposable catalog.
+
+## Data path, 24 December 2026
+
+Changing stock, a modeled price, or the select-profile registration is a data change. Code validates and calculates. It does not keep a second copy of those inputs.
+
+| Input | File | Path |
+|---|---|---|
+| Runtime prices, sizes, lengths | `data/price-seeds.json` | `node scripts/generate-catalog.mjs` then `node scripts/pad-catalog.mjs` |
+| Species list, exclusions, on-hand rules, hardware, pad rows, per-SKU on-hand overrides | `data/generation-rules.json` | same two scripts, then `node admin/admin-cli.mjs pins` |
+| Pins | `data/MANIFEST.json` | written by those scripts. `catalogHash` ignores `generatedAt`. `admin-cli pins` prints the manifest. |
+| Section 09 row shape, comparison sheet, select board shape | `09-inventory/offering-attributes.json` | read by `14-manufacturing-core/catalog.mjs` on each catalog load. Counts and cents stay in `09-inventory/stock.csv` and `09-inventory/select.json`. |
+| Cost pool, margin, cost components, panel-saw tier prices | `14-manufacturing-core/model-prices.json` | read by `createModel` |
+| Fresh-yard service terms | `26-inventory/default-terms.json` | read by `initial` |
+| Select edition for the wood route | `woodService` on the yard profile (`base`, `select`, or `cut-only`) | `36-api` passes it to the wood service at startup. A request header cannot turn it on. |
+| Longitudinal profile registration | `registered` in `contracts/select-profile.json` | applied only when that yard's wood or work-package path has selected the edition |
+
+`STORE_DATA` points the generator, the pad script, and the admin CLI at another directory. The committed files are the source. Regenerating them without an input change keeps `catalogHash` `sha256:f3320df000f8c0cdbdc0fd6fddfbbdc95e3c8a3f4d2a7e567a09c27fcdb79709` and the stock document bytes.
+
+What stays in code, and why: machine motion, saw and spot geometry, station positions, allowances, search limits, and the router feed defaults. Those are the manufacturing model, not a price list. `productiveHours` stays the `createModel` default (600) because callers already pass it as a utilization argument. The work-package `x-select-profile` header remains a yard-side switch for the separate store-answer route. It does not choose the wood-route edition.
+

@@ -55,9 +55,7 @@ export async function woodBudget(req, send, service) {
       return send(400);
     }
   } catch { return send(400); }
-  const alcove = input?.definition?.requestType === 'CUT_PACKAGE_V1';
-  const headerSelect = req.headers['x-select-profile'] === '1';
-  const selectStock = service === 'select' || (alcove && service !== 'cut-only' && (headerSelect || process.env.SELECT_PROFILE === '1'));
+  const selectStock = service === 'select';
   const answer = await evaluate(input, { selectStock, cutOnly: service === 'cut-only' && !selectStock });
   return send(200, answer);
 }

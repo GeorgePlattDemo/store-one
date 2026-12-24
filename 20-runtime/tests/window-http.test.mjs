@@ -22,7 +22,7 @@ function scratch(t) {
 test('rebuilding preserves commercial basis while a price edit changes it', t => {
   const cwd = scratch(t);
   for (const f of ['scripts/generate-catalog.mjs', 'scripts/pad-catalog.mjs', 'admin/admin-cli.mjs',
-    'lib/catalog-pin.mjs', 'data/price-seeds.json']) cpSync(join(root, f), join(cwd, f));
+    'lib/catalog-pin.mjs', 'data/price-seeds.json', 'data/generation-rules.json']) cpSync(join(root, f), join(cwd, f));
   const run = (...args) => execFileSync(process.execPath, args, { cwd });
   const dataDir = join(cwd, 'data');
   const check = () => {

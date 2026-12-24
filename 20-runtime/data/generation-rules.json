@@ -1,0 +1,77 @@
+{
+  "clock": "2026-12-21T00:00:00.000Z",
+  "storeId": "store-one-reference",
+  "label": "Store One reference yard (modeled)",
+  "priceBasis": "MODELED",
+  "priceNote": "Public retail midpoint + 10%. Not a live quote. No named dealer.",
+  "stockNote": "Declared on-hand figures only. Not physical counts.",
+  "manifestPricing": "MODELED public midpoint + 10%",
+  "boards": {
+    "species": [
+      ["pine", "select", "Pine select S4S"],
+      ["poplar", "clear", "Poplar clear S4S"],
+      ["oak-red", "select", "Red oak select S4S"],
+      ["cherry", "select", "Cherry select S4S"]
+    ],
+    "nominals": ["1x4", "1x6", "1x8", "1x10", "1x12"],
+    "exclusions": [
+      { "species": "cherry", "nominal": "1x12", "lengthFt": 16 },
+      { "species": "oak-red", "nominal": "1x4", "lengthFt": 6 }
+    ],
+    "cells": ["D-001"],
+    "operations": ["CROSSCUT", "RIP", "MITER_LIMITED", "DRILL", "SPOT_ON_LOCATION"],
+    "onHand": { "longAtIn": 168, "longCount": 2, "base": 12, "modulo": 7 }
+  },
+  "framing": {
+    "species": ["spf", "syp"],
+    "grade": "construction",
+    "cells": ["D-001"],
+    "widePrefix": "4x",
+    "wideOperations": ["CROSSCUT", "MITER_LIMITED"],
+    "otherOperations": ["CROSSCUT", "MITER_LIMITED", "DRILL", "SPOT_ON_LOCATION"],
+    "wideOnHand": 6,
+    "otherOnHand": 20
+  },
+  "hardware": [
+    ["SHELFPIN-5MM-12", "5 mm shelf pins — 12 pack", 2.6, 40],
+    ["SHELFPIN-5MM-100", "5 mm shelf pins — 100 box", 15.2, 8],
+    ["SCREW-8X150-110", "#8 × 1-1/2 in wood screw 110 count", 15, 20],
+    ["ALCOVE-PACK", "Alcove hardware pack — pins + screws", 18, 25]
+  ],
+  "stockOverrides": {},
+  "pad": {
+    "sheets": {
+      "startIndex": 10,
+      "families": ["ply-pine", "cdx"],
+      "rows": [[0.25, 18], [0.375, 24], [1, 55], [0.625, 40]],
+      "grade": "standard",
+      "widthIn": 96,
+      "lengthIn": 48,
+      "onHand": 10,
+      "cells": ["S-001"],
+      "operations": ["CROSSCUT", "RIP"]
+    },
+    "trim": [
+      { "nominal": "1x2", "thicknessIn": 0.75, "widthIn": 1.5, "lf": 0.7, "lengthsFt": [8, 10, 12, 16], "onHand": 30 },
+      { "nominal": "1x3", "thicknessIn": 0.75, "widthIn": 2.5, "lf": 1, "lengthsFt": [8, 10, 12, 16], "onHand": 30 }
+    ],
+    "trimSpecies": "pine",
+    "trimGrade": "select",
+    "trimOperations": ["CROSSCUT"],
+    "trimCells": ["D-001"],
+    "extraPine": {
+      "species": "pine",
+      "grade": "standard",
+      "skuToken": "standard",
+      "suffix": "002",
+      "nominals": ["1x4", "1x6", "1x8", "1x10", "1x12"],
+      "lengthsFt": [6, 14, 18, 20],
+      "factor": 0.55,
+      "longAtFt": 18,
+      "longOnHand": 0,
+      "otherOnHand": 18,
+      "operations": ["CROSSCUT"],
+      "cells": ["D-001"]
+    }
+  }
+}
