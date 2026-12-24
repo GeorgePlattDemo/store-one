@@ -11,7 +11,7 @@
 | `generation-rules.json` | Species, exclusions, on-hand rules, hardware, and pad rows |
 | `catalog.header.json` | Header for multi-part assemble |
 
-## Generate full modeled catalog (~419 SKUs)
+## Generate full modeled catalog (258 SKUs after pad)
 
 ```bash
 cd 20-runtime

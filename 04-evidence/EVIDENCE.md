@@ -174,7 +174,7 @@ For product retention, **15 versus 10 years** of equivalent useful function redu
 
 *Future work — supervised tests, not a production announcement*
 
-The [Supervised Laboratory Dimensional Cell Trial](SUPERVISED-LABORATORY-CELL-TRIAL.md) provides a bounded method for gathering missing evidence. Its candidate dimensional-stock cell includes controlled stock travel, proposed feed/clamp rollers, fence and support references, saw, router and shallow-spot functions, locally registered controller interfaces and safeguards determined by risk assessment. Its approximately **5 × 3 ft** figure describes a *core machine target*, **not** the floor space required for infeed/outfeed, guarding, access or safe operation. [R1]
+The [Supervised Laboratory Dimensional Cell Trial](../03-specifications/SUPERVISED-LABORATORY-CELL-TRIAL.md) provides a bounded method for gathering missing evidence. Its candidate dimensional-stock cell includes controlled stock travel, proposed feed/clamp rollers, fence and support references, saw, router and shallow-spot functions, locally registered controller interfaces and safeguards determined by risk assessment. Its approximately **5 × 3 ft** figure describes a *core machine target*, **not** the floor space required for infeed/outfeed, guarding, access or safe operation. [R1]
 
 The trial's evidentiary progression is explicit:
 
@@ -240,7 +240,7 @@ There may be another benefit. If more useful processing takes place near suitabl
 
 ### Repository evidence, requirements and physical-trial documents
 
-- **[R1] Program physical trial:** [Supervised Laboratory Dimensional Cell Trial](SUPERVISED-LABORATORY-CELL-TRIAL.md). Proposed testing, controller mapping, safety, whole-service economics, yard progression and future capability-impact requirements; future work unless separately observed.
+- **[R1] Program physical trial:** [Supervised Laboratory Dimensional Cell Trial](../03-specifications/SUPERVISED-LABORATORY-CELL-TRIAL.md). Proposed testing, controller mapping, safety, whole-service economics, yard progression and future capability-impact requirements; future work unless separately observed.
 - **[R2] System meaning:** [Manufacturing terminology and shared definitions](https://github.com/GeorgePlattDemo/new-system/blob/19a8164948a4d90e4f8f8468a7978387c72e92bf/docs/DEFINITIONS.md); [complete chain and conformance register](https://github.com/GeorgePlattDemo/new-system/blob/19a8164948a4d90e4f8f8468a7978387c72e92bf/SYSTEM-MASTER.md). This is the System's authority, not a second definition here.
 - **[R3] Store technical owner:** [Store master](https://github.com/GeorgePlattDemo/store-zero/blob/2383790254d112fbb6ae796153587f3876880766/STORE-ZERO-MASTER.md) and [operative specification](https://github.com/GeorgePlattDemo/store-zero/blob/2383790254d112fbb6ae796153587f3876880766/docs/STORE-ZERO-SPECIFICATION.md). Source of economics, capability, refusal and modeling methodology.
 - **[R4] System publication and verification:** [System five-project verification](https://github.com/GeorgePlattDemo/new-system/blob/19a8164948a4d90e4f8f8468a7978387c72e92bf/docs/verification/start-your-own.md); [System Store pin owner](https://github.com/GeorgePlattDemo/new-system/blob/19a8164948a4d90e4f8f8468a7978387c72e92bf/src/system/store-candidate.ts). A source snapshot is not a live deployment check.

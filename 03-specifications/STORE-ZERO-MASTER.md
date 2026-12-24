@@ -1,6 +1,6 @@
 # Store Zero — Complete Technical, Manufacturing and Operational Reference
 
-The [independent Store specification](docs/STORE-NODE-SPECIFICATION.md) governs future participant requirements. Apply N2–N4 to administration, publication, discovery and profile isolation, N5–N9 to eligibility, charges, exclusions, seller review and fulfillment, and N10–N11 to verification. Keep Zero’s catalog, economics, registered equipment, protocol 2 and historical evidence specific to Zero. They supply no participant defaults. Preserve shared manufacturing constraints. [The coordinated implementation roadmap](https://github.com/GeorgePlattDemo/new-system/blob/main/docs/STB-REVISED-IMPLEMENTATION-PLAN.md) §4 governs implementation evidence.
+The [independent Store specification](STORE-NODE-SPECIFICATION.md) governs future participant requirements. Apply N2–N4 to administration, publication, discovery and profile isolation, N5–N9 to eligibility, charges, exclusions, seller review and fulfillment, and N10–N11 to verification. Keep Zero’s catalog, economics, registered equipment, protocol 2 and historical evidence specific to Zero. They supply no participant defaults. Preserve shared manufacturing constraints. [The coordinated implementation roadmap](https://github.com/GeorgePlattDemo/new-system/blob/main/docs/STB-REVISED-IMPLEMENTATION-PLAN.md) §4 governs implementation evidence.
 
 3D Solutions LLC · 12 October 2026
 
@@ -493,7 +493,7 @@ Packet verification rejects malformed, altered, foreign or temporally inconsiste
 
 *Authority category: Adopted engineering requirements*
 
-The [manufacturing meaning contract](https://github.com/GeorgePlattDemo/new-system/blob/main/docs/DEFINITIONS.md#manufacturing-terminology-source-words-versus-physical-requirements) defines source expressions, substantiated geometry, normalized features, standard-operation defaults, cut planes, holes, routing geometry, references and evidence states. The [Store specification](docs/STORE-ZERO-SPECIFICATION.md#11-required-manufacturing-meaning-and-extension-contract) governs Store acceptance. System master [chapter 8](https://github.com/GeorgePlattDemo/new-system/blob/main/SYSTEM-MASTER.md#86-required-manufacturing-chain-for-every-project) governs the complete transition chain and its [conformance register](https://github.com/GeorgePlattDemo/new-system/blob/main/SYSTEM-MASTER.md#155-manufacturing-contract-conformance-register) records open implementation obligations.
+The [manufacturing meaning contract](https://github.com/GeorgePlattDemo/new-system/blob/main/docs/DEFINITIONS.md#manufacturing-terminology-source-words-versus-physical-requirements) defines source expressions, substantiated geometry, normalized features, standard-operation defaults, cut planes, holes, routing geometry, references and evidence states. The [Store specification](STORE-ZERO-SPECIFICATION.md#11-required-manufacturing-meaning-and-extension-contract) governs Store acceptance. System master [chapter 8](https://github.com/GeorgePlattDemo/new-system/blob/main/SYSTEM-MASTER.md#86-required-manufacturing-chain-for-every-project) governs the complete transition chain and its [conformance register](https://github.com/GeorgePlattDemo/new-system/blob/main/SYSTEM-MASTER.md#155-manufacturing-contract-conformance-register) records open implementation obligations.
 
 An imported term is not a capability declaration. Store receives established component requirements and independently identified coverage; it cannot decide that a plan must have meant the operation it happens to support. Preserve positive dimensions, explicit coordinate/depth/bottom conditions, material constraints, unsupported kinds and unresolved facts. A complete answer requires evaluation of every required feature parameter as well as its identity. Unknown or malformed requirements cannot disappear at translation or admission.
 
@@ -1027,7 +1027,7 @@ Changing a sheet aperture changes circular geometry, compensated perimeter, tab 
 
 *Authority category: Adopted engineering requirements*
 
-Section 5.9 describes the operative evaluator. The [selected-depth/location contract](docs/STORE-ZERO-SPECIFICATION.md#required-d-001-selected-depth-and-location-contract) requires each identified spot's positive full-diameter depth to govern that feature's actual Z plunge and motion time within the registered 0.1875-inch maximum. An omitted value may select the nominal only under an explicit standard-operation rule; an imported unspecified hole remains unresolved. Wrong diameter, excessive/invalid depth and flat-bottom requirements cannot be fulfilled by substituting the nominal pointed-drill operation.
+Section 5.9 describes the operative evaluator. The [selected-depth/location contract](STORE-ZERO-SPECIFICATION.md#required-d-001-selected-depth-and-location-contract) requires each identified spot's positive full-diameter depth to govern that feature's actual Z plunge and motion time within the registered 0.1875-inch maximum. An omitted value may select the nominal only under an explicit standard-operation rule; an imported unspecified hole remains unresolved. Wrong diameter, excessive/invalid depth and flat-bottom requirements cannot be fulfilled by substituting the nominal pointed-drill operation.
 
 Customer coordinates remain part-relative requirements. Store converts them through registered datums and selected stock without shifting their requested locations. Centered and declared inset rules are bounded representations; neither implies arbitrary Y control. The exact plan, calculated identity, receipt, packet and lowering must preserve independently varied feature operands. Verify this with two separately identified depths/locations and actual returned plunge records, including unfavorable cases. This section specifies required conformance; it does not promote an unmerged review implementation into current operation.
 
@@ -1196,7 +1196,7 @@ Unselected mechanical/electrical elements remain consequential: rails/racks/pini
 
 *Authority category: Historical Evidence*
 
-The original Project 1 publication is historical evidence, not architectural authority. Sections 7.1–7.10 and 7.12 explain that specimen at its recorded revisions, including its engineering findings and uncommissioned controller reference. Section 7.11 identifies the separate comparison evaluation. Current public SPF acceptance is described in sections 8.2 and 9 and in the [current integration evidence index](PROJECT-1-CURRENT-DIGITAL-MANUFACTURING-PROOF.md).
+The original Project 1 publication is historical evidence, not architectural authority. Sections 7.1–7.10 and 7.12 explain that specimen at its recorded revisions, including its engineering findings and uncommissioned controller reference. Section 7.11 identifies the separate comparison evaluation. Current public SPF acceptance is described in sections 8.2 and 9 and in the [current integration evidence index](../04-evidence/PROJECT-1-CURRENT-DIGITAL-MANUFACTURING-PROOF.md).
 
 ### 7.1 Specimen sources and identities
 
@@ -1397,7 +1397,7 @@ Fresh reproduction for this master passes **14/14**, with no failed checks. Scop
 
 *Authority category: Current System Behavior*
 
-The current treated-lumber comparison is a new evaluation of explicitly declared grade and end geometry, not the historical $11.09 result. It returns Q $10.81 and 86.46953628299116 modeled seconds under the adopted core. Its purpose is a comparison with the sealed specimen. The current public SPF acceptance cases and complete regenerated results are in sections 8.2 and 9 and the [current evidence index](PROJECT-1-CURRENT-DIGITAL-MANUFACTURING-PROOF.md).
+The current treated-lumber comparison is a new evaluation of explicitly declared grade and end geometry, not the historical $11.09 result. It returns Q $10.81 and 86.46953628299116 modeled seconds under the adopted core. Its purpose is a comparison with the sealed specimen. The current public SPF acceptance cases and complete regenerated results are in sections 8.2 and 9 and the [current evidence index](../04-evidence/PROJECT-1-CURRENT-DIGITAL-MANUFACTURING-PROOF.md).
 
 Do not reuse the historical receipt or manufacture an unchanged hash for a new evaluation. New inputs, request identity, executable model and evaluation time retain their own identities.
 
@@ -1421,7 +1421,7 @@ The current commercial chain in chapter 10 consumes the appropriate current rece
 
 System owns the five project definitions. Store accepts three neutral manufacturing classes and evaluates them with one planner/time/Q engine. The six complete reference requests below cover both Project 1 settings and the other four projects. Their explicit reference IDs distinguish reproducible inputs from captured live transactions. `npm run build:examples` regenerates every returned summary and this table against the current source and catalog; acceptance rejects stale worked results. The content-addressed reference release and fixed example clock are reproduction inputs, not deployed-process identities or transaction dates.
 
-Required System Chromium checks exercise the actual nested pages, changed definitions, complete answers and refusals. Project 1 additionally exports the customer's actual simulated acceptance into the exact packet and submits it to the real pinned Store for lowering/replay. Its per-run artifact carries the actual System/Store revisions and source health identity. [Current Project 1 evidence](PROJECT-1-CURRENT-DIGITAL-MANUFACTURING-PROOF.md) explains the complete proof.
+Required System Chromium checks exercise the actual nested pages, changed definitions, complete answers and refusals. Project 1 additionally exports the customer's actual simulated acceptance into the exact packet and submits it to the real pinned Store for lowering/replay. Its per-run artifact carries the actual System/Store revisions and source health identity. [Current Project 1 evidence](../04-evidence/PROJECT-1-CURRENT-DIGITAL-MANUFACTURING-PROOF.md) explains the complete proof.
 
 <!-- current-examples-table -->
 | Reference inquiry | Status | Manufacturing Q USD | Modeled seconds | Search complete |
@@ -5100,7 +5100,7 @@ The current shared software never transfers physical authority to a browser or S
 
 *Authority category: Adopted engineering requirements*
 
-The [maintained-proof contract](docs/STORE-ZERO-SPECIFICATION.md#maintained-proof-and-release-obligations) governs this master's generated examples and the complete current Project 1 reference. Preserve the original sealed review and the current default specimens as distinct evidence, and regenerate current results from operative source whenever they change. Add the selected-depth/location specimen through request, independent manifest, receipt, acceptance, verification, lowering and replay. System's complementary published-browser proof must carry the actual selected revision through the same stages.
+The [maintained-proof contract](STORE-ZERO-SPECIFICATION.md#maintained-proof-and-release-obligations) governs this master's generated examples and the complete current Project 1 reference. Preserve the original sealed review and the current default specimens as distinct evidence, and regenerate current results from operative source whenever they change. Add the selected-depth/location specimen through request, independent manifest, receipt, acceptance, verification, lowering and replay. System's complementary published-browser proof must carry the actual selected revision through the same stages.
 
 Current descriptions are amended in place, preserving complete engineering explanations and source context. Live owner links and headings are maintained; immutable links identify historical evidence. Root README edits preserve the established public argument and require explicit scope, a complete reviewed diff and corresponding approved-identity checks. The System conformance register owns cross-repository closure, while each specification/master owns its substantive obligations. Local navigation checks, exact-output tests and runtime tests establish different claims; report their scope separately.
 
@@ -5296,7 +5296,7 @@ The primary audit supplied 34 document records, including static/generated HTML 
 | store-zero | [AGENTS.md](https://github.com/GeorgePlattDemo/store-zero/blob/f7123a73c1ca60aa7eb180a86a1c365eaffe95db/AGENTS.md) | 866 | Full documentary source |
 | store-zero | [README.md](https://github.com/GeorgePlattDemo/store-zero/blob/f7123a73c1ca60aa7eb180a86a1c365eaffe95db/README.md) | 1136 | Full documentary source |
 | store-zero | [acceptance/differential/recording/README.md](https://github.com/GeorgePlattDemo/store-zero/blob/f7123a73c1ca60aa7eb180a86a1c365eaffe95db/acceptance/differential/recording/README.md) | 174 | Full documentary source |
-| store-zero | [docs/STORE-ZERO-SPECIFICATION.md](https://github.com/GeorgePlattDemo/store-zero/blob/f7123a73c1ca60aa7eb180a86a1c365eaffe95db/docs/STORE-ZERO-SPECIFICATION.md) | 1418 | Full documentary source |
+| store-zero | [STORE-ZERO-SPECIFICATION.md](https://github.com/GeorgePlattDemo/store-zero/blob/f7123a73c1ca60aa7eb180a86a1c365eaffe95db/STORE-ZERO-SPECIFICATION.md) | 1418 | Full documentary source |
 | store-zero | [docs/commercial-sequence-template.md](https://github.com/GeorgePlattDemo/store-zero/blob/f7123a73c1ca60aa7eb180a86a1c365eaffe95db/docs/commercial-sequence-template.md) | 2740 | Full documentary source |
 | store-zero | [docs/migration/previous-specification.md](https://github.com/GeorgePlattDemo/store-zero/blob/f7123a73c1ca60aa7eb180a86a1c365eaffe95db/docs/migration/previous-specification.md) | 31684 | Full documentary source |
 | store-zero | [docs/patents/README.md](https://github.com/GeorgePlattDemo/store-zero/blob/f7123a73c1ca60aa7eb180a86a1c365eaffe95db/docs/patents/README.md) | 137 | Full documentary source |

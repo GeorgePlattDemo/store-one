@@ -16,7 +16,7 @@ Machine functions are registered before the customer arrives. Intent and the Ben
 
 Reusable controller-oriented export remains a further mapping stage. The complete current manufacturing walkthrough and current integration acceptance using Project 1 cases are in the [Store master](https://github.com/GeorgePlattDemo/store-zero/blob/main/STORE-ZERO-MASTER.md#82-start-your-own); Program owns [research and laboratory validation](https://github.com/GeorgePlattDemo/3d-solutions-program).
 
-This reference explains the complete System application and its handoff. The [shared definitions](docs/DEFINITIONS.md) specify common meaning; the executable contracts specify their bounded interfaces. Current machine evidence is modeled, commerce is simulated and physical release remains blocked. Those evidence states travel with the records.
+This reference explains the complete System application and its handoff. The [shared definitions](../01-definitions/DEFINITIONS.md) specify common meaning; the executable contracts specify their bounded interfaces. Current machine evidence is modeled, commerce is simulated and physical release remains blocked. Those evidence states travel with the records.
 
 ## Contents
 
@@ -204,13 +204,13 @@ Start Your Own opens on Intent by the trail's declared owner exception; Idea rem
 
 The landing describes the intended capture-to-build sequence, including the Store answer before the customer decision. New User, Returning User and Professional each offer “Continue on my own” and “Use STB Helper” with a brief explanation beneath each choice on the introductory screen. The door supplies the starting context. Both choices open the same clean Home as demonstration User 1, without a Helper panel or repeated selection. Returning User retains the existing device-saved-project route. The preference is carried forward to the existing developer/reviewer Build Guide in project workspaces; assistance cannot change the project, controls, Store evaluation or decision rights. Independent operation requires no model. Provider availability is shown through the Helper, and the simulated commercial and physical boundaries remain explicit at their relevant stages.
 
-STB Helper assists. The customer defines. System governs. Store answers. The [implemented advisory interface](docs/AI-ASSISTED-INTAKE.md#published-guide-and-intake-boundary) separates local explanations, optional provider selection of evidence and a separate component proposal. The server connection is prepared for controlled activation and defaults to off. A suggestion cannot change Intent, operate a Bench control, determine eligibility or Q, accept an offer or release work.
+STB Helper assists. The customer defines. System governs. Store answers. The [implemented advisory interface](AI-ASSISTED-INTAKE.md#published-guide-and-intake-boundary) separates local explanations, optional provider selection of evidence and a separate component proposal. The server connection is prepared for controlled activation and defaults to off. A suggestion cannot change Intent, operate a Bench control, determine eligibility or Q, accept an offer or release work.
 
 Inactive later stages stay visible and disabled. A tile's declaration that a stage is usable controls navigation; it does not admit a Store inquiry or issue commercial authority. Switching tiles retires current-answer use for the previous project and keeps one project's facts from entering another's request.
 
 ### 2.2 Idea and source intake
 
-For future work read the [intake and project tool requirements](docs/AI-ASSISTED-INTAKE.md) A2–A10 and [implementation plan](docs/STB-REVISED-IMPLEMENTATION-PLAN.md) §§4–6. They govern tool construction, verification and reuse. The installed paths below remain the baseline.
+For future work read the [intake and project tool requirements](AI-ASSISTED-INTAKE.md) A2–A10 and [implementation plan](STB-REVISED-IMPLEMENTATION-PLAN.md) §§4–6. They govern tool construction, verification and reuse. The installed paths below remain the baseline.
 
 *Authority category: Current System Behavior*
 
@@ -244,7 +244,7 @@ A consequential change invalidates use of the previous answer and closes depende
 
 ### 2.5 Additional services
 
-Distinguish the common 62 planning selections from Alcove’s ten unresolved extras, Outdoor’s three checkout blockers when pending and Window Seat’s five retained Intent requests. Preserve their individual gates. See [System A8](docs/AI-ASSISTED-INTAKE.md) and Store `GeorgePlattDemo/store-zero/docs/STORE-NODE-SPECIFICATION.md` N5–N9 for future matching, duplicate prevention and seller review.
+Distinguish the common 62 planning selections from Alcove’s ten unresolved extras, Outdoor’s three checkout blockers when pending and Window Seat’s five retained Intent requests. Preserve their individual gates. See [System A8](AI-ASSISTED-INTAKE.md) and Store `GeorgePlattDemo/store-zero/docs/STORE-NODE-SPECIFICATION.md` N5–N9 for future matching, duplicate prevention and seller review.
 
 *Authority category: Current System Behavior*
 
@@ -601,7 +601,7 @@ Derivations retain rule, formula, inputs and output. Start Your Own's selected l
 
 ### 8.2 Two active System surfaces
 
-Require evidence from the published path as well as the typed implementation. See [A4.3 and A10.1](docs/AI-ASSISTED-INTAKE.md) for the limits of current composition and the provider-disabled acceptance gate.
+Require evidence from the published path as well as the typed implementation. See [A4.3 and A10.1](AI-ASSISTED-INTAKE.md) for the limits of current composition and the provider-disabled acceptance gate.
 
 *Authority category: Current System Behavior*
 
@@ -678,7 +678,7 @@ The generic System shape declares the optional tooling/depth, profiles, two-edge
 
 *Authority category: Adopted engineering requirements*
 
-The [manufacturing meaning contract](docs/DEFINITIONS.md#manufacturing-terminology-source-words-versus-physical-requirements) governs the following transitions. This contract applies to every project, regardless of entry tile, source format or project name. The three current manufacturing request shapes are representations, not an exhaustive list of human project types. A new project using existing supported features must reuse the shared chain. A new feature or physical capability requires an explicit extension at the responsible owner.
+The [manufacturing meaning contract](../01-definitions/DEFINITIONS.md#manufacturing-terminology-source-words-versus-physical-requirements) governs the following transitions. This contract applies to every project, regardless of entry tile, source format or project name. The three current manufacturing request shapes are representations, not an exhaustive list of human project types. A new project using existing supported features must reuse the shared chain. A new feature or physical capability requires an explicit extension at the responsible owner.
 
 | Transition and owner | Required input and output | Required gate and retained evidence |
 | --- | --- | --- |
@@ -723,7 +723,7 @@ Before adding an operation, define its measurable result and required operands i
 
 ## 9. The Store communication boundary
 
-Future participant routing follows Store N6–N8 and the [implementation plan](docs/STB-REVISED-IMPLEMENTATION-PLAN.md) §5.3. Preserve the exact Zero pin and protocol. Bind each attempt to its node, definition revision, separate service scope and returned publication.
+Future participant routing follows Store N6–N8 and the [implementation plan](STB-REVISED-IMPLEMENTATION-PLAN.md) §5.3. Preserve the exact Zero pin and protocol. Bind each attempt to its node, definition revision, separate service scope and returned publication.
 
 *Authority category: Current System Behavior*
 
@@ -864,7 +864,7 @@ This evaluates the original request rather than constructing a guessed manifest.
 
 The gate accepts SIMULATED records. ACTUAL input is refused with `ACTUAL_SOURCE_ADAPTER_NOT_INSTALLED`. It has no financial, inventory, notification or machine side effect. Seller policy, customer decision, finance, stock assignment and local/quality/fulfillment evidence remain distinct even in a simulation.
 
-The System-owned `docs/commercial-sequence-template.md` explains installed commercial behavior and separately identified future integration requirements. The executable gate governs serialization and validation; documentation is not an alternate event schema.
+The System-owned `commercial-sequence-template.md` explains installed commercial behavior and separately identified future integration requirements. The executable gate governs serialization and validation; documentation is not an alternate event schema.
 
 ### 10.2 Source acts and the customer stages
 
@@ -908,7 +908,7 @@ Accept & Pay records the existing customer decision separately from order, finan
 
 *Authority category: Current System Behavior*
 
-The [System commercial sequence explanation](docs/commercial-sequence-template.md) is the single documentary owner for the shared event design. The byte-identical System/Store executable gate controls actual fields, roles, links and validation. This chapter describes installed behavior; durable storage, actual source adapters, authentication and cross-order concurrency remain future work.
+The [System commercial sequence explanation](commercial-sequence-template.md) is the single documentary owner for the shared event design. The byte-identical System/Store executable gate controls actual fields, roles, links and validation. This chapter describes installed behavior; durable storage, actual source adapters, authentication and cross-order concurrency remain future work.
 
 Earlier proposal wording and illustrative envelopes are retained in Git at System `20b01b55f6d1ccdf275285f075bfc2cfe1bdad31`. That revision documents design provenance and is not a current serialization contract.
 
@@ -1074,7 +1074,7 @@ The application has no account interface, account-specific server functions, emb
 
 ## 14. Testing and verification
 
-Apply the [implementation plan](docs/STB-REVISED-IMPLEMENTATION-PLAN.md) §4 and [verification boundaries](docs/verification/start-your-own.md). Record dependency identities separately from deployment observations. The N10 comparison is future evidence.
+Apply the [implementation plan](STB-REVISED-IMPLEMENTATION-PLAN.md) §4 and [verification boundaries](docs/verification/start-your-own.md). Record dependency identities separately from deployment observations. The N10 comparison is future evidence.
 
 *Authority category: Current System Behavior*
 
@@ -1252,7 +1252,7 @@ This register links the current implementation owners. Git history supplies prio
 | `public/live/assets/`, Window Seat WebP files, embedded SVG/data imagery | Existing reference and working geometric representations | Loaded screenshots and byte-preservation check |
 | `src/system/fixtures/definition-and-demand.json`, `review-summary.json` | Historical Project 1 specimen custody | Historical fixture identity checks; not current prices |
 
-The surviving current documentary authorities are [Definitions](docs/DEFINITIONS.md), [AGENTS](AGENTS.md) and the [shared commercial contract](docs/commercial-sequence-template.md). This master explains their actual current source relationship. The dictionary reconciles shared terms with the current executable contracts and these masters. Original documentary revisions remain available in Git; governance and the shared commercial source are preserved independently.
+The surviving current documentary authorities are [Definitions](../01-definitions/DEFINITIONS.md), [AGENTS](AGENTS.md) and the [shared commercial contract](commercial-sequence-template.md). This master explains their actual current source relationship. The dictionary reconciles shared terms with the current executable contracts and these masters. Original documentary revisions remain available in Git; governance and the shared commercial source are preserved independently.
 
 ### 16.2 Store Program and historical sources
 
