@@ -18,6 +18,7 @@ if (op === 'estimate') {
   const row = store.catalog.items.find((item) => item.sku === body.sku) || null;
   const stock = row ? store.stockDoc.stock[row.sku] : null;
   process.stdout.write(JSON.stringify({
+    sku: row?.sku ?? null,
     offered: row?.offered ?? null,
     materialFamily: row?.materialFamily ?? null,
     unitPriceUsd: row?.unitPriceUsd ?? null,
