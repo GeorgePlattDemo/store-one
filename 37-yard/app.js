@@ -52,6 +52,9 @@ function detail(j){
  '<div class="card tint"><div class="row">Requested scope <strong class="total">'+money(j.total)+'</strong></div><small>'+j.labor.seconds+' staff seconds for extras'+(can('cost')?' · '+money(j.labor.cost)+' modeled labor':'')+' · before tax</small></div>';
  if(j.issues.length)html+='<p class="refusal" role="region" aria-label="Refusal">'+esc(j.issues.join(' · '))+'</p>';
  if(j.state==='QUOTED')html+='<small>Valid until '+new Date(j.expires).toLocaleTimeString()+' subject to recheck. Assembly remains with the buyer.</small>';
+ if(j.binding)html+=row('Approval revision',esc(j.binding.approvalRevision))+
+  row('Preview expiry',esc(j.binding.previewExpiresAt))+
+  row('Target yard',esc(j.binding.targetYard));
  html+='<details><summary>Definition, terms and work record</summary>'+pretty(j)+'</details>';
  if(j.referral)html+='<p>Assembly referral · '+esc(j.referral.state)+' · outside this price</p>';
  }

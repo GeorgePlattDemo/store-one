@@ -215,5 +215,8 @@ test('the HTTP accept route uses the same binding', async (t) => {
   const after = await view();
   assert.equal(after.jobs.length, 1);
   assert.equal(after.jobs[0].state, 'RESERVED');
+  assert.equal(after.jobs[0].binding.approvalRevision, oracle(brace));
+  assert.equal(after.jobs[0].binding.previewExpiresAt, liveExpiry);
+  assert.equal(after.jobs[0].binding.targetYard, home.location);
   assert.notEqual(await mark(), before);
 });

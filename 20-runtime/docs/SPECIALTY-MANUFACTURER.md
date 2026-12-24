@@ -57,7 +57,7 @@ npm run example:specialty-package
 
 ## Window pilot • budget only
 
-Run from 20-runtime with Node 20 or later.
+Run from 20-runtime with Node 22 or later. CI uses Node 22.
 
 ```sh
 node --test tests/specialty-manufacturer.contract.test.mjs tests/window-pilot.test.mjs

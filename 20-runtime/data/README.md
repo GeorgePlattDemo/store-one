@@ -8,6 +8,7 @@
 | `stock.json` | Declared on-hand + catalog clock |
 | `MANIFEST.json` | SHA-256 of catalog + stock |
 | `price-seeds.json` | MODELED midpoint inputs (no dealer names) |
+| `generation-rules.json` | Species, exclusions, on-hand rules, hardware, and pad rows |
 | `catalog.header.json` | Header for multi-part assemble |
 
 ## Generate full modeled catalog (~419 SKUs)

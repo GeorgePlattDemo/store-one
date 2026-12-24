@@ -1,0 +1,17 @@
+{
+  "economics": {
+    "annualCostPoolUsd": 120000,
+    "targetGrossMargin": 0.2,
+    "components": {
+      "operator": 50000,
+      "capital": 25000,
+      "premises": 20000,
+      "maintenanceTooling": 15000,
+      "energyDustIT": 10000
+    }
+  },
+  "panelSawTiers": [
+    { "id": "STANDARD", "toleranceIn": 0.0625, "cents": 1000 },
+    { "id": "CLOSE", "toleranceIn": 0.03125, "cents": 2000 }
+  ]
+}

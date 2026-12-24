@@ -293,6 +293,7 @@
         esc(p.count) +
         '</p>' +
         '<p class="muted">combinedTotalUsd and averageTotalUsd are intentionally absent.</p>' +
+        '<details><summary>Show raw JSON</summary>' +
         '<h3>Job JSON</h3>' +
         '<pre class="mono" style="white-space:pre-wrap;background:#f0eee8;padding:0.75rem;border-radius:6px;font-size:0.75rem">' +
         esc(JSON.stringify(data.job, null, 2)) +
@@ -300,7 +301,7 @@
         '<h3>Presentation byStore</h3>' +
         '<pre class="mono" style="white-space:pre-wrap;background:#f0eee8;padding:0.75rem;border-radius:6px;font-size:0.75rem">' +
         esc(JSON.stringify(p.byStore, null, 2)) +
-        '</pre>';
+        '</pre></details>';
     }
 
     function wireTabs() {

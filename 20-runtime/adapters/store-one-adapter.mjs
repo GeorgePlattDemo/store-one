@@ -17,47 +17,44 @@ import { select } from '../../14-manufacturing-core/catalog.mjs';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
 
-function loadJson(rel) {
-  return JSON.parse(readFileSync(join(root, rel), 'utf8'));
-}
-
 function sha256(obj) {
   return 'sha256:' + createHash('sha256').update(JSON.stringify(obj)).digest('hex');
-}
-
-function loadRefuseCodes() {
-  return loadJson('contracts/refuse-codes-v1.json').codes;
 }
 
 export class StoreOneAdapter extends StorePort {
   constructor(options = {}) {
     super();
     this.dataDir = options.dataDir || join(root, 'data');
+    this.contractsDir = options.contractsDir || join(root, 'contracts');
     this.selectStock = options.selectStock === true;
     this.capabilityLog = [];
     this._profileSkuOp = null;
     this.reload();
   }
 
+  contract(name) {
+    return JSON.parse(readFileSync(join(this.contractsDir, name), 'utf8'));
+  }
+
   reload() {
     this.catalog = JSON.parse(readFileSync(join(this.dataDir, 'catalog.json'), 'utf8'));
     this.stockDoc = JSON.parse(readFileSync(join(this.dataDir, 'stock.json'), 'utf8'));
-    this.envelope = loadJson('contracts/envelope-v1.json');
+    this.envelope = this.contract('envelope-v1.json');
     // Preserve the base yard and its pins. Only a Store-selected edition can
     // attach this SKU-specific parent preparation to the envelope.
     if (this.selectStock) {
-      const profile = loadJson('contracts/select-profile.json');
+      const profile = this.contract('select-profile.json');
       this.envelope.operations.MILL_LONGITUDINAL_PROFILE = profile;
       const item = this.catalog.items.find(i => i.sku === profile.sku);
       if (item && profile.registered && !item.operations.includes('MILL_LONGITUDINAL_PROFILE'))
         item.operations.push('MILL_LONGITUDINAL_PROFILE');
     }
-    this.serviceRegistry = loadJson('contracts/service-registry-v1.json');
+    this.serviceRegistry = this.contract('service-registry-v1.json');
     this.catalogHash = catalogPin(this.catalog);
     this.stockHash = sha256(this.stockDoc);
     this.envelopeHash = sha256(this.envelope);
     this.serviceRegistryHash = sha256(this.serviceRegistry);
-    this.refuse = loadRefuseCodes();
+    this.refuse = this.contract('refuse-codes-v1.json').codes;
   }
 
   setOnHand(sku, onHand) {
@@ -84,7 +81,7 @@ export class StoreOneAdapter extends StorePort {
   // physicalRelease cannot be turned on here. Disk catalogs are not rewritten.
   registerLongitudinalProfile(record) {
     const operation = 'MILL_LONGITUDINAL_PROFILE';
-    const approved = loadJson('contracts/select-profile.json');
+    const approved = this.contract('select-profile.json');
     const model = createModel().dimensional.router;
     const same = record && record.physicalRelease === false && record.registered === true
       && record.edition === select.edition && record.edition === approved.edition

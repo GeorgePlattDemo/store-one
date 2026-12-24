@@ -1,0 +1,67 @@
+{
+  "store": "STORE-1",
+  "clock": "2026-12-21",
+  "scenarioOnly": true,
+  "boardSku": "^SPF-2X([46])-(8|10|12|16)$",
+  "sheetSkus": ["DOMB-PLY34", "MAP-PLY34"],
+  "boardSize": "nominal 2x{width} in x {feet} ft",
+  "sheetSize": "nominal 3/4 in x 48 x 96 in",
+  "board": {
+    "form": "board",
+    "species": "spf",
+    "grade": "construction",
+    "nominalT": 2,
+    "actualT": 1.5,
+    "widthDressedOffset": -0.5,
+    "cellFamily": ["D-001"],
+    "supportedOps": ["CROSSCUT", "MITER_LIMITED", "SPOT_ON_LOCATION", "MILL_LONGITUDINAL_PROFILE", "MILL_END_PROFILE"]
+  },
+  "sheet": {
+    "form": "sheet",
+    "actualT": 0.75,
+    "sheetL_in": 96,
+    "sheetW_in": 48,
+    "cellFamily": ["S-001"],
+    "supportedOps": ["CROSSCUT", "RIP", "ROUTE_PROFILE"],
+    "speciesBySku": {
+      "DOMB-PLY34": { "species": "birch", "grade": "domestic-veneer" },
+      "MAP-PLY34": { "species": "maple", "grade": "C2-white" }
+    }
+  },
+  "comparisonSheet": {
+    "storeSku": "S1-PINE-048096-050",
+    "form": "sheet",
+    "description": "Modeled half-inch pine sheet",
+    "priceBasis": "S1_COMPARISON_ASSUMPTION",
+    "sellingPrice": 26.55,
+    "onHand": 3,
+    "allocated": 0,
+    "offered": true,
+    "species": "pine",
+    "grade": "sheathing-4ply",
+    "actualT": 0.5,
+    "sheetL_in": 96,
+    "sheetW_in": 48,
+    "cellFamily": ["S-001"],
+    "supportedOps": ["CROSSCUT", "RIP", "ROUTE_PROFILE"]
+  },
+  "selectBoard": {
+    "description": "{species} select 1x8 x 10 ft",
+    "form": "board",
+    "grade": "select",
+    "nominalW": 8,
+    "nominalT": 1,
+    "actualT": 0.75,
+    "actualW": 7.25,
+    "stockL_in": 120,
+    "cellFamily": ["D-001"],
+    "supportedOps": ["CROSSCUT", "SPOT_ON_LOCATION", "MILL_LONGITUDINAL_PROFILE"]
+  },
+  "selectPack": {
+    "form": "hardware",
+    "cellFamily": [],
+    "supportedOps": [],
+    "uom": "kit",
+    "description": "Alcove hardware pack — pins + screws"
+  }
+}

@@ -312,6 +312,13 @@ export async function acceptPackage(db, config, body, opts = {}) {
     return stampBinding(refuse(pkg.packageId || pkg.kind, 'r1', { catalogHash: preview.catalogHash, stockHash: preview.stockHash, envelopeHash: preview.envelopeHash }, code, [`participation=${level}`, error.message]), binding);
   }
   const slots = accepted.serviceReservation?.remaining || null;
+  const saved = db.job(accepted.id);
+  saved.binding = {
+    approvalRevision: binding.approvalRevision,
+    previewExpiresAt: binding.previewExpiresAt,
+    targetYard: opts.nodeId || config.location,
+  };
+  db.save(saved);
   return stampBinding(projectAnswer({
     ...preview,
     status: 'SUPPORTABLE',

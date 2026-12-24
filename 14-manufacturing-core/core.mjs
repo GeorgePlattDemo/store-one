@@ -1,5 +1,6 @@
 // Store 1 adaptation. See README for provenance. Original project notes below
 // describe the donor. This module provides local estimates only.
+import {readFileSync} from 'node:fs';
 import {planPanels} from '../17-panel-saw/panels.mjs';
 /**
  * STORE MANUFACTURING CORE — adopted declared model revision 0.1, 11 October 2026.
@@ -115,15 +116,17 @@ function exactSet(a, b, subject) {
 }
 
 export function createModel({ routerDiameterIn = 1, routerPassDepthIn = 0.75,
-  longitudinalFeedInPerMin = 48, productiveHours = 600, searchNodeLimit = 200000 } = {}) {
+  longitudinalFeedInPerMin = 48, productiveHours = 600, searchNodeLimit = 200000, pricesPath } = {}) {
   need([routerDiameterIn, routerPassDepthIn, longitudinalFeedInPerMin, productiveHours].every(positive), 'MODEL_POSITIVE_VALUES_REQUIRED', 'model');
   need(Number.isInteger(searchNodeLimit) && searchNodeLimit > 0, 'SEARCH_LIMIT_INVALID', 'model');
+  const prices = JSON.parse(readFileSync(pricesPath || new URL('./model-prices.json', import.meta.url)));
+  const economics = prices.economics;
   return freeze({
     id: 'STORE-ONE-MANUFACTURING-1', machineLinearTargetIn: 1/32, units: { length: 'in', angle: 'deg', time: 's', money: 'USD' },
     basis: 'STORE_ONE_VIRTUAL_STUDY', measured: false, commissioned: false,
     source: 'D001 PROJECT1 DIGITAL TRAIL REVIEW 0.2; separately declared S-001 model',
-    economics: { annualCostPoolUsd: 120000, productiveHours, targetGrossMargin: 0.20,
-      components: { operator: 50000, capital: 25000, premises: 20000, maintenanceTooling: 15000, energyDustIT: 10000 } },
+    economics: { annualCostPoolUsd: economics.annualCostPoolUsd, productiveHours, targetGrossMargin: economics.targetGrossMargin,
+      components: economics.components },
     dimensional: {
       handling: { loadSeatSec: 36, releaseLabelSec: 24 },
       motion: { X: { velocity: 8, acceleration: 32 }, Y: { velocity: 4, acceleration: 16 },
@@ -149,10 +152,7 @@ export function createModel({ routerDiameterIn = 1, routerPassDepthIn = 0.75,
         releaseSec: 60, plungeRetractSec: 10, tabTransitionSec: 2, minFeatureIn: 6, minSplitWidthIn: 3 },
       tabs: { bridgeIn: 1, minimumCount: 4, retainedFraction: 0.05, maxUncutSpanIn: 24, minPerSplitHalf: 2 },
       panelSaw: { kerfIn: 0.125, minPieceIn: 6, clearanceIn: 1,
-        alignSec: 45, feedInPerMin: 150, tiers: [
-          {id:'STANDARD', toleranceIn:1/16, cents:1000},
-          {id:'CLOSE', toleranceIn:1/32, cents:2000}
-        ] },
+        alignSec: 45, feedInPerMin: 150, tiers: prices.panelSawTiers },
       labelSecPerPiece: 10
     },
     search: { nodeLimit: searchNodeLimit, maxPartTypesPerGroup: 20,

@@ -36,12 +36,14 @@ Specialty manufacturers: [SPECIALTY-MANUFACTURER.md](SPECIALTY-MANUFACTURER.md) 
 
 GitHub Actions workflow `store-one-runtime` on `main`:
 
-1. Generate modeled catalog from `data/price-seeds.json`
-2. Pad extended SKUs
-3. Run all `tests/*.test.mjs` (including specialty manufacturer contract tests)
-4. Record adapter pins as a CI artifact
+1. Generate modeled catalog from `data/price-seeds.json` and `data/generation-rules.json`
+2. Pad extended SKUs from the same rules
+3. Run all `tests/*.test.mjs`
+4. Run `20-manufacturing-verification/check.test.mjs`, `38-integration/yard.test.mjs`, and `python3 13-verification/check.py`
+5. Check `contracts/CONTRACTS-MANIFEST.json`
+6. Record adapter pins as a CI artifact
 
-Deferred (non-gating): section 09–19 manufacturing suites, 24-permissions, 34-commercial — until a later inventory merge. See INVENTORY-AUTHORITY.md.
+The official System bridge is a separate job. A skip is not a pass. `24-permissions` and `34-commercial` have no standalone suite; `38-integration/yard.test.mjs` exercises publication, permission, and quote behavior.
 
 A green run means the StorePort claims still hold after catalog regeneration. It does not mean a yard is live.
 

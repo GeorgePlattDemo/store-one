@@ -1,17 +1,12 @@
-# Store One runtime — contract gate
-# Generates modeled catalog, runs StorePort tests. No live yard. No production authority.
+# Store One checks. The required job is "StorePort contract".
+# It covers the runtime, the manufacturing and yard suites, the service study,
+# and the contract manifest. No other repository is checked out.
 name: store-one-runtime
 
 on:
   push:
     branches: [main]
-    paths:
-      - '20-runtime/**'
-      - '.github/workflows/store-one-runtime.yml'
   pull_request:
-    # No path filter. The main ruleset requires "StorePort contract" on every
-    # pull request. A filter left a note-only pull request with no check, and
-    # the ruleset then blocked it.
     branches: [main]
   workflow_dispatch:
 
@@ -53,9 +48,24 @@ jobs:
             exit 1
           fi
 
-      # Deferred (non-gating until a later inventory merge):
-      # section 09–19 manufacturing suites, 24-permissions, 34-commercial.
-      # See 20-runtime/docs/INVENTORY-AUTHORITY.md.
+      - name: Manufacturing and yard
+        working-directory: ${{ github.workspace }}
+        run: node --test 20-manufacturing-verification/check.test.mjs 38-integration/yard.test.mjs
+
+      - name: Service study
+        working-directory: ${{ github.workspace }}
+        run: python3 13-verification/check.py
+
+      - name: Contract manifest
+        run: |
+          node --input-type=module -e "
+          import { checkContractSet, readContractSet } from './system/contract-manifest.mjs';
+          import { readFileSync } from 'node:fs';
+          const manifest = JSON.parse(readFileSync('./contracts/CONTRACTS-MANIFEST.json','utf8'));
+          const err = checkContractSet(null, manifest, readContractSet());
+          if (err) { console.error(err); process.exit(1); }
+          console.log('contract set', manifest.contractSet, 'ok');
+          "
 
       - name: Record pins (teaching evidence)
         run: node scripts/record-pins.mjs
@@ -66,3 +76,29 @@ jobs:
           name: store-one-ci-pins
           path: 20-runtime/data/CI-PINS.json
           retention-days: 30
+
+  system-bridge:
+    name: System bridge (skip is not a pass)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          check-latest: false
+
+      - name: Official System bridge
+        working-directory: ${{ github.workspace }}
+        run: |
+          set +e
+          node --test 38-integration/system-bridge.test.mjs | tee /tmp/bridge.txt
+          status=${PIPESTATUS[0]}
+          set -e
+          if grep -q '# skipped 1' /tmp/bridge.txt; then
+            echo 'System bridge was skipped. A skip is not a pass. No official System checkout is present.'
+            exit 1
+          fi
+          exit "$status"

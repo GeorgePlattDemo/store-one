@@ -9,12 +9,12 @@ if (process.argv.length !== 3) throw Error('Supply an unused artifact directory'
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const output = resolve(process.argv[2]);
 const paths = [
-  '09-inventory/stock.csv', '09-inventory/select.json',
-  '14-manufacturing-core/catalog.mjs', '14-manufacturing-core/core.mjs',
+  '09-inventory/stock.csv', '09-inventory/select.json', '09-inventory/offering-attributes.json',
+  '14-manufacturing-core/catalog.mjs', '14-manufacturing-core/core.mjs', '14-manufacturing-core/model-prices.json',
   '14-manufacturing-core/estimate.mjs', '17-panel-saw/panels.mjs', '18-accuracy-and-inspection/inspect.mjs',
   '19-manufacturing-economics/reconcile.mjs',
   ...['adapters','contracts','data/specialty','data/manufacturing-bridge.json',
-    'data/price-seeds.json','lib','system','scripts/generate-catalog.mjs',
+    'data/price-seeds.json','data/generation-rules.json','lib','system','scripts/generate-catalog.mjs',
     'scripts/pad-catalog.mjs'].map(p => '20-runtime/' + p),
 ];
 for (const path of paths) accessSync(join(root,path));

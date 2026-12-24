@@ -2,13 +2,15 @@ import { catalog } from '../14-manufacturing-core/catalog.mjs';
 import { check, integer, exact, modes } from '../22-data-model/domain.mjs';
 import { participationLevels } from '../24-permissions/access.mjs';
 import { defaultServiceCapacity } from '../23-persistence/capacity.mjs';
+import { readFileSync } from 'node:fs';
+const defaultTerms = JSON.parse(readFileSync(new URL('./default-terms.json', import.meta.url)));
 export function initial(c, now) {
   const rows = catalog().offerings;
   if (c.stock === 'empty') for (const r of rows) { r.onHand = 0; r.allocated = 0; }
   return {
     version: 1, rows, stockAt: now, seconds: c.laborMinutes * 60, deliveryCents: c.deliveryCents, courier: c.courierEnabled,
     participationLevel: 'FULL_CELL', serviceCapacity: defaultServiceCapacity(),
-    terms: { B01: 'priced', E01: 'priced', E07: 'priced', B08: 'included' }, prior: null,
+    terms: { ...defaultTerms }, prior: null,
   };
 }
 export function publication(s, changes) {
