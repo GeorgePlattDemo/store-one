@@ -80,9 +80,20 @@ jobs:
   system-bridge:
     name: System bridge (skip is not a pass)
     runs-on: ubuntu-latest
+    env:
+      SYSTEM_SHA: d2686cd01a52fa1c14a8cc03eed220e63832a294
+      SYSTEM_ROOT: ${{ github.workspace }}/official-system
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Checkout pinned System
+        uses: actions/checkout@v4
+        with:
+          repository: GeorgePlattDemo/new-system
+          ref: ${{ env.SYSTEM_SHA }}
+          path: official-system
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -90,15 +101,22 @@ jobs:
           node-version: '22'
           check-latest: false
 
-      - name: Official System bridge
-        working-directory: ${{ github.workspace }}
+      - name: Verify System and install locked dependencies
+        working-directory: official-system
         run: |
-          set +e
-          node --test 38-integration/system-bridge.test.mjs | tee /tmp/bridge.txt
-          status=${PIPESTATUS[0]}
-          set -e
-          if grep -q '# skipped 1' /tmp/bridge.txt; then
-            echo 'System bridge was skipped. A skip is not a pass. No official System checkout is present.'
-            exit 1
-          fi
-          exit "$status"
+          test -d .git
+          actual=$(git rev-parse HEAD)
+          echo "System checkout $actual"
+          test "$actual" = "$SYSTEM_SHA"
+          npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Official System bridge
+        shell: bash
+        run: |
+          test -d "${SYSTEM_ROOT:?}/.git"
+          test "$(git -C "$SYSTEM_ROOT" rev-parse HEAD)" = "$SYSTEM_SHA"
+          npm ls --prefix "$SYSTEM_ROOT" --depth=0 >/dev/null
+          report="$RUNNER_TEMP/bridge.tap"
+          node --test --test-reporter=tap 38-integration/system-bridge.test.mjs | tee "$report"
+          grep -Fxq '# pass 1' "$report"
+          grep -Fxq '# skipped 0' "$report"
