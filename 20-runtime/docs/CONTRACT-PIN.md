@@ -25,4 +25,4 @@ User-1 keeps its own copy and its own `PIN.json`. Updating User-1 is a separate 
 
 ## What this set does not do
 
-`x-select-profile: 1` is a yard-side switch for the store-answer route only. The wood route reads `woodService` on the yard profile. `SELECT_PROFILE=1` does not turn that edition on. `SYSTEM_ROOT` does not change an answer. The optional System bridge stays in `38-integration/system-bridge.test.mjs` and is not part of `npm test`.
+See [yard registration](INVENTORY-AUTHORITY.md#comparison-and-reservation). The [System bridge](../../38-integration/system-bridge.test.mjs) is optional locally and required in CI. `SYSTEM_ROOT` grants no capability.

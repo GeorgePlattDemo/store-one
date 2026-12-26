@@ -92,5 +92,5 @@ User-1 at `0924870aea83795ed1456f10f8ce0c14d40b34d2` posts `{ package }` from `s
 
 `contracts/CONTRACTS-MANIFEST.json` publishes contract set `store-contracts-1`. The check and the update procedure are in [CONTRACT-PIN.md](CONTRACT-PIN.md).
 
-The wood and window routes do not import another repository. An envelope is not projected here. `x-select-profile: 1` remains a yard-side switch on the wood route, together with the yard process setting `SELECT_PROFILE=1`. `SYSTEM_ROOT` does not change the answer.
+The wood and window routes run locally without sibling imports. [Yard registration](INVENTORY-AUTHORITY.md#comparison-and-reservation) governs profile eligibility. `SYSTEM_ROOT` does not change an answer.
 
