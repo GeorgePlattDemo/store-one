@@ -18,8 +18,8 @@ function problem(base, status, code, explanation, remedy, evidence = {}) {
   return { ...base, status, code, explanation, remedy, ...evidence };
 }
 
-function matchesBrace(d) {
-  return d?.classId === 'user_defined_board' && d.parts?.length === 2 &&
+export function matchesBraceGeometry(d) {
+  return d?.parts?.length === 2 &&
     same(d.materialDemand, { form: 'board', species: 'spf', nominalT: 2, nominalW: 4 }) &&
     same(d.requiredOps, [miter, spot]) && d.sawAngleDeg > 0 &&
     d.parts.every(p => p.lengthIn === d.parts[0].lengthIn && p.features?.length === 1 &&
@@ -73,7 +73,7 @@ export async function evaluate(input, { cutOnly = false, selectStock = false } =
       'No complete StorePort allocation for this cut package.',
       'Qualify each material and operation before pricing.');
   }
-  if (request.requestType !== 'USER_DEFINED_BOARD_V1' || !matchesBrace(d)) {
+  if (request.requestType !== 'USER_DEFINED_BOARD_V1' || d?.classId !== 'user_defined_board' || !matchesBraceGeometry(d)) {
     return problem(base, 'REFUSED', 'CAPABILITY_NOT_REGISTERED',
       'This service covers two SPF braces with parallel face miters and centered spots.',
       'Request a separate evaluation for other work.');

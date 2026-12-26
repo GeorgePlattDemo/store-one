@@ -80,7 +80,7 @@ test('alcove stays on the reference cell unless select-profile is requested', as
   const blocked = await answerPackage(db, c, alcove, {});
   assert.equal(blocked.refuseCode, 'OPERATION_NOT_REGISTERED');
   assert.ok(blocked.notes.includes('routing=reference-cell'));
-  const opened = await answerPackage(db, c, alcove, { selectProfile: true });
+  const opened = await answerPackage(db, { ...c, woodService: 'select' }, alcove, { selectProfile: true });
   assert.equal(opened.status, 'SUPPORTABLE');
   assert.ok(opened.notes.includes('routing=select-profile'));
   assert.equal(validateStoreAnswer(opened).ok, true);
