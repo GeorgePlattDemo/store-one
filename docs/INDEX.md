@@ -1,11 +1,13 @@
 # Store One document index
 
-This index says which document is current. It does not replace a dated record. Root `README.md` is not the index and was not edited.
+This index says which document is current. It does not replace a dated record. Root `README.md` is not the index.
 
 ## Current
 
 | Topic | Document |
 |---|---|
+| Active agent instructions and authority transition | [AGENTS.md](../AGENTS.md) · [governance and source register](../02-governance/README.md) |
+| Shared vocabulary and local contract labels | [Program definitions](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/main/docs/DEFINITIONS.md) under Rule 5 · [local status and refusal profile](../01-definitions/STATUS-AND-REFUSALS.md) |
 | What the runtime guarantees | [20-runtime/docs/RUNTIME-CONTRACT.md](../20-runtime/docs/RUNTIME-CONTRACT.md) |
 | Contract publish and pin | [20-runtime/docs/CONTRACT-PIN.md](../20-runtime/docs/CONTRACT-PIN.md) |
 | Stock and price data path | [20-runtime/docs/INVENTORY-AUTHORITY.md](../20-runtime/docs/INVENTORY-AUTHORITY.md) and [20-runtime/data/README.md](../20-runtime/data/README.md) |
@@ -28,9 +30,9 @@ Inputs are `20-runtime/data/price-seeds.json` and `20-runtime/data/generation-ru
 
 `03-specifications/` and [04-evidence/PROJECT-1-CURRENT-DIGITAL-MANUFACTURING-PROOF.md](../04-evidence/PROJECT-1-CURRENT-DIGITAL-MANUFACTURING-PROOF.md) are specimens from Store Zero and the program. Links there to `src/`, `data/store-zero-catalog.json`, `Dockerfile`, `railway.json`, and `docs/project-1-digital-trail/` name files this repository does not contain. They were not pointed at the current runtime. That would make an old specimen describe a different program.
 
-## Shared copies
+## Preserved shared source copies
 
-These files match the User-1 copies byte for byte. They were not edited. Links inside them still name the program tree.
+These historical files matched the User-1 source copies byte for byte at this edition. They remain unchanged in this migration. Links inside them retain their source context. They are not independent shared-definition authorities after the coordinated Program release. The active route and exact source identities are in the [governance register](../02-governance/README.md).
 
 | This repository | User-1 |
 |---|---|

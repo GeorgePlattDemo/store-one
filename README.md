@@ -14,7 +14,7 @@ Each artifact establishes the terms the next uses.
 | --- | --- | --- |
 | 1 | This README | Authority boundaries, honest status, and the reading order for Store One. |
 | 2 | [NARRATIVE.md](NARRATIVE.md) | Yard journey first: what the yard can supply, what remains unfinished work, and how partial offers are handled. |
-| 3 | [01-definitions/DEFINITIONS.md](01-definitions/DEFINITIONS.md) | Shared vocabulary, status terms (Declared · Imported · Interpreted · Measured · Confirmed · Store-provided · Unresolved), and refusal reason codes. One authority per fact. |
+| 3 | [Program definitions](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/main/docs/DEFINITIONS.md) · [authority and local profile](02-governance/README.md) · [status terms and refusals](01-definitions/STATUS-AND-REFUSALS.md) | Shared vocabulary under the coordinated activation rule, status terms (Declared · Imported · Interpreted · Measured · Confirmed · Store-provided · Unresolved), and refusal reason codes. One authority per fact. |
 | 4 | Design system (tokens, components, status bar, refusal block) | Shared presentation rules. Same status vocabulary and refusal presentation as User-1. |
 | 5 | Yard onboarding and preview | Connect existing software or bring stock list; declare capabilities, limits, charges; preview exactly what the customer sees. |
 | 6 | Answer engine surface | Accept definition, evaluate against inventory/capabilities/time, return quote or refusal with reason codes. Partial offers name unfinished work and require customer agreement. A spot is never a finished hole. |
@@ -23,8 +23,8 @@ Each artifact establishes the terms the next uses.
 
 ## Related homes
 
-- [Program](https://github.com/GeorgePlattDemo/3d-solutions-program) — research purpose and evidence.
-- [System](https://github.com/GeorgePlattDemo/new-system) — shared definitions and customer journey (reference).
+- [Program](https://github.com/GeorgePlattDemo/3d-solutions-program) — research purpose, evidence and controlling shared vocabulary upon publication of the adopted definitions release under Rule 5.
+- [System](https://github.com/GeorgePlattDemo/new-system) — customer journey (reference); its existing definitions remain controlling until the coordinated Program release.
 - [Store Zero](https://github.com/GeorgePlattDemo/store-zero) — reference supplier (must remain absent for Store One tests).
 - [User-1](https://github.com/GeorgePlattDemo/user-1) — owner-controlled workspace.
 - [Review package](https://github.com/GeorgePlattDemo/scan-to-build-review) — earlier vision (mix of good concepts and fabricated examples; the latter are not evidence).
