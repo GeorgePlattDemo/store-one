@@ -14,8 +14,7 @@
  *   node admin/admin-cli.mjs node-stock <SKU> <onHand> --db <sqlite> --profile <store.json>
  *   node admin/admin-cli.mjs node-capacity <providerId> <serviceId> <remaining> --db <sqlite> --profile <store.json>
  */
-import { catalogPin } from '../lib/catalog-pin.mjs';
-import { createHash } from 'node:crypto';
+import { catalogPin, jsonPin } from '../lib/catalog-pin.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,16 +30,13 @@ function load(name) {
 function save(name, obj) {
   writeFileSync(join(dataDir, name), JSON.stringify(obj, null, 2) + '\n');
 }
-function sha(obj) {
-  return 'sha256:' + createHash('sha256').update(JSON.stringify(obj)).digest('hex');
-}
 function refreshManifest(catalog, stockDoc) {
   const manifest = {
     generatedAt: new Date().toISOString(),
     catalogHash: catalogPin(catalog),
     files: {
-      'catalog.json': sha(catalog),
-      'stock.json': sha(stockDoc),
+      'catalog.json': jsonPin(catalog),
+      'stock.json': jsonPin(stockDoc),
     },
     itemCount: catalog.itemCount,
     pricing: 'MODELED public midpoint + 10% (admin may override unit prices)',

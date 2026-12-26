@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 /** Generate modeled catalog from price-seeds.json and generation-rules.json. MODELED only. */
-import { catalogPin } from '../lib/catalog-pin.mjs';
-import { createHash } from 'node:crypto';
+import { catalogPin, jsonPin } from '../lib/catalog-pin.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -83,13 +82,12 @@ const stockDoc = {
   note: rules.stockNote,
   stock,
 };
-const sha = (o) => 'sha256:' + createHash('sha256').update(JSON.stringify(o)).digest('hex');
 writeFileSync(join(dataDir, 'catalog.json'), JSON.stringify(catalog, null, 2) + '\n');
 writeFileSync(join(dataDir, 'stock.json'), JSON.stringify(stockDoc, null, 2) + '\n');
 writeFileSync(join(dataDir, 'MANIFEST.json'), JSON.stringify({
   generatedAt: new Date().toISOString(),
   catalogHash: catalogPin(catalog),
-  files: { 'catalog.json': sha(catalog), 'stock.json': sha(stockDoc) },
+  files: { 'catalog.json': jsonPin(catalog), 'stock.json': jsonPin(stockDoc) },
   itemCount: items.length,
   pricing: rules.manifestPricing,
 }, null, 2) + '\n');

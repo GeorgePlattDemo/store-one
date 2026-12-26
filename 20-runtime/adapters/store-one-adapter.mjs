@@ -2,8 +2,7 @@
  * Store One adapter — evaluates jobs against data/catalog.json + stock.json + envelope.
  * Executable reference implementation. No live dealer integration.
  */
-import { catalogPin } from '../lib/catalog-pin.mjs';
-import { createHash } from 'node:crypto';
+import { catalogPin, jsonPin } from '../lib/catalog-pin.mjs';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,10 +15,6 @@ import { select } from '../../14-manufacturing-core/catalog.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
-
-function sha256(obj) {
-  return 'sha256:' + createHash('sha256').update(JSON.stringify(obj)).digest('hex');
-}
 
 export class StoreOneAdapter extends StorePort {
   constructor(options = {}) {
@@ -51,9 +46,9 @@ export class StoreOneAdapter extends StorePort {
     }
     this.serviceRegistry = this.contract('service-registry-v1.json');
     this.catalogHash = catalogPin(this.catalog);
-    this.stockHash = sha256(this.stockDoc);
-    this.envelopeHash = sha256(this.envelope);
-    this.serviceRegistryHash = sha256(this.serviceRegistry);
+    this.stockHash = jsonPin(this.stockDoc);
+    this.envelopeHash = jsonPin(this.envelope);
+    this.serviceRegistryHash = jsonPin(this.serviceRegistry);
     this.refuse = this.contract('refuse-codes-v1.json').codes;
   }
 
@@ -72,7 +67,7 @@ export class StoreOneAdapter extends StorePort {
     row.onHand = onHand;
     row.updatedAt = new Date().toISOString();
     this.stockDoc.catalogClock = row.updatedAt;
-    this.stockHash = sha256(this.stockDoc);
+    this.stockHash = jsonPin(this.stockDoc);
     return this.stockHash;
   }
 
@@ -118,7 +113,7 @@ export class StoreOneAdapter extends StorePort {
       this._profileSkuOp = record.sku;
     }
     this.catalogHash = catalogPin(this.catalog);
-    this.envelopeHash = sha256(this.envelope);
+    this.envelopeHash = jsonPin(this.envelope);
     const entry = {
       action: 'register', operation, sku: record.sku, addedToSku, physicalRelease: false,
       beforeEnvelopeHash, envelopeHash: this.envelopeHash,
@@ -140,7 +135,7 @@ export class StoreOneAdapter extends StorePort {
       this._profileSkuOp = null;
     }
     this.catalogHash = catalogPin(this.catalog);
-    this.envelopeHash = sha256(this.envelope);
+    this.envelopeHash = jsonPin(this.envelope);
     const entry = {
       action: 'disable', operation, physicalRelease: false,
       beforeEnvelopeHash, envelopeHash: this.envelopeHash,

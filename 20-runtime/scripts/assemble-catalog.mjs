@@ -3,7 +3,7 @@
  * Assemble catalog.json from catalog.header.json + catalog.part-*.json
  * then refresh MANIFEST hashes together with stock.json.
  */
-import { createHash } from 'node:crypto';
+import { jsonPin } from '../lib/catalog-pin.mjs';
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,17 +32,13 @@ const catalog = {
   items,
 };
 
-function sha(obj) {
-  return 'sha256:' + createHash('sha256').update(JSON.stringify(obj)).digest('hex');
-}
-
 writeFileSync(join(dataDir, 'catalog.json'), JSON.stringify(catalog, null, 2) + '\n');
 const stockDoc = JSON.parse(readFileSync(join(dataDir, 'stock.json'), 'utf8'));
 const manifest = {
   generatedAt: new Date().toISOString(),
   files: {
-    'catalog.json': sha(catalog),
-    'stock.json': sha(stockDoc),
+    'catalog.json': jsonPin(catalog),
+    'stock.json': jsonPin(stockDoc),
   },
   itemCount: catalog.itemCount,
   pricing: 'MODELED public midpoint + 10%',

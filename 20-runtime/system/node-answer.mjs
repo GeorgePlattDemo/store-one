@@ -346,26 +346,23 @@ export async function acceptPackage(db, config, body, opts = {}) {
     return stampBinding(projectAnswer(preview, ['accepted=false', 'reason=no-yard-reservation']), binding);
   }
   const release = opts.release || 'local-test';
-  let quoted;
-  try {
-    quoted = execute(db, config, 'manager', { key: randomUUID(), action: 'quote', release, input }, now);
-  } catch (error) {
-    const code = terminal.has(error.message) ? error.message : 'SERVICE_UNSUPPORTED';
-    return stampBinding(refuse(pkg.packageId || pkg.kind, preview.revisionId, { catalogHash: preview.catalogHash, stockHash: preview.stockHash, envelopeHash: preview.envelopeHash }, code, [`participation=${level}`, error.message]), binding);
-  }
-  if (quoted.state !== 'QUOTED') {
-    const code = terminal.has(quoted.issues?.[0]) ? quoted.issues[0] : 'SERVICE_UNSUPPORTED';
-    return stampBinding(refuse(pkg.packageId || pkg.kind, preview.revisionId, { catalogHash: preview.catalogHash, stockHash: preview.stockHash, envelopeHash: preview.envelopeHash }, code, [`participation=${level}`]), binding);
-  }
+  const { catalogHash, stockHash, envelopeHash } = preview;
+  const pins = { catalogHash, stockHash, envelopeHash };
   let accepted;
   try {
+    const quoted = execute(db, config, 'manager', { key: randomUUID(), action: 'quote', release, input }, now);
+    if (quoted.state !== 'QUOTED') {
+      const issue = quoted.issues?.[0];
+      const code = terminal.has(issue) ? issue : 'SERVICE_UNSUPPORTED';
+      return stampBinding(refuse(pkg.packageId || pkg.kind, preview.revisionId, pins, code, [`participation=${level}`]), binding);
+    }
     accepted = execute(db, config, 'manager', {
       key: randomUUID(), action: 'accept', release, id: quoted.id, version: quoted.version,
       scope: quoted.scope, definition: quoted.definition, consent: true,
     }, now);
   } catch (error) {
     const code = terminal.has(error.message) ? error.message : 'SERVICE_UNSUPPORTED';
-    return stampBinding(refuse(pkg.packageId || pkg.kind, preview.revisionId, { catalogHash: preview.catalogHash, stockHash: preview.stockHash, envelopeHash: preview.envelopeHash }, code, [`participation=${level}`, error.message]), binding);
+    return stampBinding(refuse(pkg.packageId || pkg.kind, preview.revisionId, pins, code, [`participation=${level}`, error.message]), binding);
   }
   const slots = accepted.serviceReservation?.remaining || null;
   const saved = db.job(accepted.id);

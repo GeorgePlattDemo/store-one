@@ -3,7 +3,7 @@
  * Prices declared trade services from service-providers-v1.
  * Does not sell boards and does not substitute a material identity.
  */
-import { createHash } from 'node:crypto';
+import { jsonPin } from '../lib/catalog-pin.mjs';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,14 +12,6 @@ import { normalizeQty } from '../lib/job-guards.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
-
-function loadJson(rel) {
-  return JSON.parse(readFileSync(join(root, rel), 'utf8'));
-}
-
-function sha256(obj) {
-  return 'sha256:' + createHash('sha256').update(JSON.stringify(obj)).digest('hex');
-}
 
 export class ServiceProviderAdapter extends StorePort {
   constructor(options = {}) {
@@ -38,13 +30,13 @@ export class ServiceProviderAdapter extends StorePort {
     for (const provider of this.doc.providers) {
       this.capacity[provider.providerId] = { ...provider.capacity };
     }
-    this.catalogHash = sha256(this.doc);
-    this.envelopeHash = sha256(this.envelope);
+    this.catalogHash = jsonPin(this.doc);
+    this.envelopeHash = jsonPin(this.envelope);
     this.rehashStock();
   }
 
   rehashStock() {
-    this.stockHash = sha256({ capacity: this.capacity, contractVersion: this.doc.contractVersion });
+    this.stockHash = jsonPin({ capacity: this.capacity, contractVersion: this.doc.contractVersion });
   }
 
   provider(id) {
