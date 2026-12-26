@@ -45,10 +45,10 @@ const brace = {
   packageId: 'home-1:0',
   kind: 'wood-brace',
   definition: {
-    geometry: { lengthIn: 96, widthIn: 3.5, thicknessIn: 1.5, openingId: null },
+    geometry: { lengthIn: 16, widthIn: 3.5, thicknessIn: 1.5, openingId: null },
     species: 'spf',
     requestedSpecies: 'spf',
-    operations: ['SPOT_ON_LOCATION'],
+    operations: ['MITER_LIMITED', 'SPOT_ON_LOCATION'],
     providerId: null,
     services: [],
   },
