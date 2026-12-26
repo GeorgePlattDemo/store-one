@@ -6,7 +6,7 @@
  *
  * No live OEM API. MODELED prices only. No production authority.
  */
-import { createHash } from 'node:crypto';
+import { jsonPin } from '../lib/catalog-pin.mjs';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,10 +18,6 @@ const root = join(__dirname, '..');
 
 function loadJson(abs) {
   return JSON.parse(readFileSync(abs, 'utf8'));
-}
-
-function sha256Obj(obj) {
-  return 'sha256:' + createHash('sha256').update(JSON.stringify(obj)).digest('hex');
 }
 
 // Legacy quantity-only budgets assume one opening per unit. Explicit allocations
@@ -88,19 +84,19 @@ export class SpecialtyManufacturerAdapter extends StorePort {
     this.envelope = {
       kind: 'specialty-manufacturer-sandbox',
       billingVersion: 'specialty-billing-v1',
-      serviceHash: sha256Obj(this.servicesDoc),
+      serviceHash: jsonPin(this.servicesDoc),
       connectionId: this.connectionId,
       liveApi: false,
       productionAuthority: false,
     };
 
-    this.catalogHash = sha256Obj(this.catalog);
+    this.catalogHash = jsonPin(this.catalog);
     this.rehashStock();
-    this.envelopeHash = sha256Obj(this.envelope);
+    this.envelopeHash = jsonPin(this.envelope);
   }
 
   rehashStock() {
-    this.stockHash = sha256Obj(this.stockTouched
+    this.stockHash = jsonPin(this.stockTouched
       ? {
         connectionId: this.connectionId,
         availability: this.availability,

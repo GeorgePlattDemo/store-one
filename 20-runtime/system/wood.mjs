@@ -29,8 +29,7 @@ export function matchesBraceGeometry(d) {
 
 export async function evaluate(input, { cutOnly = false, selectStock = false } = {}) {
   const { definition, provenance } = input;
-  const { manifest, ...request } = definition;
-  const d = request.demand;
+  const { demand: d, requestType } = definition;
   const store = new Store({ selectStock });
   const base = {
     schema: 'store-one/wood-budget/v1', supplier: 'store-one-reference',
@@ -46,7 +45,7 @@ export async function evaluate(input, { cutOnly = false, selectStock = false } =
     return problem(base, 'UNRESOLVED', 'PROVENANCE_INCOMPLETE',
       'The definition has no matching owner confirmation.', 'Confirm the source, date and complete definition.');
   }
-  if (request.requestType === 'CUT_PACKAGE_V1') {
+  if (requestType === 'CUT_PACKAGE_V1') {
     const result = estimate(definition, selectStock ? select.edition : 'base');
     const { answer } = result;
     if (selectStock) base.manufacturingEdition = { name: select.edition, hash: hash(select) };
@@ -73,7 +72,7 @@ export async function evaluate(input, { cutOnly = false, selectStock = false } =
       'No complete StorePort allocation for this cut package.',
       'Qualify each material and operation before pricing.');
   }
-  if (request.requestType !== 'USER_DEFINED_BOARD_V1' || d?.classId !== 'user_defined_board' || !matchesBraceGeometry(d)) {
+  if (requestType !== 'USER_DEFINED_BOARD_V1' || d?.classId !== 'user_defined_board' || !matchesBraceGeometry(d)) {
     return problem(base, 'REFUSED', 'CAPABILITY_NOT_REGISTERED',
       'This service covers two SPF braces with parallel face miters and centered spots.',
       'Request a separate evaluation for other work.');

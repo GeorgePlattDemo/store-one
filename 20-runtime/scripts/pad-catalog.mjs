@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-import { catalogPin } from '../lib/catalog-pin.mjs';
-import { createHash } from 'node:crypto';
+import { catalogPin, jsonPin } from '../lib/catalog-pin.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -129,11 +128,8 @@ for (const nom of extra.nominals) {
 
 catalog.itemCount = catalog.items.length;
 catalog.generatedAt = new Date().toISOString();
-function sha(o) {
-  return 'sha256:' + createHash('sha256').update(JSON.stringify(o)).digest('hex');
-}
-const ch = sha(catalog);
-const sh = sha(stockDoc);
+const ch = jsonPin(catalog);
+const sh = jsonPin(stockDoc);
 writeFileSync(join(dataDir, 'catalog.json'), JSON.stringify(catalog, null, 2) + '\n');
 writeFileSync(join(dataDir, 'stock.json'), JSON.stringify(stockDoc, null, 2) + '\n');
 writeFileSync(join(dataDir, 'MANIFEST.json'), JSON.stringify({

@@ -4,6 +4,7 @@
  * Reads catalog.csv + stock.csv declared by a yard (or synthetic partner fixture).
  */
 import { createHash } from 'node:crypto';
+import { jsonPin } from '../lib/catalog-pin.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,10 +22,6 @@ function loadJson(rel) {
 
 function sha256Text(text) {
   return 'sha256:' + createHash('sha256').update(text).digest('hex');
-}
-
-function sha256Obj(obj) {
-  return 'sha256:' + createHash('sha256').update(JSON.stringify(obj)).digest('hex');
 }
 
 export function parseCsv(text) {
@@ -96,8 +93,8 @@ export class PartnerCsvAdapter extends StorePort {
 
     this.catalogHash = sha256Text(this.catalogText);
     this.stockHash = sha256Text(this.stockText);
-    this.envelopeHash = sha256Obj(this.envelope);
-    this.serviceRegistryHash = sha256Obj(this.serviceRegistry);
+    this.envelopeHash = jsonPin(this.envelope);
+    this.serviceRegistryHash = jsonPin(this.serviceRegistry);
   }
 
   setOnHand(sku, onHand) {
@@ -112,7 +109,7 @@ export class PartnerCsvAdapter extends StorePort {
       throw error;
     }
     this.stock[sku].onHand = onHand;
-    this.stockHash = sha256Obj(this.stock);
+    this.stockHash = jsonPin(this.stock);
     return this.stockHash;
   }
 
