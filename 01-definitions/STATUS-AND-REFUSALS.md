@@ -1,8 +1,8 @@
 # Status terms and refusal reason codes
 
-This file is the authority for the shared status vocabulary and refusal reason codes used by User-1 and Store One in this campaign. It does not redefine terms already owned by System or Program. Cross-link rather than copy.
+This file is the local campaign profile for the status vocabulary and refusal reason codes used by User-1 and Store One. It records the contract’s labels and meanings; it is not an independent definition authority after the release condition in Rule 5 is met. Cross-link rather than copy.
 
-Full System-level definitions remain in [DEFINITIONS.md](DEFINITIONS.md). Program owns research purpose and evidence. Store owns what it can supply and why it refuses.
+See [Program definitions](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/main/docs/DEFINITIONS.md) for the coordinated definition release. Until the release line `Controlling Program-wide definitions release · STB-DEFINITIONS-2.0` is published on Program main, the existing System vocabulary remains controlling. The [preserved System snapshot](DEFINITIONS.md) retains the source for this campaign. Store owns what it can supply and why it refuses.
 
 ## Shared status vocabulary
 
@@ -35,11 +35,12 @@ A refusal always includes: reason code + human-readable explanation + what would
 | SPOT_NOT_FINISHED_HOLE | Spot operation offered but not a through or finished hole. | Owner accepts the spot as incomplete or changes the requirement. |
 | UNVERIFIED_MEASUREMENT | Measurement not Confirmed and Helper only Interpreted it. | Owner measures and Confirms. |
 
-These codes are the campaign authority. Additional codes may be added only by explicit decision; they must appear in both repositories.
+These are the campaign’s local contract codes. Additional codes require explicit decision and coordination in both repositories; changes to shared meaning must be adopted in the controlling definitions.
 
 ## Cross-links
 
-- Full definitions: [DEFINITIONS.md](DEFINITIONS.md)
+- Program definitions: [DEFINITIONS.md](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/main/docs/DEFINITIONS.md)
+- Preserved System snapshot: [DEFINITIONS.md](DEFINITIONS.md)
 - User-1 narrative: https://github.com/GeorgePlattDemo/user-1/blob/main/NARRATIVE.md
 - Store One narrative: [../NARRATIVE.md](../NARRATIVE.md)
 - User-1 skills library (local guidance for fenced helper only): https://github.com/GeorgePlattDemo/user-1/tree/main/skills
