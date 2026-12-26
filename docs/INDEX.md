@@ -1,30 +1,26 @@
 # Store One document index
 
-This index says which document is current. It does not replace a dated record. Root `README.md` is not the index.
+Program owns research, shared architecture and [Definitions 2.0](../02-governance/README.md). Use the local implementation and verification guides below. Dated records describe their own revisions.
 
 ## Current
 
 | Topic | Document |
 |---|---|
-| Active agent instructions and authority transition | [AGENTS.md](../AGENTS.md) · [governance and source register](../02-governance/README.md) |
+| Active instructions and source register | [AGENTS.md](../AGENTS.md) · [governance and source register](../02-governance/README.md) |
 | Shared vocabulary and local contract labels | [Program definitions](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/main/docs/DEFINITIONS.md) under Rule 5 · [local status and refusal profile](../01-definitions/STATUS-AND-REFUSALS.md) |
 | What the runtime guarantees | [20-runtime/docs/RUNTIME-CONTRACT.md](../20-runtime/docs/RUNTIME-CONTRACT.md) |
 | Contract publish and pin | [20-runtime/docs/CONTRACT-PIN.md](../20-runtime/docs/CONTRACT-PIN.md) |
 | Stock and price data path | [20-runtime/docs/INVENTORY-AUTHORITY.md](../20-runtime/docs/INVENTORY-AUTHORITY.md) and [20-runtime/data/README.md](../20-runtime/data/README.md) |
-| Repos no longer import each other | [04-evidence/SEPARATION-2026-12-24.md](../04-evidence/SEPARATION-2026-12-24.md) |
-| Wood edition after that separation note | [04-evidence/WOOD-ROUTE-2026-12-24.md](../04-evidence/WOOD-ROUTE-2026-12-24.md) |
+| Comparison and reservations | [Validated scopes and limits](../20-runtime/docs/INVENTORY-AUTHORITY.md) |
+| Wood budget | [Yard-selected service](../20-runtime/system/wood-http.mjs) |
 | Accept binding | [04-evidence/ACCEPT-BINDING-2026-12-24.md](../04-evidence/ACCEPT-BINDING-2026-12-24.md) |
 | Stock and capability as data | [04-evidence/STOCK-AS-DATA-2026-12-24.md](../04-evidence/STOCK-AS-DATA-2026-12-24.md) |
 
-## Contract publish and pin
-
-`20-runtime/contracts/CONTRACTS-MANIFEST.json` is contract set `store-contracts-1`. Each listed file is the SHA-256 of its exact bytes. To publish a new set, change the file, recompute the hash, change `contractSet` to a new value, and record the commit. Do not reuse the old set name. User-1 keeps a separate copy and its own `PIN.json`. This repository does not read User-1. The steps are in [CONTRACT-PIN.md](../20-runtime/docs/CONTRACT-PIN.md).
-
-## Stock data path
-
-Inputs are `20-runtime/data/price-seeds.json` and `20-runtime/data/generation-rules.json`. From `20-runtime`, run `node scripts/generate-catalog.mjs`, then `node scripts/pad-catalog.mjs`, then `node admin/admin-cli.mjs pins`. `STORE_DATA` points those three at another directory. `catalogPin` strips `generatedAt` and hashes `JSON.stringify` of the remaining object in file key order. A regeneration that only changes `generatedAt` is not committed. The committed catalog has 258 items. Counts and cents for the manufacturing subset stay in `09-inventory/stock.csv` and `09-inventory/select.json`.
-
 ## Dated records, left as written
+
+Read [separation](../04-evidence/SEPARATION-2026-12-24.md) with the [later wood route](../04-evidence/WOOD-ROUTE-2026-12-24.md). Current comparison rules are above.
+
+[PR 10](https://github.com/GeorgePlattDemo/store-one/pull/10) delivered phases A and C. The campaign reported modeled prices, no deletions and unverified tests and round trip. See [D4-FINAL-REPORT.md](https://github.com/GeorgePlattDemo/user-1/blob/a84e2ad2cb2aeb87593d8e80f052aa1b70f68d1c/D4-FINAL-REPORT.md) and the Store snapshot [D4-FINAL-REPORT.md](https://github.com/GeorgePlattDemo/store-one/blob/eef6eb5185fa0ea7e676a042aafcb1e8eced1c7c/D4-FINAL-REPORT.md).
 
 [04-evidence/STATUS-2026-12-23.md](../04-evidence/STATUS-2026-12-23.md) still describes the wood route and the unbound accept as they were that day. [04-evidence/VERTICAL-SLICE-2.md](../04-evidence/VERTICAL-SLICE-2.md) still says the routes loaded a sibling User-1 module and that `SELECT_PROFILE` or `SYSTEM_ROOT` selected the edition. [04-evidence/CAPABILITY-REGISTRATION-2026-12-23.md](../04-evidence/CAPABILITY-REGISTRATION-2026-12-23.md) is the registration record from that date. Later notes name the pull requests. They do not replace those files.
 
@@ -53,7 +49,3 @@ Same documents, corrected relative path only:
 - `04-evidence/PROJECT-1-CURRENT-DIGITAL-MANUFACTURING-PROOF.md`: `STORE-ZERO-MASTER.md` and `docs/STORE-ZERO-SPECIFICATION.md`
 
 `20-runtime/docs/CONTRACT-PIN.md` no longer says `x-select-profile` selects the wood edition. `20-runtime/data/README.md` no longer says the generated catalog is about 419 SKUs.
-
-## Not removed
-
-Nothing was deleted. The historical `src/` links, the project-1 digital trail links, and the shared copies stay. A later pass can propose a move. It should not do it inside these records.

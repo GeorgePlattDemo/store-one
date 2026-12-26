@@ -1,8 +1,6 @@
 # Status terms and refusal reason codes
 
-This file is the local campaign profile for the status vocabulary and refusal reason codes used by User-1 and Store One. It records the contract’s labels and meanings; it is not an independent definition authority after the release condition in Rule 5 is met. Cross-link rather than copy.
-
-See [Program definitions](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/main/docs/DEFINITIONS.md) for the coordinated definition release. Until the release line `Controlling Program-wide definitions release · STB-DEFINITIONS-2.0` is published on Program main, the existing System vocabulary remains controlling. The [preserved System snapshot](DEFINITIONS.md) retains the source for this campaign. Store owns what it can supply and why it refuses.
+This profile records local status and refusal labels. [Program Definitions 2.0](../02-governance/README.md) governs shared meaning. Each Store determines its capabilities and explains refusals.
 
 ## Shared status vocabulary
 
@@ -43,5 +41,5 @@ These are the campaign’s local contract codes. Additional codes require explic
 - Preserved System snapshot: [DEFINITIONS.md](DEFINITIONS.md)
 - User-1 narrative: https://github.com/GeorgePlattDemo/user-1/blob/main/NARRATIVE.md
 - Store One narrative: [../NARRATIVE.md](../NARRATIVE.md)
-- User-1 skills library (local guidance for fenced helper only): https://github.com/GeorgePlattDemo/user-1/tree/main/skills
-- Skills cross-link note: [../SKILLS-CROSSLINK.md](../SKILLS-CROSSLINK.md)
+
+[User-1 skills](https://github.com/GeorgePlattDemo/user-1/blob/main/skills/README.md) cover interior/exterior design, carpentry/joinery, installers, windows/doors, siding/roofing and wood species. The Helper may propose Interpreted clarifications and explain refusals. It cannot confirm measurements, register capabilities or release work. The yard controls stock, rates and refusals. Original guidance is preserved in [SKILLS-CROSSLINK.md](https://github.com/GeorgePlattDemo/store-one/blob/eef6eb5185fa0ea7e676a042aafcb1e8eced1c7c/SKILLS-CROSSLINK.md).

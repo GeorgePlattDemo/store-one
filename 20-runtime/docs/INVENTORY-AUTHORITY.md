@@ -69,5 +69,14 @@ Changing stock, a modeled price, or the select-profile registration is a data ch
 
 `catalogPin` in `lib/catalog-pin.mjs` removes `generatedAt` and hashes `JSON.stringify` of what remains. That pin follows the key order stored in the file. `calculationHash` in `14-manufacturing-core/core.mjs` sorts object keys before hashing. The two methods are different on purpose. Cleanup does not change either method or the committed pin values.
 
-What stays in code, and why: machine motion, saw and spot geometry, station positions, allowances, search limits, and the router feed defaults. Those are the manufacturing model, not a price list. `productiveHours` stays the `createModel` default (600) because callers already pass it as a utilization argument. The work-package `x-select-profile` header remains a yard-side switch for the separate store-answer route. It does not choose the wood-route edition.
+What stays in code, and why: machine motion, saw and spot geometry, station positions, allowances, search limits, and the router feed defaults. Those are the manufacturing model, not a price list. `productiveHours` stays the `createModel` default (600) because callers already pass it as a utilization argument.
 
+## Comparison and reservation
+
+[Node comparison](../system/node-answer.mjs) supports the two 16-inch SPF construction braces with parallel 30° face miters and centered spots. Acceptance rechecks the disclosed scope and live availability. The selected pine alcove comparison covers a 72 × 7.25 × 0.75-inch specimen and prices one parent only. It cannot reserve an alcove. Unsupported variations require an explicit reason and no allocation. Service referrals consume provider capacity without brace parts.
+
+The yard must configure `woodService=select` for profile comparison. Only then can `x-select-profile: 1` or `SELECT_PROFILE=1` select the registered profile. The separate wood budget uses the yard service directly. [Comparison tests](../tests/comparison.test.mjs) cover refusal and withdrawal. [Stock tests](../tests/stock-as-data.test.mjs) distinguish the editions.
+
+[D-001](../contracts/envelope-v1.json) permits stock through 192 inches, finished lengths 6–144 inches, miters through 45° and spot operations. Base profiling is disabled. [SELECT-1](../contracts/select-profile.json) limits this profile to the declared 120-inch pine parent. The planner independently checks [retained control](../tests/select-allocation.test.mjs). An eight-foot parent can fail even when dimensions fit. Explain [refusals](../../01-definitions/STATUS-AND-REFUSALS.md) without substituting work. Physical admission, inspection and commissioning remain unverified. No physical release.
+
+Historical limits are preserved in [C4-INVENTORY-CAPABILITY.md](https://github.com/GeorgePlattDemo/store-one/blob/eef6eb5185fa0ea7e676a042aafcb1e8eced1c7c/C4-INVENTORY-CAPABILITY.md).
