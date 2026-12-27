@@ -39,7 +39,7 @@ function bounded(input) {
     d.cutPackages.flatMap(g => g.parts).length === 14;
 }
 
-export async function woodBudget(req, send, service) {
+export async function woodBudget(req, send, service, yard) {
   let input;
   try {
     const chunks = [];
@@ -55,7 +55,7 @@ export async function woodBudget(req, send, service) {
       return send(400);
     }
   } catch { return send(400); }
-  const selectStock = service === 'select';
-  const answer = await evaluate(input, { selectStock, cutOnly: service === 'cut-only' && !selectStock });
+  const cutOnly = service === 'cut-only' || yard?.level === 'STOCK_AND_CUT';
+  const answer = await evaluate(input, { selectStock: service === 'select' && !cutOnly, cutOnly, yard });
   return send(200, answer);
 }

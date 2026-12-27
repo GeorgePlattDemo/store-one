@@ -9,7 +9,7 @@ import { client } from '../../25-network/client.mjs';
 import { read, configuration } from '../../22-data-model/domain.mjs';
 import { database } from '../../23-persistence/db.mjs';
 import { initial } from '../../26-inventory/stock.mjs';
-import { acceptPackage } from '../system/node-answer.mjs';
+import { acceptPackage, answerEnvelope } from '../system/node-answer.mjs';
 import { packageApprovalRevision } from '../system/accept-binding.mjs';
 
 const home = read('../21-interoperability/store.json');
@@ -18,34 +18,23 @@ const FUTURE = '2026-12-24T15:15:00.000Z';
 const PAST = '2000-01-01T00:00:00.000Z';
 
 function oracle(pkg) {
-  const geometry = pkg?.definition?.geometry || {};
-  const canonical = {
-    schema: 'work-package-v1',
-    packageId: pkg?.packageId ?? null,
-    kind: pkg?.kind ?? null,
-    definition: {
-      geometry: {
-        lengthIn: geometry.lengthIn ?? null,
-        widthIn: geometry.widthIn ?? null,
-        thicknessIn: geometry.thicknessIn ?? null,
-        openingId: geometry.openingId ?? null,
-      },
-      species: pkg?.definition?.species ?? null,
-      requestedSpecies: pkg?.definition?.requestedSpecies ?? null,
-      operations: Array.isArray(pkg?.definition?.operations) ? [...pkg.definition.operations] : [],
-      providerId: pkg?.definition?.providerId ?? null,
-      services: Array.isArray(pkg?.definition?.services) ? [...pkg.definition.services] : [],
-    },
-  };
-  return createHash('sha256').update(JSON.stringify(canonical)).digest('hex');
+  return createHash('sha256').update(JSON.stringify(pkg)).digest('hex');
+}
+
+const actor = 'a'.repeat(64);
+const options = { actor, now: NOW, release: 'local-test' };
+async function offer(db, config, pkg) {
+  return (await answerEnvelope(db, config, pkg, options)).offers[0];
 }
 
 const brace = {
-  schema: 'work-package-v1',
+  schema: 'work-package-v2', revisionId: 'r1',
   packageId: 'home-1:0',
   kind: 'wood-brace',
   definition: {
     geometry: { lengthIn: 16, widthIn: 3.5, thicknessIn: 1.5, openingId: null },
+    grade: 'construction',
+    machining: { quantity: 2, angle: 30, plane: 'miter-face', ends: 'parallel', datum: 'long-long-outer-edge', spotXIn: 8 },
     species: 'spf',
     requestedSpecies: 'spf',
     operations: ['MITER_LIMITED', 'SPOT_ON_LOCATION'],
@@ -55,7 +44,7 @@ const brace = {
 };
 
 const service = {
-  schema: 'work-package-v1',
+  schema: 'work-package-v2', revisionId: 'r1',
   packageId: 'home-1:svc',
   kind: 'service-referral',
   definition: {
@@ -86,7 +75,7 @@ function yard() {
 
 function bound(pkg, over = {}) {
   return {
-    schema: 'store-accept-v1',
+    schema: 'store-accept-v2', consent: true,
     package: pkg,
     approvalRevision: oracle(pkg),
     previewExpiresAt: FUTURE,
@@ -94,10 +83,10 @@ function bound(pkg, over = {}) {
   };
 }
 
-test('canonical revision matches the disclosed package and ignores measurements', () => {
+test('canonical revision binds every wire field, including accidentally added fields', () => {
   assert.equal(packageApprovalRevision(brace), oracle(brace));
   const withMeasurement = { ...brace, measurements: [{ name: 'length', value: 96 }] };
-  assert.equal(packageApprovalRevision(withMeasurement), oracle(brace));
+  assert.notEqual(packageApprovalRevision(withMeasurement), oracle(brace));
   const changed = { ...brace, definition: { ...brace.definition, species: 'pine' } };
   assert.notEqual(oracle(changed), oracle(brace));
 });
@@ -105,7 +94,7 @@ test('canonical revision matches the disclosed package and ignores measurements'
 test('a correct revision and a future expiry reserves the brace once', async () => {
   const { config, db } = yard();
   const before = occupancy(db);
-  const receipt = await acceptPackage(db, config, bound(brace), { now: NOW, release: 'local-test' });
+  const receipt = await acceptPackage(db, config, bound(brace, { offer: await offer(db, config, brace) }), options);
   assert.equal(receipt.status, 'SUPPORTABLE');
   assert.equal(receipt.priceBasis, 'MODELED');
   assert.equal(receipt.totalUsd, 14.31);
@@ -124,7 +113,7 @@ test('a correct revision and a future expiry reserves the brace once', async () 
 
 test('missing, wrong, and expired bindings reserve nothing', async () => {
   const cases = [
-    ['missing', { schema: 'store-accept-v1', package: brace }, 'PREVIEW_BINDING_MISSING'],
+    ['missing', { schema: 'store-accept-v2', consent: true, package: brace }, 'PREVIEW_BINDING_MISSING'],
     ['legacy package only', { package: brace }, 'PREVIEW_BINDING_MISSING'],
     ['made-up names from the observed post', {
       package: brace, previewRevision: 'made-up', previewExpiresAt: PAST,
@@ -157,9 +146,9 @@ test('a bound service accept decrements capacity and a refused one does not', as
   assert.equal(refused.refuseCode, 'PREVIEW_EXPIRED');
   assert.equal(occupancy(db), before);
   const receipt = await acceptPackage(db, config, {
-    ...bound(service),
+    ...bound(service), offer: await offer(db, config, service),
     previewTokenDigest: 'b'.repeat(64),
-  }, { now: NOW, release: 'local-test' });
+  }, options);
   assert.equal(receipt.status, 'SUPPORTABLE');
   assert.equal(receipt.totalUsd, 85);
   assert.equal(receipt.approvalRevision, oracle(service));
@@ -190,7 +179,7 @@ test('the HTTP accept route uses the same binding', async (t) => {
   const manager = client(app.base, home.location, app.keys.manager, release);
   const post = (body) => fetch(app.base + '/v1/store-accept', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', authorization: 'Bearer ' + actor },
     body: JSON.stringify(body),
   }).then((response) => response.json());
   const view = () => manager('/v1/yard');
@@ -207,7 +196,11 @@ test('the HTTP accept route uses the same binding', async (t) => {
   assert.equal(refused.refuseCode, 'PREVIEW_BINDING_MISSING');
   assert.equal(await mark(), before);
   const liveExpiry = new Date(Date.now() + 10 * 60 * 1000).toISOString();
-  const receipt = await post(bound(brace, { previewExpiresAt: liveExpiry }));
+  const comparison = await fetch(app.base + '/v1/store-answer', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', authorization: 'Bearer ' + actor },
+    body: JSON.stringify(brace),
+  }).then(r => r.json());
+  const receipt = await post(bound(brace, { offer: comparison.offers[0], previewExpiresAt: liveExpiry }));
   assert.equal(receipt.status, 'SUPPORTABLE');
   assert.equal(receipt.approvalRevision, oracle(brace));
   assert.equal(receipt.previewExpiresAt, liveExpiry);

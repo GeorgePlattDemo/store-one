@@ -76,17 +76,16 @@ All unit prices in generated data and specialty sandbox are **MODELED**. See `do
 
 `lib/assert-answer.mjs` checks `store-answer-v1` required fields, hash format, and status-specific requirements without a schema dependency.
 
-## Accept binding
+## StorePort v2 · owner selection
 
-`POST /v1/store-accept` takes [store-accept-v1.schema.json](../contracts/store-accept-v1.schema.json). The package is the disclosed work package only. `approvalRevision` is `packageApprovalRevision` in `system/accept-binding.mjs`: SHA-256 of the JSON text of that package with this key order, and with missing geometry, species, operations, provider and services filled as null or an empty list.
+Each configured node has a distinct endpoint, identity and yard database. The bearer is scoped to the owner and yard in this modeled exercise. It does not authenticate a real business.
 
-`lengthIn`, `widthIn`, `thicknessIn`, `openingId`, `species`, `requestedSpecies`, `operations`, `providerId`, `services`.
+1. POST `authorized-work-v2` to `/v1/store-answer`. Each `work-package-v2` contains a package ID, revision ID, kind and disclosed definition including material, grade, geometry, machining, operations and requested services. Withhold the home record and private measurement history.
+2. The node reply declares `StorePort-v2`, node ID and one SHA-256 digest per package in order, over the exact UTF-8 JSON serialization. Each existing `store-answer-v1` refers to the corresponding job and revision. Keep each yard’s price, evidence and refusals separate. Only a returned `store-offer-v2` can be accepted.
+3. POST `store-accept-v2` to `/v1/store-accept` with the original package, its digest as `approvalRevision`, `previewExpiresAt`, the entire offer and explicit consent. The yard checks identity, publication, terms, price, current availability, registration and both expiries. Any change requires a fresh decision.
+4. The offer ID identifies one atomic reservation and receipt. Exact repeats retrieve the receipt. A retry with `lookupOnly: true` cannot create a reservation. The receipt echoes the offer and approval, identifies the reserved job and retains `physicalRelease: false`.
 
-Measurements and any other home fact are not part of the hash. A revision that does not equal that hash is `PREVIEW_REVISION_MISMATCH`. A missing revision, an unreadable expiry, or a preview-token digest that is not 64 lowercase hex characters is `PREVIEW_BINDING_MISSING`. An expiry equal to the yard clock, or earlier, is `PREVIEW_EXPIRED`. Those three refusals do not quote and do not reserve. Stock allocation and service capacity stay as they were.
-
-A valid binding does not override the yard. `OFF` and `QUOTE_ONLY` still return `ADMIN_HOLD` and reserve nothing. The yard still decides. On a reserved receipt, and on that administrative hold, the response echoes `approvalRevision` and `previewExpiresAt`. A supplied `previewTokenDigest` is echoed and is not checked against a token. The yard does not hold the owner's preview token. `revisionId` stays the yard's own `r1`. `physicalRelease` stays false.
-
-User-1 at `0924870aea83795ed1456f10f8ce0c14d40b34d2` posts `{ package }` from `server.mjs` and computes a different hash in `04-home/disclosure.mjs`, `approvalRevision`, over the full definition and measurements. That call is now refused. No Store One caller depended on the unbound accept. The manifest that pins this contract set is a later step and is not in this change.
+The [v1 acceptance schema](../contracts/store-accept-v1.schema.json) belongs to the historical contract set. A v1 request cannot reserve stock. The independent budget and the frozen System bridge remain separate evidence.
 
 ## Contract set, 24 December 2026
 

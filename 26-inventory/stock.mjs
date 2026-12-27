@@ -7,11 +7,12 @@ const defaultTerms = JSON.parse(readFileSync(new URL('./default-terms.json', imp
 export function initial(c, now) {
   const rows = catalog().offerings;
   if (c.stock === 'empty') for (const r of rows) { r.onHand = 0; r.allocated = 0; }
-  return {
+  const settings = {
     version: 1, rows, stockAt: now, seconds: c.laborMinutes * 60, deliveryCents: c.deliveryCents, courier: c.courierEnabled,
     participationLevel: 'FULL_CELL', serviceCapacity: defaultServiceCapacity(),
     terms: { ...defaultTerms }, prior: null,
   };
+  return c.publication ? publication(settings, c.publication) : settings;
 }
 export function publication(s, changes) {
   exact(changes, ['stock', 'terms', 'courier', 'deliveryCents', 'restore', 'participationLevel', 'liveStock', 'serviceCapacity']);

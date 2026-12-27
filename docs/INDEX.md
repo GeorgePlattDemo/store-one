@@ -28,7 +28,7 @@ Read [separation](../04-evidence/SEPARATION-2026-12-24.md) with the [later wood 
 
 ## Preserved shared source copies
 
-These historical files matched the User-1 source copies byte for byte at this edition. They remain unchanged in this migration. Links inside them retain their source context. They are not independent shared-definition authorities after the coordinated Program release. The active route and exact source identities are in the [governance register](../02-governance/README.md).
+These historical files matched the User-1 source copies byte for byte at this edition. They remain unchanged in this migration. Links inside them retain their source context. They are not independent shared-definition authorities. The active route and exact source identities are in the [governance register](../02-governance/README.md).
 
 | This repository | User-1 |
 |---|---|

@@ -13,7 +13,7 @@ export const scenarios={
 };
 export const modes=['B01','E01','E07','B08'];
 export function configuration(c){
-  exact(c,['location','name','stock','origin','laborMinutes','deliveryCents','courierEnabled','minutesValid','inventoryHours','woodService']);
+  exact(c,['location','name','stock','origin','laborMinutes','deliveryCents','courierEnabled','minutesValid','inventoryHours','woodService','publication']);
   check(/^[A-Z][A-Z0-9-]{1,30}$/.test(c.location)&&typeof c.name==='string'&&typeof c.origin==='string'&&
     ['section09','empty'].includes(c.stock)&&integer(c.laborMinutes,1440)&&integer(c.deliveryCents)&&
     typeof c.courierEnabled==='boolean'&&integer(c.minutesValid,1440)&&c.minutesValid>0&&integer(c.inventoryHours,720)&&c.inventoryHours>0&&
