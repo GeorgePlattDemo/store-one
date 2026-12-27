@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {protocol,configuration,check,scenarios,read} from '../22-data-model/domain.mjs';
 import {database} from '../23-persistence/db.mjs';
 import {sessions} from '../24-permissions/access.mjs';
-import {initial} from '../26-inventory/stock.mjs';
+import {initial,inventory} from '../26-inventory/stock.mjs';
 import {snapshot,execute} from './workflow.mjs';
 import {answerEnvelope,acceptPackage,nodeStatus} from '../20-runtime/system/node-answer.mjs';
 import {createHash} from 'node:crypto';
@@ -57,7 +57,11 @@ export async function launch(config,path,port=0,extras={}){
           const {woodBudget}=await import('../20-runtime/system/wood-http.mjs');
           const proxy={headers:req.headers,async *[Symbol.asyncIterator](){yield raw}};
           const woodService=c.woodService==='select'||c.woodService==='cut-only'?c.woodService:'base';
-          return woodBudget(proxy,(status,data)=>send(status,data??{}),woodService);
+          const settings=db.settings();
+          return woodBudget(proxy,(status,data)=>send(status,data??{}),woodService,{
+            nodeId:extras.nodeId||c.location, level:settings.participationLevel,
+            empty:c.stock==='empty', inventory:inventory(settings,c,Date.now()),
+          });
         }
         if(route==='/v1/home-1/window-budget'){
           const {quoteWindow}=await import('../20-runtime/system/window-http.mjs');
@@ -67,7 +71,9 @@ export async function launch(config,path,port=0,extras={}){
           return send(200,receipt);
         }
         let body;try{body=JSON.parse(raw.toString())}catch{return send(400,{error:'INVALID_JSON'})}
-        const opts={specialty:extras.specialty||null,nodeId:extras.nodeId||c.location,selectProfile,release};
+        const opts={specialty:extras.specialty||null,nodeId:extras.nodeId||c.location,selectProfile,release,
+          actor:/^Bearer [a-f0-9]{64}$/.test(req.headers.authorization||'')
+            ?createHash('sha256').update(req.headers.authorization).digest('hex'):null};
         if(route==='/v1/store-accept')return send(200,await acceptPackage(db,c,body,opts));
         return send(200,await answerEnvelope(db,c,body,opts));
       }

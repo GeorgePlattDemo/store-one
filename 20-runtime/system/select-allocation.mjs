@@ -7,6 +7,15 @@ import { SystemStoreConsumer } from './store-consumer.mjs';
 const profile = 'MILL_LONGITUDINAL_PROFILE';
 const cents = usd => Math.round(usd * 100);
 
+export function profileEligible(reg) {
+  const model = createModel().dimensional.router;
+  return reg?.registered === true && reg.edition === select.edition && reg.physicalRelease === false &&
+      reg.toolDiameterIn === model.diameterIn && reg.passDepthIn === model.axialPassDepthIn &&
+      reg.feedInPerMin === model.longitudinalFeedInPerMin &&
+      Number.isFinite(reg.maxRemovalIn) && Number.isFinite(reg.maxFeatureLengthIn) &&
+      reg.maxRemovalIn <= model.maxRadialRemovalPerSideIn && reg.maxFeatureLengthIn <= model.maxProfileLengthIn;
+}
+
 export async function allocate(base, store, definition, { answer: plan, audit }) {
   const hold = (code, explanation, receipt) => ({
     ...base, status: receipt?.status ?? 'REFUSED', code, explanation,
@@ -18,12 +27,7 @@ export async function allocate(base, store, definition, { answer: plan, audit })
   const missing = reason => hold('INVENTORY_INSUFFICIENT', reason);
   const { cutPackages, itemLines } = definition.demand;
   const reg = store.envelope.operations[profile];
-  const model = createModel().dimensional.router;
-  if (!reg?.registered || reg.edition !== select.edition || reg.physicalRelease !== false ||
-      reg.toolDiameterIn !== model.diameterIn || reg.passDepthIn !== model.axialPassDepthIn ||
-      reg.feedInPerMin !== model.longitudinalFeedInPerMin ||
-      !Number.isFinite(reg.maxRemovalIn) || !Number.isFinite(reg.maxFeatureLengthIn) ||
-      reg.maxRemovalIn > model.maxRadialRemovalPerSideIn || reg.maxFeatureLengthIn > model.maxProfileLengthIn)
+  if (!profileEligible(reg))
     return unsupported('Longitudinal profiling is outside this modeled edition.');
   if (plan.physicalRelease !== false || plan.model.measured !== false || !audit || audit.sawCents !== 0 ||
       !Number.isSafeInteger(audit.hourlyCents) || !plan.optimization.searchComplete)

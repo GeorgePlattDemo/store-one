@@ -270,6 +270,14 @@ test('the yard wood service, not the requester, chooses the select edition', asy
   assert.equal(cherry.budget, undefined);
   const brace = await postWood(selected.base, { kind: 'braces', lengthIn: 16 });
   assert.equal(brace.budget.totalCents, 1085);
+  assert.equal(brace.nodeId, 'YARD-FULL');
+  for (const publication of [{ participationLevel: 'OFF' }, { liveStock: { sku: 'SPF-2X4-8', onHand: 0 } }]) {
+    const yard = await launch({ ...home, publication }, ':memory:');
+    t.after(() => yard.close());
+    const denied = await postWood(yard.base, { kind: 'braces', lengthIn: 16 });
+    assert.ok(['REFUSED','UNAVAILABLE'].includes(denied.status));
+    assert.equal(denied.budget, undefined);
+  }
   const refused = await postWood(plain.base, { kind: 'alcove', topIn: 65, species: 'pine' });
   assert.notEqual(refused.status, 'SUPPORTABLE');
   assert.equal(refused.budget, undefined);

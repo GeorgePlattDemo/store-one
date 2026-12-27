@@ -15,6 +15,7 @@ export function database(file,profile,initial){
     CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, state TEXT, data TEXT, updated INTEGER);
     CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY, job TEXT, data TEXT);
     CREATE INDEX IF NOT EXISTS by_job ON events(job,seq);
+    CREATE TABLE IF NOT EXISTS offers(id TEXT PRIMARY KEY, actor TEXT NOT NULL, data TEXT NOT NULL, receipt TEXT);
     CREATE TABLE IF NOT EXISTS retries(id TEXT PRIMARY KEY,digest TEXT,result TEXT);
     CREATE TABLE IF NOT EXISTS revisions(id TEXT PRIMARY KEY, seq INTEGER, digest TEXT, job TEXT);`);
   db.prepare("INSERT OR IGNORE INTO settings VALUES(1,?,?)").run(JSON.stringify(profile),JSON.stringify(initial));
@@ -66,6 +67,7 @@ export function database(file,profile,initial){
       return {providerId,serviceId,...slot,version:s.version};
     },
     transaction(fn){
+      if (db.isTransaction) return fn(); // Join the atomic offer decision.
       db.exec('BEGIN IMMEDIATE');
       try{const result=fn();db.exec('COMMIT');return result}
       catch(e){db.exec('ROLLBACK');throw e}

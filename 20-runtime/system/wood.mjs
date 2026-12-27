@@ -27,12 +27,21 @@ export function matchesBraceGeometry(d) {
         locationRule: 'CENTERED_ON_PART', acrossWidthRule: 'CENTERED_ON_WIDE_FACE' }));
 }
 
-export async function evaluate(input, { cutOnly = false, selectStock = false } = {}) {
+export function braceEligibility(d, { operations, limits }) {
+  if (!matchesBraceGeometry(d) || !operations[miter]?.registered) return 'CAPABILITY_NOT_REGISTERED';
+  if (d.sawAngleDeg > operations[miter].maxAngleDeg ||
+      d.parts.some(p => p.lengthIn < limits.minFinishedLengthIn || p.lengthIn > limits.maxFinishedLengthIn))
+    return 'DIMENSION_OUT_OF_ENVELOPE';
+  return operations[spot]?.registered ? 'FULL' : 'CUT_ONLY';
+}
+
+export async function evaluate(input, { cutOnly = false, selectStock = false, yard } = {}) {
   const { definition, provenance } = input;
   const { demand: d, requestType } = definition;
   const store = new Store({ selectStock });
   const base = {
     schema: 'store-one/wood-budget/v1', supplier: 'store-one-reference',
+    ...(yard ? { nodeId: yard.nodeId, publication: yard.inventory.clock } : {}),
     priceBasis: 'MODELED', simulated: true, physicalRelease: false,
     jobId: d.configurationId, revision: d.configurationVersion, requestHash: hash(input),
     pins: await store.getPins(), evaluatedAt: new Date().toISOString(),
@@ -45,6 +54,10 @@ export async function evaluate(input, { cutOnly = false, selectStock = false } =
     return problem(base, 'UNRESOLVED', 'PROVENANCE_INCOMPLETE',
       'The definition has no matching owner confirmation.', 'Confirm the source, date and complete definition.');
   }
+  if (yard && ['OFF','SERVICE_PROVIDER'].includes(yard.level))
+    return problem(base, 'REFUSED', 'CAPABILITY_NOT_REGISTERED', 'Wood service is disabled.', 'Choose another yard.');
+  if (yard?.empty)
+    return problem(base, 'UNAVAILABLE', 'INVENTORY_INSUFFICIENT', 'The yard has no stock.', 'Request a new budget.');
   if (requestType === 'CUT_PACKAGE_V1') {
     const result = estimate(definition, selectStock ? select.edition : 'base');
     const { answer } = result;
@@ -72,25 +85,21 @@ export async function evaluate(input, { cutOnly = false, selectStock = false } =
       'No complete StorePort allocation for this cut package.',
       'Qualify each material and operation before pricing.');
   }
-  if (requestType !== 'USER_DEFINED_BOARD_V1' || d?.classId !== 'user_defined_board' || !matchesBraceGeometry(d)) {
+  const eligibility = requestType === 'USER_DEFINED_BOARD_V1' && d?.classId === 'user_defined_board'
+    ? braceEligibility(d, store.envelope) : 'CAPABILITY_NOT_REGISTERED';
+  if (eligibility === 'CAPABILITY_NOT_REGISTERED') {
     return problem(base, 'REFUSED', 'CAPABILITY_NOT_REGISTERED',
       'This service covers two SPF braces with parallel face miters and centered spots.',
       'Request a separate evaluation for other work.');
   }
-  const { operations, limits } = store.envelope;
-  if (!operations[miter]?.registered) {
-    return problem(base, 'REFUSED', 'CAPABILITY_NOT_REGISTERED',
-      'The required operations are not all registered.', 'Choose a yard with the required operations.');
-  }
-  if (d.sawAngleDeg > operations[miter].maxAngleDeg ||
-      d.parts.some(p => p.lengthIn < limits.minFinishedLengthIn || p.lengthIn > limits.maxFinishedLengthIn)) {
+  if (eligibility === 'DIMENSION_OUT_OF_ENVELOPE') {
     return problem(base, 'REFUSED', 'DIMENSION_OUT_OF_ENVELOPE',
       'Finished length or miter exceeds the declared D-001 limits.', 'Review the angle and finished lengths.');
   }
-  if (cutOnly || !operations[spot]?.registered) {
+  if (cutOnly || eligibility === 'CUT_ONLY') {
     // Validate the complete original before making a separately scoped offer.
     const full = estimate(definition);
-    if (!full.answer.complete) return price(base, store, definition);
+    if (!full.answer.complete) return price(base, store, definition, yard);
     const proposed = structuredClone(definition);
     const unfinished = proposed.demand.parts.map(part => ({
       partId: part.partId, feature: part.features[0], responsible: 'Customer',
@@ -100,7 +109,7 @@ export async function evaluate(input, { cutOnly = false, selectStock = false } =
     proposed.demand.declaredSpotCount = 0;
     proposed.demand.requiredOps = [miter];
     proposed.manifest.featureIds = [];
-    const offer = await price(base, store, proposed);
+    const offer = await price(base, store, proposed, yard);
     if (offer.status !== 'SUPPORTABLE') return offer;
     return { ...offer, status: 'PARTIAL_OFFER', proposed, unfinished,
       code: 'PARTIAL_OFFER_REQUIRES_AGREEMENT',
@@ -108,10 +117,10 @@ export async function evaluate(input, { cutOnly = false, selectStock = false } =
       remedy: 'Agree to both outstanding spots or decline the offer.',
       limitations: ['No spots included. No physical release or reservation.'] };
   }
-  return price(base, store, definition);
+  return price(base, store, definition, yard);
 }
 
-async function price(base, store, definition) {
+async function price(base, store, definition, yard) {
   const { answer: a, audit } = estimate(definition);
   if (!a.complete) {
     const code = a.status === 'UNAVAILABLE' || a.reasonCodes.includes('NO_MATCHING_BOARD_OFFERING')
@@ -122,6 +131,11 @@ async function price(base, store, definition) {
       'Check the listed machine constraints, manifest and available stock.', { manufacturing: a });
   }
   const stock = a.selectedStock[0];
+  // The yard must also cover the exact parent. The separate budget keeps its own rates.
+  if (yard && !yard.inventory.offerings.some(r => r.storeSku === stock.storeSku &&
+      r.offered && r.onHand - r.allocated >= stock.qty))
+    return problem(base, 'UNAVAILABLE', 'INVENTORY_INSUFFICIENT',
+      'The selected parent is unavailable at this yard.', 'Refresh the yard stock and request another budget.');
   const { limits } = store.envelope;
   const ops = definition.demand.requiredOps;
   const match = bridge.entries.find(e => e.manufacturingSku === stock.storeSku)?.runtimeMatch;

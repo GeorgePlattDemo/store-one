@@ -6,7 +6,8 @@ import { scenarios } from '../../22-data-model/domain.mjs';
 import { quote } from '../../34-commercial/quote.mjs';
 import { execute } from '../../36-api/workflow.mjs';
 import { isDeepStrictEqual as same } from 'node:util';
-import { matchesBraceGeometry } from './wood.mjs';
+import { profileEligible } from './select-allocation.mjs';
+import { braceEligibility } from './wood.mjs';
 import { levelOf } from './participation.mjs';
 import { packageApprovalRevision, readAcceptBinding } from './accept-binding.mjs';
 import { StoreOneAdapter } from '../adapters/store-one-adapter.mjs';
@@ -20,9 +21,9 @@ const terminal = new Set(['ADMIN_HOLD', 'OPERATION_NOT_REGISTERED', 'SERVICE_UNS
 
 function packagesOf(body) {
   if (!body || typeof body !== 'object') return [];
-  if (body.schema === 'work-package-v1') return [body];
+  if (['work-package-v1','work-package-v2'].includes(body.schema)) return [body];
   if (Array.isArray(body.packages)) return body.packages;
-  if (body.package?.schema === 'work-package-v1') return [body.package];
+  if (['work-package-v1','work-package-v2'].includes(body.package?.schema)) return [body.package];
   return [];
 }
 
@@ -97,7 +98,7 @@ function dollars(cents) {
 
 // The yard project sequence is separate from the customer's disclosed revision.
 function revisionOf(pkg) {
-  if (!['wood-brace', 'wood-alcove', 'service-referral'].includes(pkg?.kind)) return 'r1';
+  if (!pkg) return 'r1';
   return String(pkg.revisionId ?? pkg.revision ?? packageApprovalRevision(pkg));
 }
 
@@ -106,12 +107,12 @@ function revisionOf(pkg) {
 function scopeIssue(pkg, lumber) {
   const d = pkg.definition;
   const brace = pkg.kind === 'wood-brace';
-  const demand = scenarios.brace.demand;
+  const demand = brace ? braceInquiry(pkg).demand : null;
   const expected = brace
     ? { lengthIn: demand.parts[0].lengthIn, widthIn: 3.5, thicknessIn: 1.5 }
     : { lengthIn: 72, widthIn: profile.stockWidthIn, thicknessIn: profile.stockThicknessIn };
   const ops = brace ? demand.requiredOps : ['CROSSCUT', 'SPOT_ON_LOCATION', 'MILL_LONGITUDINAL_PROFILE'];
-  if (pkg.schema !== 'work-package-v1' || typeof pkg.packageId !== 'string' || !pkg.packageId.trim() ||
+  if (!['work-package-v1','work-package-v2'].includes(pkg.schema) || typeof pkg.packageId !== 'string' || !pkg.packageId.trim() ||
       !d.species || !d.requestedSpecies || !Array.isArray(d.operations) || !d.operations.length ||
       !Object.keys(expected).every(k => Number.isFinite(d.geometry?.[k]) && d.geometry[k] > 0))
     return ['MISSING_REQUIRED_FACT', 'identity/material/dimensions/operations'];
@@ -123,11 +124,18 @@ function scopeIssue(pkg, lumber) {
   if (!same(d.operations, ops)) return ['SERVICE_UNSUPPORTED', 'operation scope mismatch'];
   if (!same({ openingId: null, ...d.geometry }, { openingId: null, ...expected }))
     return ['SERVICE_UNSUPPORTED', 'geometry outside comparison scope'];
-  if (brace && (!matchesBraceGeometry(demand) || demand.sawAngleDeg !== 30 || demand.endRelation !== 'parallel'))
+  if (brace && braceEligibility(demand, lumber.envelope) !== 'FULL')
     return ['SERVICE_UNSUPPORTED', 'brace geometry mismatch'];
+  if (pkg.schema === 'work-package-v2') {
+    const features = brace ? { quantity: demand.parts.length, angle: demand.sawAngleDeg, plane: demand.cutPlane,
+      ends: demand.endRelation, datum: demand.lengthDatum, spotXIn: demand.parts[0].features[0].xIn }
+      : { mode: 'PARENT_FAR_EDGE_ONLY', removalIn: 0.5, pathLengthIn: 44, totalDepthIn: 0.75 };
+    if (!same(d.machining, features) || d.grade !== gradeFor(d.species))
+      return ['SERVICE_UNSUPPORTED', 'machining or grade outside scope'];
+  }
   if (pkg.unresolved != null && !same(pkg.unresolved, [])) return ['MISSING_REQUIRED_FACT', 'unresolved facts'];
   if (Object.keys(pkg).some(k => !['schema','packageId','kind','definition','revisionId','revision','unresolved'].includes(k)) ||
-      Object.keys(d).some(k => !['geometry','species','requestedSpecies','grade','operations','providerId','services'].includes(k)) ||
+      Object.keys(d).some(k => !(pkg.schema === 'work-package-v2' && k === 'machining') && !['geometry','species','requestedSpecies','grade','operations','providerId','services'].includes(k)) ||
       d.providerId != null || ('services' in d && !same(d.services, [])) ||
       (pkg.revisionId != null && pkg.revision != null && pkg.revisionId !== pkg.revision) ||
       [pkg.revisionId, pkg.revision].some(r => r !== undefined &&
@@ -167,10 +175,15 @@ export async function answerPackage(db, config, pkg, opts = {}) {
   const pin = await pinsOf(lumber);
   const notes = [`participation=${level}`];
   if (level === 'OFF') return refuse(jobId, revisionId, pin, 'ADMIN_HOLD', notes);
+  if (pkg?.schema === 'work-package-v2' && (typeof pkg.packageId !== 'string' || !pkg.packageId.trim() || typeof pkg.revisionId !== 'string' ||
+      !pkg.revisionId.trim() || Object.keys(pkg).some(k => !['schema','packageId','kind','revisionId','definition'].includes(k))))
+    return refuse(jobId, revisionId, pin, 'MISSING_REQUIRED_FACT', notes);
   if (!pkg?.definition) return refuse(jobId, revisionId, pin, 'MISSING_REQUIRED_FACT', [...notes, 'definition']);
 
   if (pkg.kind === 'wood-brace' || pkg.kind === 'wood-alcove') {
     const d = pkg.definition;
+    if (config.stock === 'empty' && pkg.kind === 'wood-alcove')
+      return refuse(jobId, revisionId, pin, 'STOCK_UNAVAILABLE', notes);
     const brace = pkg.kind === 'wood-brace';
     if (!brace) notes.push(selectOn ? 'routing=select-profile' : 'routing=reference-cell');
     if (level === 'SERVICE_PROVIDER') return refuse(jobId, revisionId, pin, 'SERVICE_UNSUPPORTED', [...notes, 'substitution=refused']);
@@ -197,10 +210,12 @@ export async function answerPackage(db, config, pkg, opts = {}) {
       }
       return answer;
     }
+    if (!profileEligible(lumber.envelope.operations.MILL_LONGITUDINAL_PROFILE))
+      return refuse(jobId, revisionId, pin, 'OPERATION_NOT_REGISTERED', notes);
     const parent = await lumber.evaluate({
       jobId, revisionId, sku: profile.sku, materialFamily: d.species, grade: gradeFor(d.species),
       nominal: nominalOf(d.geometry), lengthIn: d.geometry.lengthIn, qty: 1, operations: d.operations,
-      parentProfiles: [{ mode: 'PARENT_FAR_EDGE_ONLY', removalIn: 0.5, pathLengthIn: 44, totalDepthIn: 0.75 }],
+      parentProfiles: [d.machining ?? { mode: 'PARENT_FAR_EDGE_ONLY', removalIn: 0.5, pathLengthIn: 44, totalDepthIn: 0.75 }],
     });
     return projectAnswer(parent, [...notes, 'scope=one select pine parent, far edge 0.5 x 44 x 0.75 in',
       'acceptance=blocked', 'sku=' + profile.sku]);
@@ -210,7 +225,14 @@ export async function answerPackage(db, config, pkg, opts = {}) {
     if (level === 'SERVICE_PROVIDER') {
       return refuse(jobId, revisionId, pin, 'SERVICE_UNSUPPORTED', [...notes, 'substitution=refused', `requested=${pkg.definition.species}`]);
     }
-    const ops = pkg.definition.operations || [];
+    if (config.stock === 'empty') return refuse(jobId, revisionId, pin, 'STOCK_UNAVAILABLE', notes);
+    const d = pkg.definition;
+    if (pkg.schema === 'work-package-v2' && (!d.species || d.species !== d.requestedSpecies ||
+        (d.grade != null && d.grade !== gradeFor(d.species)) || !nominalOf(d.geometry || {}) ||
+        !Number.isFinite(d.geometry?.lengthIn) || d.geometry.lengthIn <= 0 ||
+        !Array.isArray(d.operations) || !d.operations.length || d.machining || d.services?.length))
+      return refuse(jobId, revisionId, pin, 'SERVICE_UNSUPPORTED', notes);
+    const ops = d.operations || [];
     if (level === 'STOCK_AND_CUT' && ops.some((op) => !CUTS.has(op))) {
       return refuse(jobId, revisionId, pin, 'OPERATION_NOT_REGISTERED', [...notes, `op=${ops.find((op) => !CUTS.has(op))}`]);
     }
@@ -227,6 +249,13 @@ export async function answerPackage(db, config, pkg, opts = {}) {
   }
 
   if (pkg.kind === 'window' || pkg.kind === 'door') {
+    const d = pkg.definition;
+    const window = pkg.kind === 'window';
+    if (pkg.schema === 'work-package-v2' && (!(window ? /^W-0(0[1-9]|1[0-4])$/ : /^D-001$/).test(d.geometry?.openingId) ||
+        Object.entries(d.geometry).some(([k,v]) => k !== 'openingId' && v != null) ||
+        d.operations?.length || d.species || d.requestedSpecies || d.machining || d.grade ||
+        d.providerId !== 'gate-city-install' || !same(d.services, [window ? 'WINDOW_INSTALL' : 'DOOR_INSTALL'])))
+      return refuse(jobId, revisionId, pin, 'SPECIALTY_SCOPE_INVALID', notes);
     if (opts.specialty) {
       const specialty = new SpecialtyManufacturerAdapter({ connectionId: opts.specialty });
       const spin = await pinsOf(specialty);
@@ -250,12 +279,14 @@ export async function answerPackage(db, config, pkg, opts = {}) {
     return refuse(jobId, revisionId, pin, 'PRODUCT_FAMILY_UNKNOWN', notes);
   }
 
-  if (pkg.kind === 'service-referral' || pkg.definition.providerId) {
+  if (pkg.kind === 'service-referral') {
     if (level !== 'SERVICE_PROVIDER') return refuse(jobId, revisionId, pin, 'SERVICE_UNSUPPORTED', [...notes, 'not-a-service-node']);
     const d = pkg.definition;
-    if (d.species || d.requestedSpecies || d.grade || ('operations' in d && !same(d.operations, [])) ||
-        Object.keys(d).some(k => !['geometry','species','requestedSpecies','operations','providerId','services'].includes(k)) ||
-        Object.values(d.geometry || {}).some(v => v != null) || !Array.isArray(d.services) || !d.services.length)
+    if (d.species != null || d.requestedSpecies != null || d.grade != null || d.machining != null || ('operations' in d && !same(d.operations, [])) ||
+        Object.keys(d).some(k => !['geometry','species','requestedSpecies','operations','providerId','services','grade','machining'].includes(k)) ||
+        Object.values(d.geometry || {}).some(v => v != null) || !Array.isArray(d.services) || !d.services.length ||
+        !/^[a-z0-9-]{1,40}$/.test(d.providerId || '') || new Set(d.services).size !== d.services.length ||
+        d.services.some(id => typeof id !== 'string' || !/^[A-Z0-9_]{1,40}$/.test(id)))
       return refuse(jobId, revisionId, pin, 'SERVICE_UNSUPPORTED', [...notes, 'substitution=refused', `requested=${pkg.definition.species}`]);
     return serviceAnswer(db, pkg, pin, notes, level);
   }
@@ -268,6 +299,8 @@ async function serviceAnswer(db, pkg, fallbackPin, notes, level) {
   const providerId = pkg.definition.providerId;
   const services = pkg.definition.services || [];
   const live = db.settings().serviceCapacity?.[providerId] || {};
+  if (pkg.kind === 'service-referral' && services.some(id => !Number.isInteger(live[id]?.remaining)))
+    return refuse(pkg.packageId, revisionOf(pkg), fallbackPin, 'SERVICE_UNKNOWN', notes);
   for (const id of services) {
     if (Number.isInteger(live[id]?.remaining)) adapter.setCapacity(providerId, id, live[id].remaining);
   }
@@ -285,22 +318,67 @@ async function serviceAnswer(db, pkg, fallbackPin, notes, level) {
 export async function answerEnvelope(db, config, body, opts = {}) {
   const packages = packagesOf(body);
   const answers = [];
-  for (const pkg of packages) answers.push(await answerPackage(db, config, pkg, opts));
+  const offers = [];
+  const nodeId = opts.nodeId || config.location;
+  for (const pkg of packages) {
+    const settings = db.settings();
+    const basis = packageApprovalRevision(settings);
+    const now = opts.now ?? Date.now();
+    const answer = await answerPackage(db, config, pkg, opts);
+    answers.push(answer);
+    if (!opts.actor || pkg?.schema !== 'work-package-v2' || answer.status !== 'SUPPORTABLE' ||
+        !['wood-brace', 'service-referral'].includes(pkg.kind) || levelOf(db.settings()) === 'QUOTE_ONLY' ||
+        basis !== packageApprovalRevision(db.settings())) continue;
+    const brace = pkg.kind === 'wood-brace';
+    const row = brace && settings.rows.find(r => r.storeSku === answer.lines[0].sku);
+    const expiry = Math.min(now + config.minutesValid * 60000,
+      brace ? (row.countAt ?? settings.stockAt) + config.inventoryHours * 3600000 : Infinity);
+    if (expiry <= now) continue;
+    const offer = {
+      schema: 'store-offer-v2', id: randomUUID(), nodeId, location: config.location, packageId: pkg.packageId,
+      approvalRevision: packageApprovalRevision(pkg), totalCents: Math.round(answer.totalUsd * 100),
+      revisionId: answer.revisionId, expiresAt: new Date(expiry).toISOString(),
+      publication: settings.version, method: brace ? 'pickup' : 'service', physicalRelease: false,
+      terms: brace ? settings.terms : { providerId: pkg.definition.providerId, services: pkg.definition.services },
+    };
+    db.run('INSERT INTO offers(id,actor,data) VALUES(?,?,?)', offer.id, opts.actor,
+      JSON.stringify({ offer, basis, answer, release: opts.release || 'local-test' }));
+    offers.push(offer);
+  }
   return {
     contractVersion: 'store-node-reply-v1',
-    nodeId: opts.nodeId || config.location,
+    ...(body?.schema === 'authorized-work-v2' ? { storePort: 'StorePort-v2',
+      revisions: packages.map(packageApprovalRevision) } : {}),
+    nodeId, offers,
     displayName: config.name,
     participationLevel: levelOf(db.settings()),
     answers,
   };
 }
 
+// The legacy compact request identifies the reference pair only. In v2 the
+// yard retains its process template, while the owner sets the finished length.
+function braceInquiry(pkg) {
+  const input = structuredClone(scenarios.brace);
+  const { demand, manifest } = input;
+  manifest.jobId = demand.configurationId = pkg.packageId;
+  manifest.revision = demand.configurationVersion = revisionOf(pkg);
+  input.requestId = packageApprovalRevision(pkg);
+  if (pkg.schema === 'work-package-v2') {
+    for (const part of demand.parts) {
+      part.lengthIn = pkg.definition.geometry?.lengthIn;
+      part.features[0].xIn = part.lengthIn / 2;
+    }
+  }
+  return input;
+}
+
 function yardInput(pkg) {
   const project = ('p' + randomUUID()).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 60);
   if (pkg.kind === 'wood-brace') {
-    return { project, revision: 1, inquiry: scenarios.brace, services: ['B01', 'E01', 'E07', 'B08'], method: 'pickup' };
+    return { project, revision: 1, inquiry: braceInquiry(pkg), services: ['B01', 'E01', 'E07', 'B08'], method: 'pickup' };
   }
-  if ((pkg.kind === 'service-referral' || pkg.definition?.providerId) && !pkg.definition?.species) {
+  if (pkg.kind === 'service-referral') {
     const referral = { providerId: pkg.definition.providerId, services: pkg.definition.services };
     const inquiry = { requestType: pkg.kind, demand: referral,
       manifest: { jobId: pkg.packageId, revision: revisionOf(pkg), boardPartIds: [] } };
@@ -321,64 +399,67 @@ function stampBinding(answer, binding) {
 }
 
 export async function acceptPackage(db, config, body, opts = {}) {
-  const pkg = body?.package?.schema === 'work-package-v1'
-    ? structuredClone(body.package)
-    : body?.schema === 'work-package-v1' ? structuredClone(body) : null;
-  const now = opts.now || Date.now();
+  const pkg = structuredClone(body?.package);
+  const now = opts.now ?? Date.now();
   const pin = await pinsOf(new StoreOneAdapter());
-  if (!pkg) return refuse('accept', 'r1', pin, 'MISSING_REQUIRED_FACT', ['binding=package']);
+  const reject = (code, reason) => refuse(pkg?.packageId || 'accept', revisionOf(pkg), pin, code, [reason, 'reserved=false']);
+  if (!pkg) return reject('MISSING_REQUIRED_FACT', 'package');
   const binding = readAcceptBinding(body, pkg, now);
-  if (!binding.ok) {
-    return refuse(pkg.packageId || pkg.kind || 'accept', revisionOf(pkg), pin, binding.code, ['binding=refused', 'reserved=false']);
-  }
-  const preview = await answerPackage(db, config, pkg, opts);
+  if (!binding.ok && binding.code !== 'PREVIEW_EXPIRED') return reject(binding.code, 'binding');
   const level = levelOf(db.settings());
-  if (level === 'OFF' || level === 'QUOTE_ONLY') {
-    return stampBinding(projectAnswer({
-      ...preview, status: 'REFUSED', refuseCode: 'ADMIN_HOLD', refuseMessage: codes.ADMIN_HOLD, lines: undefined, totalUsd: undefined,
-    }, ['acceptance=blocked']), binding);
+  const row = typeof body.offer?.id === 'string' && db.get('SELECT * FROM offers WHERE id=?', body.offer.id);
+  if (!row && !binding.ok) return reject(binding.code, 'binding');
+  if (!row && ['OFF','QUOTE_ONLY'].includes(level)) return stampBinding(reject('ADMIN_HOLD', level), binding);
+  if (!row || !opts.actor || row.actor !== opts.actor || body.schema !== 'store-accept-v2' ||
+      body.consent !== true || pkg.schema !== 'work-package-v2') return reject('SERVICE_UNSUPPORTED', 'offer required');
+  const { offer, basis, answer, release } = JSON.parse(row.data);
+  if (!same(offer, body.offer) || offer.nodeId !== (opts.nodeId || config.location) ||
+      offer.location !== config.location || body.approvalRevision !== offer.approvalRevision)
+    return reject('PREVIEW_REVISION_MISMATCH', 'offer changed');
+  if (Object.keys(body).some(k => !['schema','package','offer','consent','approvalRevision','previewExpiresAt','previewTokenDigest','lookupOnly'].includes(k)))
+    return reject('PREVIEW_REVISION_MISMATCH', 'unexpected decision fields');
+  const { lookupOnly, ...request } = body;
+  const decision = packageApprovalRevision(request);
+  function replay(data) {
+    const saved = JSON.parse(data);
+    return saved.decision === decision ? saved.receipt : reject('PREVIEW_REVISION_MISMATCH', 'decision changed');
   }
-  if (preview.status !== 'SUPPORTABLE') return stampBinding(preview, binding);
-  if (pkg.kind === 'wood-alcove')
-    return stampBinding(refuse(pkg.packageId, preview.revisionId, pin, 'SERVICE_UNSUPPORTED', ['reason=no-yard-reservation']), binding);
-  const input = yardInput(pkg);
-  if (!input) {
-    return stampBinding(projectAnswer(preview, ['accepted=false', 'reason=no-yard-reservation']), binding);
-  }
-  const release = opts.release || 'local-test';
-  const { catalogHash, stockHash, envelopeHash } = preview;
-  const pins = { catalogHash, stockHash, envelopeHash };
-  let accepted;
+  if (row.receipt) return replay(row.receipt);
+  if (lookupOnly) return reject('SERVICE_REQUIRES_REVIEW', 'no committed receipt');
+  if (!binding.ok || now >= Date.parse(offer.expiresAt)) return reject('PREVIEW_EXPIRED', 'renew approval');
+  const current = await answerPackage(db, config, pkg, opts);
   try {
-    const quoted = execute(db, config, 'manager', { key: randomUUID(), action: 'quote', release, input }, now);
-    if (quoted.state !== 'QUOTED') {
-      const issue = quoted.issues?.[0];
-      const code = terminal.has(issue) ? issue : 'SERVICE_UNSUPPORTED';
-      return stampBinding(refuse(pkg.packageId || pkg.kind, preview.revisionId, pins, code, [`participation=${level}`]), binding);
-    }
-    accepted = execute(db, config, 'manager', {
-      key: randomUUID(), action: 'accept', release, id: quoted.id, version: quoted.version,
-      scope: quoted.scope, definition: quoted.definition, consent: true,
-    }, now);
+    return db.transaction(() => {
+      const prior = db.get('SELECT receipt FROM offers WHERE id=?', offer.id);
+      if (prior.receipt) return replay(prior.receipt);
+      const clock = opts.now ?? Date.now();
+      if (clock >= Math.min(Date.parse(offer.expiresAt), Date.parse(binding.previewExpiresAt)))
+        return reject('PREVIEW_EXPIRED', 'renew approval');
+      if (basis !== packageApprovalRevision(db.settings()) || release !== (opts.release || 'local-test') ||
+          current.status !== 'SUPPORTABLE' || !same({ ...current, evaluatedAt: answer.evaluatedAt }, answer))
+        return reject('SERVICE_REQUIRES_REVIEW', 'renew approval');
+      const quoted = execute(db, config, 'manager', {
+        key: randomUUID(), action: 'quote', release, input: yardInput(pkg),
+      }, clock);
+      if (quoted.state !== 'QUOTED' || quoted.total !== offer.totalCents) throw Error('REQUOTE_REQUIRED');
+      const accepted = execute(db, config, 'manager', {
+        key: offer.id, action: 'accept', release, id: quoted.id, version: quoted.version,
+        scope: quoted.scope, definition: quoted.definition, consent: true,
+      }, clock);
+      const saved = db.job(accepted.id);
+      saved.binding = { packageId: pkg.packageId, revisionId: answer.revisionId, definition: pkg.definition,
+        approvalRevision: offer.approvalRevision, previewExpiresAt: binding.previewExpiresAt,
+        targetYard: offer.nodeId, offerId: offer.id };
+      db.save(saved);
+      const receipt = stampBinding({ ...answer, offer, receiptId: accepted.id, physicalRelease: false,
+        notes: [...answer.notes, 'accepted=true', 'state=RESERVED',
+          'remaining=' + (JSON.stringify(accepted.serviceReservation?.remaining) || 'na')] }, binding);
+      db.run('UPDATE offers SET receipt=? WHERE id=?', JSON.stringify({ decision, receipt }), offer.id);
+      return receipt;
+    });
   } catch (error) {
-    const code = terminal.has(error.message) ? error.message : 'SERVICE_UNSUPPORTED';
-    return stampBinding(refuse(pkg.packageId || pkg.kind, preview.revisionId, pins, code, [`participation=${level}`, error.message]), binding);
+    return reject(terminal.has(error.message) ? error.message : 'SERVICE_REQUIRES_REVIEW', 'renew approval');
   }
-  const slots = accepted.serviceReservation?.remaining || null;
-  const saved = db.job(accepted.id);
-  saved.binding = {
-    packageId: pkg.packageId, revisionId: preview.revisionId,
-    ...(pkg.kind === 'wood-brace' ? { definition: pkg.definition } : {}),
-    approvalRevision: binding.approvalRevision,
-    previewExpiresAt: binding.previewExpiresAt,
-    targetYard: opts.nodeId || config.location,
-  };
-  db.save(saved);
-  return stampBinding(projectAnswer({
-    ...preview,
-    status: 'SUPPORTABLE',
-    notes: [...(preview.notes || []), 'accepted=true', `state=${accepted.state}`, slots ? `remaining=${JSON.stringify(slots)}` : 'remaining=na'],
-  }), binding);
 }
 
 export function nodeStatus(db, config, extras = {}) {
