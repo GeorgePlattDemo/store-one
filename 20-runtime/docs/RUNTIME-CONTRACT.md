@@ -78,6 +78,8 @@ All unit prices in generated data and specialty sandbox are **MODELED**. See `do
 
 ## StorePort v2 · owner selection
 
+The [Program 2.1.0 profile](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/main/docs/contracts/storeport-v2/openapi.yaml) governs the HTTP exchange. The 16-inch brace disclosure digest changed because included labor, requested labor and exclusions must travel with the job. Prices and operation geometry remain independently verified. GET `/v1/store-node` includes the yard release and physical hold. A business refusal can return HTTP 200.
+
 Each configured node has a distinct endpoint, identity and yard database. The bearer is scoped to the owner and yard in this modeled exercise. It does not authenticate a real business.
 
 1. POST `authorized-work-v2` to `/v1/store-answer`. Each `work-package-v2` contains a package ID, revision ID, kind and disclosed definition including material, grade, geometry, machining, operations and requested services. Withhold the home record and private measurement history.

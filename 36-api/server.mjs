@@ -8,17 +8,22 @@ import {database} from '../23-persistence/db.mjs';
 import {sessions} from '../24-permissions/access.mjs';
 import {initial,inventory} from '../26-inventory/stock.mjs';
 import {snapshot,execute} from './workflow.mjs';
-import {answerEnvelope,acceptPackage,nodeStatus} from '../20-runtime/system/node-answer.mjs';
+import {answerEnvelope,acceptPackage,nodeStatus,validDisclosure} from '../20-runtime/system/node-answer.mjs';
 import {createHash} from 'node:crypto';
 import {readdirSync} from 'node:fs';
-const root=new URL('../',import.meta.url);
-const hash=createHash('sha256');
-for(const dir of readdirSync(root).filter(d=>/^(0[89]|[1-3][0-9])-/.test(d)).sort()){
-  for(const name of readdirSync(new URL(dir+'/',root)).sort().filter(n=>/\.(json|csv|mjs|js|py|css|html)$/.test(n))){
-    hash.update(dir+'/'+name+'\0').update(readFileSync(new URL(dir+'/'+name,root)));
+export function releaseFor(root) {
+  const hash=createHash('sha256');
+  for(const dir of readdirSync(root).filter(d=>/^(0[89]|[1-3][0-9])-/.test(d)).sort()){
+    const sources=readdirSync(new URL(dir+'/',root),{recursive:true,encoding:'utf8'});
+    for(const name of sources.sort()){
+      if(/(^|\/)(node_modules|tests|examples|__pycache__)(\/|$)/.test(name) ||
+         !/\.(json|csv|mjs|js|py|css|html)$/.test(name) || name==='data/CI-PINS.json')continue;
+      hash.update(dir+'/'+name+'\0').update(readFileSync(new URL(dir+'/'+name,root)));
+    }
   }
+  return 'local-'+hash.digest('hex').slice(0,24);
 }
-export const release='local-'+hash.digest('hex').slice(0,24);
+export const release=releaseFor(new URL('../',import.meta.url));
 const connections=read("../21-interoperability/connectors.json");
 const files=new Map([['/',['index.html','text/html']],['/app.js',['app.js','application/javascript']],['/app.css',['app.css','text/css']]]);
 const routes=new Map([
@@ -46,7 +51,7 @@ export async function launch(config,path,port=0,extras={}){
         return send(200,readFileSync(new URL('../37-yard/'+file,import.meta.url)),type);
       }
       if(req.method==='GET'&&route==='/health')return send(200,{...identity,data:{simulation:true,physicalAuthority:false,publication:db.settings().version,paths:[...routes.keys(),'/v1/store-answer','/v1/store-accept','/v1/store-node']}});
-      if(req.method==='GET'&&route==='/v1/store-node')return send(200,nodeStatus(db,c,extras));
+      if(req.method==='GET'&&route==='/v1/store-node')return send(200,{...nodeStatus(db,c,extras),release,physicalRelease:false});
       if(req.method==='POST'&&(route==='/v1/store-answer'||route==='/v1/store-accept'||route==='/v1/home-1/wood-budget'||route==='/v1/home-1/window-budget')){
         check(req.headers['content-type']?.split(';')[0]==='application/json','JSON_REQUIRED',415);
         let chunks=[],size=0;
@@ -71,6 +76,15 @@ export async function launch(config,path,port=0,extras={}){
           return send(200,receipt);
         }
         let body;try{body=JSON.parse(raw.toString())}catch{return send(400,{error:'INVALID_JSON'})}
+        if(!body||typeof body!=='object'||Array.isArray(body))return send(400,{error:'INVALID_REQUEST'});
+        if(route==='/v1/store-answer'){
+          const wire=body.schema==='work-package-v2'?{schema:'authorized-work-v2',packages:[body]}:body;
+          const legacy=body.schema==='work-package-v1'||(body.schema==='authorized-work-v1'&&
+            Array.isArray(body.packages)&&body.packages.every(p=>p?.schema==='work-package-v1'));
+          if(!legacy&&!validDisclosure(wire))return send(400,{error:'INVALID_DISCLOSURE'});
+        }
+        if(route==='/v1/store-accept' && (!body.package||typeof body.package!=='object'||Array.isArray(body.package)||
+            (body.offer != null && (typeof body.offer!=='object'||Array.isArray(body.offer)))))return send(400,{error:'INVALID_REQUEST'});
         const opts={specialty:extras.specialty||null,nodeId:extras.nodeId||c.location,selectProfile,release,
           actor:/^Bearer [a-f0-9]{64}$/.test(req.headers.authorization||'')
             ?createHash('sha256').update(req.headers.authorization).digest('hex'):null};
@@ -84,20 +98,22 @@ export async function launch(config,path,port=0,extras={}){
       let chunks=[],size=0;
       for await(const chunk of req){size+=chunk.length;check(size<=65536,'REQUEST_TOO_LARGE',413);chunks.push(chunk)}
       let b;
-      try{b=JSON.parse(Buffer.concat(chunks))}catch{check(false,'INVALID_JSON',400)}
+      try{b=JSON.parse(Buffer.concat(chunks).toString())}catch{check(false,'INVALID_JSON',400)}
       check(b?.node===identity.node&&b.protocol===protocol&&b.release===release,'WRONG_SUPPLIER_OR_RELEASE',409);
       check(routes.get(route).includes(b.action),'WRONG_PATH',400);
       const data=execute(db,c,role,b);
       send(200,{...identity,key:b.key,data});
     }catch(e){send(e.status??500,{error:e.status?e.message:'LOCAL_EVALUATION_FAILED'})}
   });
-  await new Promise((ok,fail)=>server.once('error',fail).listen(port,'127.0.0.1',ok));
-  base='http://127.0.0.1:'+server.address().port;
+  await new Promise((ok,fail)=>server.once('error',fail).listen(port,'127.0.0.1',()=>ok(undefined)));
+  const addr=server.address();
+  if (!addr || typeof addr==='string') throw Error('Missing yard port');
+  base='http://127.0.0.1:'+addr.port;
   return {base,keys:auth.keys,close:()=>new Promise(ok=>server.close(()=>{db.db.close();ok()}))};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   process.umask(0o077);
-  const cfg=configuration(process.argv[2]?JSON.parse(readFileSync(process.argv[2])):read('../21-interoperability/store.json'));
+  const cfg=configuration(process.argv[2]?JSON.parse(readFileSync(process.argv[2],'utf8')):read('../21-interoperability/store.json'));
   const folder=process.env.YARD_HOME||join(homedir(),'.stb-yard-local');
   mkdirSync(folder,{recursive:true,mode:0o700});
   const app=await launch(cfg,join(folder,cfg.location+'.sqlite'),Number(process.env.PORT??0),{

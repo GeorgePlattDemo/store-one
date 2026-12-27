@@ -1,12 +1,13 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { read } from '../../22-data-model/domain.mjs';
 import { database } from '../../23-persistence/db.mjs';
 import { initial } from '../../26-inventory/stock.mjs';
-import { launch } from '../../36-api/server.mjs';
+import { launch, releaseFor } from '../../36-api/server.mjs';
 import { answerEnvelope, answerPackage, acceptPackage, packageApprovalRevision } from '../system/node-answer.mjs';
 
 const home = read('../21-interoperability/store.json');
@@ -14,16 +15,16 @@ const selected = { ...home, woodService: 'select' };
 const opts = { selectProfile: true, actor: 'a'.repeat(64) };
 const brace = {
   schema: 'work-package-v2', revisionId: 'r1', packageId: 'b', kind: 'wood-brace',
-  definition: { grade: 'construction', machining: { quantity: 2, angle: 30, plane: 'miter-face',
+  definition: { laborScope: { included: ['crosscut', 'miter'], requested: ['spot'] }, exclusions: ['assembly', 'finish'], grade: 'construction', machining: { quantity: 2, angle: 30, plane: 'miter-face',
     ends: 'parallel', datum: 'long-long-outer-edge', spotXIn: 8 }, species: 'spf', requestedSpecies: 'spf', operations: ['MITER_LIMITED', 'SPOT_ON_LOCATION'],
     geometry: { lengthIn: 16, widthIn: 3.5, thicknessIn: 1.5 }, services: [] },
 };
 const alcove = {
   schema: 'work-package-v2', revisionId: 'r1', packageId: 'a', kind: 'wood-alcove',
-  definition: { grade: 'select', machining: { mode: 'PARENT_FAR_EDGE_ONLY', removalIn: 0.5,
+  definition: { laborScope: { included: ['crosscut'], requested: ['spot', 'profile'] }, exclusions: ['install'], grade: 'select', machining: { mode: 'PARENT_FAR_EDGE_ONLY', removalIn: 0.5,
     pathLengthIn: 44, totalDepthIn: 0.75 }, species: 'pine', requestedSpecies: 'pine', services: [],
     operations: ['CROSSCUT', 'SPOT_ON_LOCATION', 'MILL_LONGITUDINAL_PROFILE'],
-    geometry: { lengthIn: 72, widthIn: 7.25, thicknessIn: 0.75 } },
+    providerId: null, geometry: { lengthIn: 72, widthIn: 7.25, thicknessIn: 0.75, openingId:null } },
 };
 
 function yard(t) {
@@ -131,7 +132,7 @@ test('referral carries only the service scope and consumes no board', async t =>
   const db = yard(t);
   db.setParticipation('SERVICE_PROVIDER');
   const pkg = { schema: 'work-package-v2', revisionId: 'r1', packageId: 's', kind: 'service-referral',
-    definition: { providerId: 'triad-assembly', services: ['ASSEMBLY'] } };
+    definition: { laborScope: { included: [], requested: ['ASSEMBLY'] }, exclusions: ['material supply'], providerId: 'triad-assembly', services: ['ASSEMBLY'] } };
   await rejected(db, { ...pkg, definition: { ...pkg.definition, operations: ['MITER_LIMITED'] } });
   const before = db.settings();
   const [offer] = (await answerEnvelope(db, home, pkg, opts)).offers;
@@ -169,7 +170,8 @@ test('only an unchanged offer can reserve, and its receipt survives duplicate de
   for (const patch of [{ totalCents: 1 }, { nodeId: 'other' }, { method: 'delivery' }, { terms: {} }, { revisionId: 'r2' }, { expiresAt: '2099' }])
     await denied({ ...decision, offer: { ...decision.offer, ...patch } });
   for (const change of [p => p.definition.grade = 'select', p => p.revisionId = 'r2',
-    p => p.definition.geometry.lengthIn++, p => p.definition.machining.angle++, p => p.definition.operations.pop()]) {
+    p => p.definition.geometry.lengthIn++, p => p.definition.machining.angle++, p => p.definition.operations.pop(),
+    p => p.definition.exclusions.pop(), p => p.definition.laborScope.requested.push('assembly')]) {
     const pkg = structuredClone(brace);
     change(pkg);
     await denied({ ...decision, ...bound(pkg) });
@@ -225,4 +227,16 @@ test('Owner job rolls back on receipt failure and replays after restart', async 
   assert.equal(manifest.revision, 'r16');
   assert.equal(manifest.jobId, pkg.packageId);
   assert.deepEqual(demand.parts.map(p => [p.lengthIn,p.features[0].xIn]), [[16,8],[16,8]]);
+});
+
+test('a nested evaluator change invalidates the release identity', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'identity-'));
+  t.after(() => rmSync(dir, {recursive:true,force:true}));
+  const path = join(dir,'20-runtime','system');
+  mkdirSync(path,{recursive:true});
+  const root = pathToFileURL(dir+'/');
+  writeFileSync(join(path,'node-answer.mjs'),'export const version=1;');
+  const first = releaseFor(root);
+  writeFileSync(join(path,'node-answer.mjs'),'export const version=2;');
+  assert.notEqual(releaseFor(root),first);
 });

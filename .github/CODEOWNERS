@@ -1,0 +1,9 @@
+# George reviews governing requirements, CI and reference changes before merge.
+/.github/ @GeorgePlattDemo
+/AGENTS.md @GeorgePlattDemo
+/20-runtime/contracts/ @GeorgePlattDemo
+/20-runtime/docs/RUNTIME-CONTRACT.md @GeorgePlattDemo
+/13-verification/ @GeorgePlattDemo
+/20-manufacturing-verification/ @GeorgePlattDemo
+/38-integration/ @GeorgePlattDemo
+*.test.mjs @GeorgePlattDemo

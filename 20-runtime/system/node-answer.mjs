@@ -19,6 +19,54 @@ const profile = JSON.parse(readFileSync(new URL('../contracts/select-profile.jso
 const CUTS = new Set(['CROSSCUT', 'RIP', 'MITER_LIMITED']);
 const terminal = new Set(['ADMIN_HOLD', 'OPERATION_NOT_REGISTERED', 'SERVICE_UNSUPPORTED', 'SERVICE_UNKNOWN', 'SPECIES_NOT_OFFERED', 'MATERIAL_NOT_IN_CATALOG', 'PRODUCT_FAMILY_UNKNOWN', 'LENGTH_EXCEEDS_ENVELOPE', 'WIDTH_EXCEEDS_ENVELOPE', 'INVALID_QUANTITY', 'STOCK_LENGTH_INSUFFICIENT', 'MISSING_REQUIRED_FACT', 'STOCK_UNAVAILABLE', 'SPECIALTY_SKU_NOT_FOUND', 'SPECIALTY_SCOPE_INVALID', 'SPECIALTY_SERVICE_NOT_APPLICABLE', 'SPECIALTY_OPTION_NOT_APPLICABLE', 'ENVELOPE_VERSION_MISMATCH', 'SPECIALTY_BASIS_CHANGED', 'GRADE_NOT_OFFERED', 'SERVICE_REQUIRES_REVIEW', 'PREVIEW_BINDING_MISSING', 'PREVIEW_REVISION_MISMATCH', 'PREVIEW_EXPIRED']);
 
+// Registered service scopes for this modeled yard. No implied extras.
+const scopes = new Map([
+  ['wood-brace', [['crosscut','miter'], ['spot'], ['assembly','finish']]],
+  ['wood-alcove', [['crosscut'], ['spot','profile'], ['install']]],
+  ['outdoor', [['crosscut'], [], ['ledger attachment','flashing']]],
+  ['window', [[], ['WINDOW_INSTALL'], ['interior casing']]],
+  ['door', [[], ['DOOR_INSTALL'], ['storm door']]],
+  ['service-referral', [[], ['ASSEMBLY'], ['material supply']]],
+]);
+
+function scoped(pkg) {
+  const d = pkg?.definition;
+  const expected = scopes.get(pkg?.kind);
+  if (!expected || !d || !same(d.laborScope, {included: expected[0], requested: expected[1]}) ||
+      !same(d.exclusions, expected[2])) return false;
+  if (pkg.kind === 'service-referral' && !same(d.services, d.laborScope.requested)) return false;
+  return true;
+}
+
+export function validDisclosure(body) {
+  const exact = (o, keys) => o && typeof o === 'object' && !Array.isArray(o) &&
+    Object.keys(o).length === keys.length && keys.every(k => Object.hasOwn(o,k));
+  const text = s => typeof s === 'string' && /^[A-Za-z0-9_:. -]{1,96}$/.test(s);
+  const list = a => Array.isArray(a) && a.length <= 32 && a.every(text);
+  const number = n => typeof n === 'number' && Number.isFinite(n) && n > 0;
+  const packages = body?.packages;
+  if (!exact(body,['schema','packages']) || body.schema !== 'authorized-work-v2' ||
+      !Array.isArray(packages) || !packages.length || packages.length > 32 ||
+      new Set(packages.map(p => p?.packageId)).size !== packages.length) return false;
+  return packages.every(p => {
+    if (!exact(p,['schema','packageId','revisionId','kind','definition']) || p.schema !== 'work-package-v2' ||
+        !text(p.packageId) || !text(p.revisionId) || !scopes.has(p.kind)) return false;
+    const d = p.definition;
+    if (!exact(d,['geometry','machining','operations','species','requestedSpecies','grade','providerId','services','laborScope','exclusions']) ||
+        !exact(d.geometry,['lengthIn','widthIn','thicknessIn','openingId']) ||
+        !exact(d.laborScope,['included','requested']) ||
+        ![d.operations,d.services,d.laborScope.included,d.laborScope.requested,d.exclusions].every(list) ||
+        ![d.grade,d.species,d.requestedSpecies,d.providerId,d.geometry.openingId].every(v => v === null || text(v)) ||
+        ![d.geometry.lengthIn,d.geometry.widthIn,d.geometry.thicknessIn].every(v => v === null || number(v))) return false;
+    const m = d.machining;
+    if (p.kind === 'wood-brace') return exact(m,['quantity','angle','plane','ends','datum','spotXIn']) &&
+      [m.quantity,m.angle,m.spotXIn].every(number) && [m.plane,m.ends,m.datum].every(text);
+    if (p.kind === 'wood-alcove') return exact(m,['mode','removalIn','pathLengthIn','totalDepthIn']) &&
+      text(m.mode) && [m.removalIn,m.pathLengthIn,m.totalDepthIn].every(number);
+    return m === null;
+  });
+}
+
 function packagesOf(body) {
   if (!body || typeof body !== 'object') return [];
   if (['work-package-v1','work-package-v2'].includes(body.schema)) return [body];
@@ -135,7 +183,7 @@ function scopeIssue(pkg, lumber) {
   }
   if (pkg.unresolved != null && !same(pkg.unresolved, [])) return ['MISSING_REQUIRED_FACT', 'unresolved facts'];
   if (Object.keys(pkg).some(k => !['schema','packageId','kind','definition','revisionId','revision','unresolved'].includes(k)) ||
-      Object.keys(d).some(k => !(pkg.schema === 'work-package-v2' && k === 'machining') && !['geometry','species','requestedSpecies','grade','operations','providerId','services'].includes(k)) ||
+      Object.keys(d).some(k => !(pkg.schema === 'work-package-v2' && k === 'machining') && !['geometry','species','requestedSpecies','grade','operations','providerId','services','laborScope','exclusions'].includes(k)) ||
       d.providerId != null || ('services' in d && !same(d.services, [])) ||
       (pkg.revisionId != null && pkg.revision != null && pkg.revisionId !== pkg.revision) ||
       [pkg.revisionId, pkg.revision].some(r => r !== undefined &&
@@ -178,6 +226,8 @@ export async function answerPackage(db, config, pkg, opts = {}) {
   if (pkg?.schema === 'work-package-v2' && (typeof pkg.packageId !== 'string' || !pkg.packageId.trim() || typeof pkg.revisionId !== 'string' ||
       !pkg.revisionId.trim() || Object.keys(pkg).some(k => !['schema','packageId','kind','revisionId','definition'].includes(k))))
     return refuse(jobId, revisionId, pin, 'MISSING_REQUIRED_FACT', notes);
+  if (pkg?.schema === 'work-package-v2' && !scoped(pkg))
+    return refuse(jobId, revisionId, pin, 'SERVICE_UNSUPPORTED', ['scope or exclusions not supported']);
   if (!pkg?.definition) return refuse(jobId, revisionId, pin, 'MISSING_REQUIRED_FACT', [...notes, 'definition']);
 
   if (pkg.kind === 'wood-brace' || pkg.kind === 'wood-alcove') {
@@ -283,7 +333,7 @@ export async function answerPackage(db, config, pkg, opts = {}) {
     if (level !== 'SERVICE_PROVIDER') return refuse(jobId, revisionId, pin, 'SERVICE_UNSUPPORTED', [...notes, 'not-a-service-node']);
     const d = pkg.definition;
     if (d.species != null || d.requestedSpecies != null || d.grade != null || d.machining != null || ('operations' in d && !same(d.operations, [])) ||
-        Object.keys(d).some(k => !['geometry','species','requestedSpecies','operations','providerId','services','grade','machining'].includes(k)) ||
+        Object.keys(d).some(k => !['geometry','species','requestedSpecies','operations','providerId','services','grade','machining','laborScope','exclusions'].includes(k)) ||
         Object.values(d.geometry || {}).some(v => v != null) || !Array.isArray(d.services) || !d.services.length ||
         !/^[a-z0-9-]{1,40}$/.test(d.providerId || '') || new Set(d.services).size !== d.services.length ||
         d.services.some(id => typeof id !== 'string' || !/^[A-Z0-9_]{1,40}$/.test(id)))
@@ -418,6 +468,7 @@ export async function acceptPackage(db, config, body, opts = {}) {
     return reject('PREVIEW_REVISION_MISMATCH', 'offer changed');
   if (Object.keys(body).some(k => !['schema','package','offer','consent','approvalRevision','previewExpiresAt','previewTokenDigest','lookupOnly'].includes(k)))
     return reject('PREVIEW_REVISION_MISMATCH', 'unexpected decision fields');
+  if ('lookupOnly' in body && typeof body.lookupOnly !== 'boolean') return reject('PREVIEW_BINDING_MISSING','lookupOnly');
   const { lookupOnly, ...request } = body;
   const decision = packageApprovalRevision(request);
   function replay(data) {

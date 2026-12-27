@@ -31,7 +31,7 @@ const brace = {
   schema: 'work-package-v2', revisionId: 'r1',
   packageId: 'home-1:0',
   kind: 'wood-brace',
-  definition: {
+  definition: { laborScope: { included: ['crosscut', 'miter'], requested: ['spot'] }, exclusions: ['assembly', 'finish'],
     geometry: { lengthIn: 16, widthIn: 3.5, thicknessIn: 1.5, openingId: null },
     grade: 'construction',
     machining: { quantity: 2, angle: 30, plane: 'miter-face', ends: 'parallel', datum: 'long-long-outer-edge', spotXIn: 8 },
@@ -47,7 +47,7 @@ const service = {
   schema: 'work-package-v2', revisionId: 'r1',
   packageId: 'home-1:svc',
   kind: 'service-referral',
-  definition: {
+  definition: { laborScope: { included: [], requested: ['ASSEMBLY'] }, exclusions: ['material supply'],
     geometry: { lengthIn: null, widthIn: null, thicknessIn: null, openingId: null },
     species: null,
     requestedSpecies: null,
@@ -212,4 +212,31 @@ test('the HTTP accept route uses the same binding', async (t) => {
   assert.equal(after.jobs[0].binding.previewExpiresAt, liveExpiry);
   assert.equal(after.jobs[0].binding.targetYard, home.location);
   assert.notEqual(await mark(), before);
+});
+
+test('malformed StorePort HTTP cannot allocate stock, capacity or jobs', async t => {
+  const app = await launch(home, ':memory:');
+  t.after(() => app.close());
+  const view = () => client(app.base, home.location, app.keys.manager, release)('/v1/yard');
+  const before = await view();
+  const post = (path, body) => fetch(app.base + '/v1/store-' + path, {
+    method: 'POST', headers: {'content-type':'application/json', authorization:'Bearer '+actor}, body });
+  for (const path of ['answer','accept']) {
+    for (const raw of ['null','{','[]','42','{}','{"packages":[null]}'])
+      assert.equal((await post(path,raw)).status, 400);
+    assert.equal((await post(path,'x'.repeat(262145))).status, 413);
+  }
+  const send = pkg => post('answer',JSON.stringify({schema:'authorized-work-v2',packages:[pkg]}));
+  for (const patch of [{operations:null},{geometry:{}},{laborScope:null},{privateHome:'withheld'}])
+    assert.equal((await send({...brace, definition:{...brace.definition,...patch}})).status,400);
+  const reply = await (await send(brace)).json();
+  for (const cents of [-1, null, '1431', 1431.1]) {
+    const body = bound(brace, {previewExpiresAt:reply.offers[0].expiresAt,offer:{...reply.offers[0],totalCents:cents}});
+    const denied = await (await post('accept',JSON.stringify(body))).json();
+    assert.ok(denied.refuseCode);
+    assert.equal(denied.receiptId,undefined);
+  }
+  const after = await view();
+  assert.deepEqual(after.jobs,before.jobs);
+  assert.deepEqual(after.settings,before.settings);
 });
