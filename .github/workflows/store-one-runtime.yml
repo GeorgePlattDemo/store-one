@@ -81,7 +81,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: GeorgePlattDemo/3d-solutions-program
-          ref: dbe4561726eb658a68c120bb3a8a8121cc06e878
+          ref: a0456bb1d80d9b77416dcda66db6614e1cacd0d0
           path: .governance
           persist-credentials: false
           sparse-checkout: |
@@ -91,7 +91,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Verify adopted Program commit
         working-directory: .
-        run: test "$(git -C .governance rev-parse HEAD)" = dbe4561726eb658a68c120bb3a8a8121cc06e878
+        run: test "$(git -C .governance rev-parse HEAD)" = a0456bb1d80d9b77416dcda66db6614e1cacd0d0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
