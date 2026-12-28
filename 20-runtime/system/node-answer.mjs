@@ -217,9 +217,10 @@ export async function answerPackage(db, config, pkg, opts = {}) {
   const level = levelOf(db.settings());
   const jobId = pkg?.packageId || pkg?.kind || 'job';
   const revisionId = revisionOf(pkg);
-  const selectOn = pkg?.kind === 'wood-alcove' && config.woodService === 'select' &&
+  const local = opts.desk ? db.settings() : null;
+  const selectOn = local ? local.profileEnabled : pkg?.kind === 'wood-alcove' && config.woodService === 'select' &&
     selectProfileActive(opts.selectProfile);
-  const lumber = new StoreOneAdapter({ selectStock: selectOn });
+  const lumber = local ? opts.desk.adapter(local) : new StoreOneAdapter({ selectStock: selectOn });
   const pin = await pinsOf(lumber);
   const notes = [`participation=${level}`];
   if (level === 'OFF') return refuse(jobId, revisionId, pin, 'ADMIN_HOLD', notes);
@@ -230,6 +231,8 @@ export async function answerPackage(db, config, pkg, opts = {}) {
     return refuse(jobId, revisionId, pin, 'SERVICE_UNSUPPORTED', ['scope or exclusions not supported']);
   if (!pkg?.definition) return refuse(jobId, revisionId, pin, 'MISSING_REQUIRED_FACT', [...notes, 'definition']);
 
+  if (local && !opts.desk.kinds.includes(pkg.kind))
+    return refuse(jobId, revisionId, pin, 'SERVICE_UNSUPPORTED', [...notes, 'outside published scope']);
   if (pkg.kind === 'wood-brace' || pkg.kind === 'wood-alcove') {
     const d = pkg.definition;
     if (config.stock === 'empty' && pkg.kind === 'wood-alcove')
@@ -239,6 +242,8 @@ export async function answerPackage(db, config, pkg, opts = {}) {
     if (level === 'SERVICE_PROVIDER') return refuse(jobId, revisionId, pin, 'SERVICE_UNSUPPORTED', [...notes, 'substitution=refused']);
     if (level === 'STOCK_AND_CUT' || config.woodService === 'cut-only')
       return refuse(jobId, revisionId, pin, 'OPERATION_NOT_REGISTERED', [...notes, 'cut-only']);
+    if (local && !local.operations.CROSSCUT)
+      return refuse(jobId, revisionId, pin, 'OPERATION_NOT_REGISTERED', ['crosscut unavailable']);
     const issue = scopeIssue(pkg, lumber);
     if (issue) return refuse(jobId, revisionId, pin, issue[0], [...notes, issue[1]]);
     if (brace) {
@@ -250,18 +255,26 @@ export async function answerPackage(db, config, pkg, opts = {}) {
         if (!error.message.startsWith('REFRESH_COUNTS_')) throw error;
         return refuse(jobId, revisionId, pin, 'SERVICE_REQUIRES_REVIEW', [...notes, 'refresh stock counts']);
       }
+      if (local && priced.total != null && priced.total < local.minimumCents)
+        return refuse(jobId, revisionId, pin, 'ADMIN_HOLD', ['below pickup minimum in cents=' + local.minimumCents]);
       const answer = fromQuote(pkg, priced, pin, level);
       if (answer.status === 'SUPPORTABLE') {
         const row = settings.rows.find(r => r.storeSku === answer.lines[0].sku);
         if (row?.grade !== gradeFor(d.species) || row.species !== d.species ||
             row.actualW !== d.geometry.widthIn || row.actualT !== d.geometry.thicknessIn)
           return refuse(jobId, revisionId, pin, 'MATERIAL_NOT_IN_CATALOG', notes);
+        if (local || opts.explain) {
+          answer.notes.push('service cents=' + priced.extras, 'parent unit USD=' + row.sellingPrice);
+          if (local) answer.notes.push('pickup lead days=' + local.leadDays);
+        }
         answer.notes.push('scope=two SPF construction braces, parallel 30-degree face miters, centered spots');
       }
       return answer;
     }
     if (!profileEligible(lumber.envelope.operations.MILL_LONGITUDINAL_PROFILE))
       return refuse(jobId, revisionId, pin, 'OPERATION_NOT_REGISTERED', notes);
+    if (local && (local.seconds <= 0 || Date.now()-local.parent.countAt >= config.inventoryHours*3600000))
+      return refuse(jobId, revisionId, pin, 'SERVICE_REQUIRES_REVIEW', ['verify staffing and parent stock count']);
     const parent = await lumber.evaluate({
       jobId, revisionId, sku: profile.sku, materialFamily: d.species, grade: gradeFor(d.species),
       nominal: nominalOf(d.geometry), lengthIn: d.geometry.lengthIn, qty: 1, operations: d.operations,
@@ -451,7 +464,7 @@ function stampBinding(answer, binding) {
 export async function acceptPackage(db, config, body, opts = {}) {
   const pkg = structuredClone(body?.package);
   const now = opts.now ?? Date.now();
-  const pin = await pinsOf(new StoreOneAdapter());
+  const pin = await pinsOf(opts.desk ? opts.desk.adapter(db.settings()) : new StoreOneAdapter());
   const reject = (code, reason) => refuse(pkg?.packageId || 'accept', revisionOf(pkg), pin, code, [reason, 'reserved=false']);
   if (!pkg) return reject('MISSING_REQUIRED_FACT', 'package');
   const binding = readAcceptBinding(body, pkg, now);

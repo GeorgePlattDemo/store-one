@@ -34,7 +34,9 @@ const routes=new Map([
 export async function launch(config,path,port=0,extras={}){
   const c=configuration(config);
   const db=database(path,c,initial(c,Date.now())), auth=sessions();
-  const identity={node:c.location,release,protocol};
+  // Optional supplier-owned desk. Only the adopted v2 routes cross this boundary.
+  const desk=extras.desk?.(db,c);
+  const identity={node:c.location,release:desk?.release ?? release,protocol};
   let base;
   const server=createServer(async(req,res)=>{
     const send=(status,data,type='application/json')=>{
@@ -46,12 +48,14 @@ export async function launch(config,path,port=0,extras={}){
     try{
       check('http://'+req.headers.host===base&&(!req.headers.origin||req.headers.origin===base),'LOCAL_ONLY',403);
       const route=req.url;
+      if(desk && !['/health','/v1/store-node','/v1/store-answer','/v1/store-accept'].includes(route))
+        return await desk.route(req,send,auth.identify);
       if(req.method==='GET'&&files.has(route)){
         const [file,type]=files.get(route);
         return send(200,readFileSync(new URL('../37-yard/'+file,import.meta.url)),type);
       }
-      if(req.method==='GET'&&route==='/health')return send(200,{...identity,data:{simulation:true,physicalAuthority:false,publication:db.settings().version,paths:[...routes.keys(),'/v1/store-answer','/v1/store-accept','/v1/store-node']}});
-      if(req.method==='GET'&&route==='/v1/store-node')return send(200,{...nodeStatus(db,c,extras),release,physicalRelease:false});
+      if(req.method==='GET'&&route==='/health')return send(200,{...identity,data:{simulation:true,physicalAuthority:false,publication:db.settings().version,paths:[...(desk?['/desk']:routes.keys()),'/v1/store-answer','/v1/store-accept','/v1/store-node']}});
+      if(req.method==='GET'&&route==='/v1/store-node')return send(200,{...nodeStatus(db,c,extras),release:identity.release,physicalRelease:false});
       if(req.method==='POST'&&(route==='/v1/store-answer'||route==='/v1/store-accept'||route==='/v1/home-1/wood-budget'||route==='/v1/home-1/window-budget')){
         check(req.headers['content-type']?.split(';')[0]==='application/json','JSON_REQUIRED',415);
         let chunks=[],size=0;
@@ -81,15 +85,17 @@ export async function launch(config,path,port=0,extras={}){
           const wire=body.schema==='work-package-v2'?{schema:'authorized-work-v2',packages:[body]}:body;
           const legacy=body.schema==='work-package-v1'||(body.schema==='authorized-work-v1'&&
             Array.isArray(body.packages)&&body.packages.every(p=>p?.schema==='work-package-v1'));
-          if(!legacy&&!validDisclosure(wire))return send(400,{error:'INVALID_DISCLOSURE'});
+          if(desk ? !validDisclosure(body) : !legacy&&!validDisclosure(wire))return send(400,{error:'INVALID_DISCLOSURE'});
         }
         if(route==='/v1/store-accept' && (!body.package||typeof body.package!=='object'||Array.isArray(body.package)||
             (body.offer != null && (typeof body.offer!=='object'||Array.isArray(body.offer)))))return send(400,{error:'INVALID_REQUEST'});
-        const opts={specialty:extras.specialty||null,nodeId:extras.nodeId||c.location,selectProfile,release,
+        const opts={specialty:extras.specialty||null,nodeId:extras.nodeId||c.location,selectProfile,desk,explain:extras.explain,release:identity.release,
           actor:/^Bearer [a-f0-9]{64}$/.test(req.headers.authorization||'')
             ?createHash('sha256').update(req.headers.authorization).digest('hex'):null};
         if(route==='/v1/store-accept')return send(200,await acceptPackage(db,c,body,opts));
-        return send(200,await answerEnvelope(db,c,body,opts));
+        const reply=await answerEnvelope(db,c,body,opts);
+        desk?.record(body,reply,opts.actor);
+        return send(200,reply);
       }
       const role=auth.identify(req.headers.authorization);
       if(req.method==='GET'&&route==='/v1/yard')return send(200,{...identity,data:{...snapshot(db,c,role),inventoryHours:c.inventoryHours,connections,scenarios}});
