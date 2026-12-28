@@ -28,15 +28,20 @@ Read [separation](../04-evidence/SEPARATION-2026-12-24.md) with the [later wood 
 
 ## Preserved shared source copies
 
-These historical files matched the User-1 source copies byte for byte at this edition. They remain unchanged in this migration. Links inside them retain their source context. They are not independent shared-definition authorities. The active route and exact source identities are in the [governance register](../02-governance/README.md).
+Use the original revision below to follow links in their historical context. The [source register](../02-governance/README.md) records the local evidence and its provenance. Current instructions are in [AGENTS.md](../AGENTS.md).
 
-| This repository | User-1 |
-|---|---|
-| [01-definitions/DEFINITIONS.md](../01-definitions/DEFINITIONS.md) | `01-definitions/DEFINITIONS.md` |
-| [02-governance/01-3d-solutions-program/AGENTS.md](../02-governance/01-3d-solutions-program/AGENTS.md) | `02-governance/3d-solutions-program/AGENTS.md` |
-| [02-governance/02-new-system/AGENTS.md](../02-governance/02-new-system/AGENTS.md) | `02-governance/new-system/AGENTS.md` |
-| [02-governance/03-store-zero/AGENTS.md](../02-governance/03-store-zero/AGENTS.md) | `02-governance/store-zero/AGENTS.md` |
-| [03-specifications/AI-ASSISTED-INTAKE.md](../03-specifications/AI-ASSISTED-INTAKE.md) | `03-helper/AI-ASSISTED-INTAKE.md` |
+| Preserved local path | Original revision |
+| --- | --- |
+| `01-definitions/DEFINITIONS.md` | [new-system · d2686cd0](https://github.com/GeorgePlattDemo/new-system/blob/d2686cd01a52fa1c14a8cc03eed220e63832a294/docs/DEFINITIONS.md) |
+| `02-governance/01-3d-solutions-program/AGENTS.md` | [3d-solutions-program · 77d59b5a](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/77d59b5aaf8cdc6036258aaccf998ce68fe6ac58/AGENTS.md) |
+| `02-governance/02-new-system/AGENTS.md` | [new-system · d2686cd0](https://github.com/GeorgePlattDemo/new-system/blob/d2686cd01a52fa1c14a8cc03eed220e63832a294/AGENTS.md) |
+| `02-governance/03-store-zero/AGENTS.md` | [store-zero · bd34a8b5](https://github.com/GeorgePlattDemo/store-zero/blob/bd34a8b548832396c6810459f68a2663b87a7aaf/AGENTS.md) |
+| `03-specifications/STB-REVISED-IMPLEMENTATION-PLAN.md` | [new-system · d2686cd0](https://github.com/GeorgePlattDemo/new-system/blob/d2686cd01a52fa1c14a8cc03eed220e63832a294/docs/STB-REVISED-IMPLEMENTATION-PLAN.md) |
+| `03-specifications/STORE-NODE-SPECIFICATION.md` | [store-zero · bd34a8b5](https://github.com/GeorgePlattDemo/store-zero/blob/bd34a8b548832396c6810459f68a2663b87a7aaf/docs/STORE-NODE-SPECIFICATION.md) |
+| `03-specifications/STB-Service-Crosswalk.csv` | [store-zero · bd34a8b5](https://github.com/GeorgePlattDemo/store-zero/blob/bd34a8b548832396c6810459f68a2663b87a7aaf/docs/STB-Service-Crosswalk.csv) |
+| `03-specifications/AI-ASSISTED-INTAKE.md` | [new-system · d2686cd0](https://github.com/GeorgePlattDemo/new-system/blob/d2686cd01a52fa1c14a8cc03eed220e63832a294/docs/AI-ASSISTED-INTAKE.md) |
+| `03-specifications/commercial-sequence-template.md` | [new-system · d2686cd0](https://github.com/GeorgePlattDemo/new-system/blob/d2686cd01a52fa1c14a8cc03eed220e63832a294/docs/commercial-sequence-template.md) |
+| `03-specifications/SUPERVISED-LABORATORY-CELL-TRIAL.md` | [3d-solutions-program · 77d59b5a](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/77d59b5aaf8cdc6036258aaccf998ce68fe6ac58/SUPERVISED-LABORATORY-CELL-TRIAL.md) |
 
 ## Links repaired, 24 December 2026
 
