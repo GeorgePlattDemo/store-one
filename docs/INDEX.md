@@ -9,6 +9,7 @@ Program owns research, shared architecture and [Definitions 2.0](../02-governanc
 | Active instructions and source register | [AGENTS.md](../AGENTS.md) · [governance and source register](../02-governance/README.md) |
 | Shared vocabulary and local contract labels | [Program definitions](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/main/docs/DEFINITIONS.md) under Rule 5 · [local status and refusal profile](../01-definitions/STATUS-AND-REFUSALS.md) |
 | What the runtime guarantees | [20-runtime/docs/RUNTIME-CONTRACT.md](../20-runtime/docs/RUNTIME-CONTRACT.md) |
+| Optional yard assistance | [Proposed Store Two agent doctrine](https://github.com/GeorgePlattDemo/Store-2/blob/main/STORE-AGENT-DOCTRINE.md); no store agent runs yet |
 | Contract publish and pin | [20-runtime/docs/CONTRACT-PIN.md](../20-runtime/docs/CONTRACT-PIN.md) |
 | Stock and price data path | [20-runtime/docs/INVENTORY-AUTHORITY.md](../20-runtime/docs/INVENTORY-AUTHORITY.md) and [20-runtime/data/README.md](../20-runtime/data/README.md) |
 | Comparison and reservations | [Validated scopes and limits](../20-runtime/docs/INVENTORY-AUTHORITY.md) |
